@@ -1,0 +1,51 @@
+name: TORI TJ daily public catalog sync
+
+on:
+  schedule:
+    # 06:00 KST (previous day 21:00 UTC). Scheduled runs can be delayed by GitHub.
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: tori-tj-catalog-public
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout public TJ catalog
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test safe incremental publishing and idempotency
+        run: python tools/test_tori_catalog_autosync.py
+      - name: Run conservative catalog sync
+        run: python tools/tori_catalog_autosync.py --apply
+      - name: Check source changes
+        run: git diff --check
+      - name: Commit approved new songs and official RSS video metadata
+        run: |
+          git config user.name "TORI Catalog Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v2 status.json
+          if git diff --cached --quiet; then
+            echo "No public catalog differences"
+          else
+            git commit -m "chore(tori): daily approved TJ catalog and official video sync"
+            git push origin HEAD:main
+          fi
+      - name: Request GitHub Pages rebuild if branch publishing is configured
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
