@@ -105,5 +105,32 @@ class ScoutTests(unittest.TestCase):
         self.assertEqual(joined["retryNumbers"], ["6010", "6020"])
 
 
+    def test_full_sweep_examines_each_missing_number_once(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            folder = root / "v2/number/6"
+            folder.mkdir(parents=True)
+            rows = [self.row("일본곡A", "가수", "일본곡"),
+                    ["6103", "일본곡B", "가수", False, "일본곡", "", "JPN", "NONE"]]
+            (folder / "0.json").write_text(
+                json.dumps({"songs": rows}, ensure_ascii=False), encoding="utf-8")
+            (root / "incoming").mkdir()
+            (root / "incoming/approved_video_links.json").write_text(
+                json.dumps({"schema": 1, "verified": False, "links": {}}), encoding="utf-8")
+            fixture = root / "fixture.json"
+            fixture.write_text("{}", encoding="utf-8")
+            args = ["scout", "--root", str(root), "--fixture", str(fixture),
+                    "--limit", "2", "--workers", "1"]
+            with patch.object(sys, "argv", args):
+                scout.main()
+                scout.main()
+            state = json.loads(
+                (root / "incoming/missing_search_state.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["sweepScannedNumbers"], ["6102", "6103"])
+            self.assertTrue(state["sweepComplete"])
+            self.assertEqual(state["sweepRemainingToExamine"], 0)
+            self.assertEqual(state["totalSearches"], 2)
+
 if __name__ == "__main__":
     unittest.main()

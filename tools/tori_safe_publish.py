@@ -83,6 +83,17 @@ def combine_state(remote, local):
         [str(x) for x in remote.get("retryNumbers", [])] +
         [str(x) for x in local.get("retryNumbers", [])]
     ))[:250]
+    examined = {str(x) for x in remote.get("sweepScannedNumbers", [])}
+    examined.update(str(x) for x in local.get("sweepScannedNumbers", []))
+    result["sweepScannedNumbers"] = sorted(examined, key=int)
+    result["sweepInitialMissing"] = max(
+        int(remote.get("sweepInitialMissing", 0)),
+        int(local.get("sweepInitialMissing", 0))
+    )
+    result["sweepRemainingToExamine"] = max(
+        0, result["sweepInitialMissing"] - len(examined)
+    )
+    result["sweepComplete"] = result["sweepRemainingToExamine"] == 0
     for name in ("runs", "totalSearches", "totalNewCandidates"):
         result[name] = max(int(remote.get(name, 0)), int(local.get(name, 0)))
     result["schema"] = 1

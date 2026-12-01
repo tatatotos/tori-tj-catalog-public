@@ -250,7 +250,13 @@ def main():
     if args.limit < 1 or args.limit > 120 or args.workers < 1 or args.workers > 5:
         raise ValueError("Search limit 1..120 and workers 1..5")
     missing = candidates(root)
-    missing_by_number = {str(row[0]): row for rows in missing.values() for row in rows}
+    sweep_seen = {str(n) for n in state.get("sweepScannedNumbers", [])}
+    sweep_total = int(state.get("sweepInitialMissing", sum(len(v) for v in missing.values())))
+    missing_unscanned = {
+        category: [row for row in rows if str(row[0]) not in sweep_seen]
+        for category, rows in missing.items()
+    }
+    missing_by_number = {str(row[0]): row for rows in missing_unscanned.values() for row in rows}
     previous_retry = list(dict.fromkeys(str(n) for n in state.get("retryNumbers", [])))
     retry_rows = [missing_by_number[n] for n in previous_retry if n in missing_by_number]
     retry_rows = retry_rows[:max(1, args.limit // 4)]
@@ -259,9 +265,22 @@ def main():
     pop_limit = fresh_limit * 3 // 10
     quotas = {"일본곡": jpn_limit, "팝송": pop_limit,
               "가요": fresh_limit - jpn_limit - pop_limit}
-    fresh, new_cursors = next_batch(missing, state.get("cursors", {}), quotas)
+    fresh, new_cursors = next_batch(missing_unscanned, state.get("cursors", {}), quotas)
     retry_ids = {str(row[0]) for row in retry_rows}
     selected = retry_rows + [row for row in fresh if str(row[0]) not in retry_ids]
+    # Redistribute unused quotas when some genres have been fully examined.
+    if len(selected) < args.limit:
+        selected_ids = {str(row[0]) for row in selected}
+        for category in CATEGORY_ORDER:
+            for row in missing_unscanned[category]:
+                if len(selected) >= args.limit:
+                    break
+                if str(row[0]) not in selected_ids:
+                    selected.append(row)
+                    selected_ids.add(str(row[0]))
+                    new_cursors[category] = int(row[0])
+            if len(selected) >= args.limit:
+                break
     if args.dry_run and not args.fixture:
         print(json.dumps({"dryRun": True, "selected": len(selected),
                           "examples": [[r[0], r[4], r[1]] for r in selected[:5]]},
@@ -333,8 +352,17 @@ def main():
         [n for n in previous_retry if n in missing_by_number and n not in searched_ids]
         + [str(row[0]) for row in selected if str(row[0]) not in searched_ids]
     ))[:250]
+    updated_seen = sweep_seen | searched_ids
+    unexamined_count = sum(
+        1 for rows in missing.values() for row in rows
+        if str(row[0]) not in updated_seen
+    )
     next_state = {
         "schema": 1, "cursors": advanced, "retryNumbers": pending_retry,
+        "sweepScannedNumbers": sorted(updated_seen, key=int),
+        "sweepInitialMissing": sweep_total,
+        "sweepRemainingToExamine": unexamined_count,
+        "sweepComplete": unexamined_count == 0,
         "lastRun": stamp(), "lastMethod": method,
         "runs": int(state.get("runs", 0)) + 1,
         "totalSearches": int(state.get("totalSearches", 0)) + len(searched),
@@ -348,6 +376,10 @@ def main():
         "newCandidateExamples": [{"number": n, "videoId": vid}
                                  for n, vid in list(accepted.items())[:15]],
         "retryQueueSize": len(pending_retry),
+        "sweepInitialMissing": sweep_total,
+        "sweepExamined": len(updated_seen),
+        "sweepRemainingToExamine": unexamined_count,
+        "sweepComplete": unexamined_count == 0,
         "outcomes": dict(outcomes), "cursors": advanced,
         "verifiedVRChatPlayable": False,
         "notes": "Only strict channel+title+artist matches; playback not tested",

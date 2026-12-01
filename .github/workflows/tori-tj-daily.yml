@@ -1,13 +1,10 @@
-name: TORI TJ daily public catalog sync
+name: TORI TJ complete remaining video sweep
 
 on:
-  schedule:
-    # Every 3 hours at :17 UTC. KST 00:17, 03:17, 06:17, 09:17,
-    # 12:17, 15:17, 18:17, 21:17. Delays/skips can occur.
-    - cron: "17 0,3,6,9,12,15,18,21 * * *"
   workflow_dispatch:
 
 permissions:
+  actions: write
   contents: write
   pages: write
 
@@ -16,9 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
+  sweep:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 210
     steps:
       - name: Checkout public TJ catalog
         uses: actions/checkout@v4
@@ -28,32 +25,23 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install bounded YouTube candidate search
+      - name: Install bounded public video search
         run: python -m pip install --disable-pip-version-check yt-dlp
-      - name: Test safe catalog publishing and search matching
+      - name: Test safe publishing and exact karaoke matching
         run: |
           python tools/test_tori_catalog_autosync.py
           python tools/test_tori_missing_video_scout.py
-      - name: Search missing TJ songs with retry cursors
-        env:
-          TORI_YOUTUBE_API_KEY: ${{ secrets.TORI_YOUTUBE_API_KEY }}
-        run: |
-          # YouTube Data API defaults to ~10,000 quota/day (100 per search).
-          # Without an API key, bound yt-dlp to 100 requests per run.
-          if [ -n "$TORI_YOUTUBE_API_KEY" ]; then
-            SCAN_LIMIT=12
-          else
-            SCAN_LIMIT=100
-          fi
-          python tools/tori_missing_video_scout.py --limit "$SCAN_LIMIT" --workers 4 --timeout 30
-      - name: Publish verified karaoke candidates in existing network V2 files
-        run: python tools/tori_catalog_autosync.py --apply
-      - name: Check source changes
-        run: git diff --check
-      - name: Merge concurrent search results and safely publish
-        run: python tools/tori_safe_publish.py
-      - name: Request GitHub Pages rebuild if branch publishing is configured
+          python tools/tori_missing_video_scout.py --dry-run --limit 120
+      - name: Scan unexamined songs continuously with GitHub checkpoints
+        id: sweep
+        run: python tools/tori_continuous_sweep.py --limit 120 --workers 3 --max-cycles 35 --max-minutes 155
+      - name: Rebuild public Pages after scan
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Continue unfinished healthy scan without a cron schedule
+        if: ${{ steps.sweep.outputs.resume == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tori-tj-daily.yml --repo "${{ github.repository }}" --ref main
