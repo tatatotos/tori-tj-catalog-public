@@ -2,8 +2,9 @@ name: TORI TJ daily public catalog sync
 
 on:
   schedule:
-    # 06:00 KST (previous day 21:00 UTC). Scheduled runs can be delayed by GitHub.
-    - cron: "0 21 * * *"
+    # KST 00:17, 06:17, 12:17, 18:17; UTC 15:17, 21:17, 03:17, 09:17.
+    # GitHub scheduled runs may be delayed or skipped during provider load.
+    - cron: "17 3,9,15,21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Checkout public TJ catalog
         uses: actions/checkout@v4
@@ -27,21 +28,30 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test safe incremental publishing and idempotency
-        run: python tools/test_tori_catalog_autosync.py
-      - name: Run conservative catalog sync
+      - name: Install bounded YouTube candidate search
+        run: python -m pip install --disable-pip-version-check yt-dlp
+      - name: Test safe catalog publishing and search matching
+        run: |
+          python tools/test_tori_catalog_autosync.py
+          python tools/test_tori_missing_video_scout.py
+      - name: Search missing TJ songs with retry cursors
+        env:
+          TORI_YOUTUBE_API_KEY: ${{ secrets.TORI_YOUTUBE_API_KEY }}
+        run: |
+          python tools/tori_missing_video_scout.py --limit 60 --workers 3 --timeout 30
+      - name: Publish verified karaoke candidates in existing network V2 files
         run: python tools/tori_catalog_autosync.py --apply
       - name: Check source changes
         run: git diff --check
-      - name: Commit approved new songs and official RSS video metadata
+      - name: Commit scan progress and safe songbook updates
         run: |
           git config user.name "TORI Catalog Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v2 status.json
+          git add incoming/approved_video_links.json incoming/missing_search_state.json v2 status.json
           if git diff --cached --quiet; then
             echo "No public catalog differences"
           else
-            git commit -m "chore(tori): daily approved TJ catalog and official video sync"
+            git commit -m "chore(tori): advance missing video search and public TJ catalog"
             git push origin HEAD:main
           fi
       - name: Request GitHub Pages rebuild if branch publishing is configured
