@@ -87,6 +87,21 @@ def load_approved(root):
     return rows
 
 
+def load_archived_video_candidates(root):
+    """Public watch IDs only, not private source records or playable guarantees."""
+    path = root / "incoming/approved_video_links.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    links = data.get("links")
+    if data.get("schema") != 1 or data.get("verified") is not False or not isinstance(links, dict) or len(links) > 100000:
+        raise ValueError("Invalid archived video candidate manifest")
+    for n, vid in links.items():
+        if not N.fullmatch(n) or not isinstance(vid, str) or not ID.fullmatch(vid):
+            raise ValueError("Invalid archived YouTube candidate " + str(n))
+    return links
+
+
 def fetch_feed():
     url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + OFFICIAL_CHANNEL
     req = Request(url, headers={"User-Agent": "TORI-Songbook-FeedCheck/1.0"})
@@ -173,6 +188,7 @@ def main():
     pages, master = gather(root)
     base_count = len(master)
     approved = load_approved(root)
+    archived_video_candidates = load_archived_video_candidates(root)
     feed = []
     if not opts.no_rss:
         try:
@@ -187,7 +203,7 @@ def main():
             if (key(master[n][1]), artist_key(master[n][2])) != (key(row[1]), artist_key(row[2])):
                 pending.append({"number": n, "reason": "song-number-identity-conflict"})
             elif row[5] and not master[n][5]:
-                pending_videos[n] = row[5]
+                pending_videos[n] = (row[5], "OPERATOR_APPROVED_VIDEO_CANDIDATE")
             continue
         choices = []
         for mode, route in routes(row):
@@ -206,6 +222,10 @@ def main():
             pages[p]["songs"].append(list(row))
             routes_changed.add(p)
 
+    for n, vid in archived_video_candidates.items():
+        if n in master and not master[n][5]:
+            pending_videos.setdefault(n, (vid, "TORI_ARCHIVE_CANDIDATE_UNVERIFIED"))
+
     artist_title = {}
     for n, row in master.items():
         artist_title.setdefault((key(row[1]), artist_key(row[2])), []).append(n)
@@ -220,21 +240,34 @@ def main():
             ambiguous += 1
         elif len(nums) == 1:
             n = nums[0]
-            if not master[n][5] and n not in pending_videos:
-                pending_videos[n] = video_id
+            current_candidate = pending_videos.get(n)
+            if not master[n][5] and (current_candidate is None or
+                    current_candidate[1] == "TORI_ARCHIVE_CANDIDATE_UNVERIFIED"):
+                pending_videos[n] = (video_id, "OFFICIAL_TJ_RSS_EXACT_TITLE_ARTIST")
                 matched_rss += 1
 
     updated_videos = 0
-    for n, vid in pending_videos.items():
+    added_from_archive = 0
+    accepted_video_links = {}
+    for n, candidate in pending_videos.items():
         if n not in master or master[n][5]:
             continue
-        master[n][3], master[n][5], master[n][7] = True, vid, "OFFICIAL_TJ_RSS_EXACT_TITLE_ARTIST"
+        vid, source_status = candidate
+        master[n][3], master[n][5], master[n][7] = True, vid, source_status
+        accepted_video_links[n] = (vid, source_status)
         updated_videos += 1
-        for p, obj in pages.items():
-            for row in obj["songs"]:
-                if str(row[0]) == n and not row[5]:
-                    row[3], row[5], row[7] = True, vid, "OFFICIAL_TJ_RSS_EXACT_TITLE_ARTIST"
-                    routes_changed.add(p)
+        if source_status == "TORI_ARCHIVE_CANDIDATE_UNVERIFIED":
+            added_from_archive += 1
+    # One complete pass through the 3k shards: avoids O(18k x all songs).
+    for p, obj in pages.items():
+        changed_here = False
+        for row in obj["songs"]:
+            candidate = accepted_video_links.get(str(row[0]))
+            if candidate is not None and not row[5]:
+                row[3], row[5], row[7] = True, candidate[0], candidate[1]
+                changed_here = True
+        if changed_here:
+            routes_changed.add(p)
 
     modified = []
     for p in sorted(routes_changed):
@@ -265,7 +298,10 @@ def main():
     report = {
         "schema": 1, "checkedAt": utc(), "baseSongs": base_count,
         "publishedSongCount": len(master), "newSongCount": len(new_numbers),
-        "newVideoCandidates": updated_videos, "officialRSSItems": len(feed),
+        "catalogVideoCandidates": sum(bool(row[5]) for row in master.values()),
+        "songsWithoutVideoCandidate": sum(not bool(row[5]) for row in master.values()),
+        "newVideoCandidates": updated_videos, "archivedVideoCandidatesMirrored": added_from_archive,
+        "officialRSSItems": len(feed),
         "officialRSSMatches": matched_rss, "ambiguousSkipped": ambiguous,
         "pendingApproved": pending,
         "playbackRequiresEditorBakedVRCUrl": True,

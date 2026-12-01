@@ -46,6 +46,9 @@ class TestToriCatalogSync(unittest.TestCase):
                 "schema": 1, "songs": [{"number": "129", "title": "꽃", "artist": "가수",
                                        "category": "가요", "videoId": ""}]
             }, ensure_ascii=False), encoding="utf-8")
+            (incoming / "approved_video_links.json").write_text(json.dumps({
+                "schema": 1, "verified": False, "links": {"128": "Abcdefghijk"}
+            }), encoding="utf-8")
             script = Path(__file__).with_name("tori_catalog_autosync.py")
             for attempt in range(2):
                 proc = subprocess.run([sys.executable, str(script), "--root", str(root),
@@ -54,6 +57,7 @@ class TestToriCatalogSync(unittest.TestCase):
                 result = json.loads(proc.stdout)
                 self.assertEqual(result["newSongCount"], 1 if attempt == 0 else 0)
                 self.assertEqual(result["publishedSongCount"], 2)
+                self.assertEqual(result["archivedVideoCandidatesMirrored"], 1 if attempt == 0 else 0)
                 self.assertEqual(json.loads((root / "v2/info.json").read_text())["songs"], 2)
             for mode, k in allkeys:
                 data = json.loads((root / "v2" / mode / k / "0.json").read_text())

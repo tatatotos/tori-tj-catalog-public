@@ -9,4 +9,5 @@
 - 데이터 업데이트가 이뤄져도 **VRChat Udon은 런타임에 새 `VRCUrl`을 생성할 수 없음**. 기존 월드에 Editor-baked URL이 없는 신규 영상은 검색 결과에 나오더라도 자동 예약·재생되지 않음. 재생 가능한 신곡 링크의 자동 반영에는 별도 월드 빌드/업로드 또는 공식 지원되는 영상 URL 재생 방식 변경이 필요함.
 - 월드 접속 시에는 PC의 파일을 읽지 않음. 공개 GitHub Pages의 HTTPS JSON을 검색할 때 다운로드. URL 수정은 `v2/...` JSON 및 GitHub Pages 배포 완료 이후 반영됨.
 - 주요 파일: `tools/tori_catalog_autosync.py`, `.github/workflows/tori-tj-daily.yml`, `v2/auto-update-status.json`.
-- 216,346개 이전 서버 영상은 개인/원본 데이터이므로 공개 GitHub 저장소에 업로드하지 않음. 공개 저장소에는 공개 가능한 곡 목록 메타데이터만 보관.
+- 216,346개 이전 서버의 원본 데이터는 공개 GitHub 저장소에 업로드하지 않음. 다만 이미 곡번호·제목·가수가 대조된 **17,901개의 YouTube 영상 ID**만 공개 가능한 미검증 후보로 분리하여 `incoming/approved_video_links.json`에 보관함. 기존 서버에 영상 ID가 있는 곡은 보존하고, 빈 곡번호에만 후보를 채움. 실제 VRChat/YAMA 재생은 별도 테스트가 필요함.
+- 서버 현황과 신규 영상 ID 개수는 `v2/auto-update-status.json`과 `status.json`을 확인. GitHub Pages 자체가 정상 배포되어야 월드에서 JSON 업데이트를 받을 수 있음.
