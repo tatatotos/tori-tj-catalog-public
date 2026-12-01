@@ -8,6 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).parent))
 import tori_missing_video_scout as scout
+import tori_safe_publish as publish
 
 
 class ScoutTests(unittest.TestCase):
@@ -76,6 +77,32 @@ class ScoutTests(unittest.TestCase):
         records = [self.item("[TJ노래방] 사랑 - 김철수 / TJ Karaoke", scout.CHANNELS["TJ"]),
                    self.item("[TJ노래방] 사랑 - 김철수 / TJ Karaoke", scout.CHANNELS["TJ"], "B1234567890")]
         self.assertIsNone(scout.pick_video(row, records)[0])
+
+    def test_safe_publisher_joins_concurrent_results(self):
+        remote = {"schema": 1, "verified": False,
+                  "links": {"1": "A1234567890", "3": "C1234567890"}}
+        local = {"schema": 1, "verified": False,
+                 "links": {"2": "B1234567890", "3": "D1234567890"}}
+        joined, new_count, conflicts = publish.combine_links(remote, local)
+        self.assertEqual(new_count, 1)
+        self.assertEqual(conflicts, ["3"])
+        self.assertEqual(joined["links"]["1"], "A1234567890")
+        self.assertEqual(joined["links"]["2"], "B1234567890")
+        self.assertEqual(joined["links"]["3"], "C1234567890")
+        self.assertEqual(remote["links"], {"1": "A1234567890", "3": "C1234567890"})
+
+    def test_safe_publisher_does_not_rollback_search_state(self):
+        remote = {"schema": 1, "cursors": {"일본곡": 6200, "팝송": 7040},
+                  "lastRun": "2026-12-01T09:46:00Z",
+                  "totalSearches": 100, "retryNumbers": ["6010"]}
+        local = {"schema": 1, "cursors": {"일본곡": 6186, "팝송": 7090},
+                 "lastRun": "2026-12-01T09:47:00Z",
+                 "totalSearches": 120, "retryNumbers": ["6020"]}
+        joined = publish.combine_state(remote, local)
+        self.assertEqual(joined["cursors"]["일본곡"], 6200)
+        self.assertEqual(joined["cursors"]["팝송"], 7090)
+        self.assertEqual(joined["totalSearches"], 120)
+        self.assertEqual(joined["retryNumbers"], ["6010", "6020"])
 
 
 if __name__ == "__main__":

@@ -2,9 +2,9 @@ name: TORI TJ daily public catalog sync
 
 on:
   schedule:
-    # KST 00:17, 06:17, 12:17, 18:17; UTC 15:17, 21:17, 03:17, 09:17.
-    # GitHub scheduled runs may be delayed or skipped during provider load.
-    - cron: "17 3,9,15,21 * * *"
+    # Every 3 hours at :17 UTC. KST 00:17, 03:17, 06:17, 09:17,
+    # 12:17, 15:17, 18:17, 21:17. Delays/skips can occur.
+    - cron: "17 0,3,6,9,12,15,18,21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -38,22 +38,20 @@ jobs:
         env:
           TORI_YOUTUBE_API_KEY: ${{ secrets.TORI_YOUTUBE_API_KEY }}
         run: |
-          python tools/tori_missing_video_scout.py --limit 60 --workers 3 --timeout 30
+          # YouTube Data API defaults to ~10,000 quota/day (100 per search).
+          # Without an API key, bound yt-dlp to 100 requests per run.
+          if [ -n "$TORI_YOUTUBE_API_KEY" ]; then
+            SCAN_LIMIT=12
+          else
+            SCAN_LIMIT=100
+          fi
+          python tools/tori_missing_video_scout.py --limit "$SCAN_LIMIT" --workers 4 --timeout 30
       - name: Publish verified karaoke candidates in existing network V2 files
         run: python tools/tori_catalog_autosync.py --apply
       - name: Check source changes
         run: git diff --check
-      - name: Commit scan progress and safe songbook updates
-        run: |
-          git config user.name "TORI Catalog Bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add incoming/approved_video_links.json incoming/missing_search_state.json v2 status.json
-          if git diff --cached --quiet; then
-            echo "No public catalog differences"
-          else
-            git commit -m "chore(tori): advance missing video search and public TJ catalog"
-            git push origin HEAD:main
-          fi
+      - name: Merge concurrent search results and safely publish
+        run: python tools/tori_safe_publish.py
       - name: Request GitHub Pages rebuild if branch publishing is configured
         continue-on-error: true
         env:
