@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-03T04:15:53.619Z",
+  "sourceCommit": "979013a39baeb3d6279f1826187eb62ca79cb133",
+  "operation": "resume-legacy-metadata-validation",
+  "catalog": {
+    "songs": 72791,
+    "videoCandidates": 62646,
+    "withoutVideoCandidate": 10145,
+    "categoryVideoMismatches": 0
+  },
+  "vrchatPlaybackTested": false,
+  "newLinksApplied": 0,
+  "stopReason": "Further network checks stopped by automatic approval review; do not retry recorded URLs.",
+  "checked": [
+    {
+      "number": "8822",
+      "title": "어제처럼",
+      "artist": "J",
+      "videoId": "P6JH0cet1zg",
+      "checkedAt": "2026-12-03T04:14:07.229428+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "8848",
+      "title": "맥주와 땅콩",
+      "artist": "쿨",
+      "videoId": "f3doE-V5no4",
+      "checkedAt": "2026-12-03T04:14:15.154279+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "9267",
+      "title": "벌",
+      "artist": "박미경",
+      "videoId": "j_qdyAqAl4s",
+      "checkedAt": "2026-12-03T04:14:21.390895+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "9346",
+      "title": "별",
+      "artist": "두리안",
+      "videoId": "AUqB-b7KU0Y",
+      "checkedAt": "2026-12-03T04:14:27.487914+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "9446",
+      "title": "늘",
+      "artist": "강현민",
+      "videoId": "HG5i5DKG2RI",
+      "checkedAt": "2026-12-03T04:14:35.210087+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "9641",
+      "title": "머니 (Money)",
+      "artist": "WAX",
+      "videoId": "Vdf2KvuPDsc",
+      "checkedAt": "2026-12-03T04:14:41.430726+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "9771",
+      "title": "루",
+      "artist": "루이",
+      "videoId": "RdzdxktqBk0",
+      "checkedAt": "2026-12-03T04:14:47.578440+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "11784",
+      "title": "물",
+      "artist": "이예린",
+      "videoId": "FkfP6wlWj_A",
+      "checkedAt": "2026-12-03T04:14:53.735624+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "12179",
+      "title": "님",
+      "artist": "양파",
+      "videoId": "v32P-Dp-Woc",
+      "checkedAt": "2026-12-03T04:14:59.743180+00:00",
+      "status": "http-401"
+    },
+    {
+      "number": "12245",
+      "title": "꿈",
+      "artist": "아이샤",
+      "videoId": "vkE7zOjJbwY",
+      "checkedAt": "2026-12-03T04:15:05.752168+00:00",
+      "status": "http-401"
+    }
+  ],
+  "note": "HTTP 401 does not prove a video is deleted. Existing catalog URLs were preserved; no new candidate was promoted."
+}
