@@ -315,26 +315,16 @@ def check_hook(hook):
     except Exception:
         raise SystemExit('Discord webhook channel validation failed; nothing sent.') from None
 
-def test_notification(root):
+def verify_webhook(root):
     hook=os.environ.get('DISCORD_NEW_SONGS_WEBHOOK','')
     if not re.fullmatch(r'https://discord\.com/api/webhooks/\d+/[A-Za-z0-9_-]+',hook):
         raise SystemExit('Discord webhook secret missing or invalid.')
     check_hook(hook)
-    payload={'username':'TK 노래방 신곡 업데이트','allowed_mentions':{'parse':[]},
-             'content':'**TK 노래방 신곡 업데이트**\n자동 알림 연결 확인이 완료됐습니다.\n매일 오전 6시(한국 시간) 공식 목록 점검을 시작하며, 새 곡 번호가 검출된 날에만 알려드립니다.\n최근 3일 신곡차트 · 월별 누적 목록 · 포스터: '+SITE+'#new-songs\n※ 이 메시지는 연결 확인용이며 신곡 검출 알림이 아닙니다.'}
-    try:
-        req=urllib.request.Request(hook+'?wait=true',data=json.dumps(payload).encode(),
-                                   headers={'Content-Type':'application/json','User-Agent':AGENT},method='POST')
-        with urllib.request.urlopen(req,timeout=25) as r:
-            ack=json.load(r)
-        if not ack.get('id'):raise ValueError()
-        print('Discord test accepted; message ID '+str(ack['id']))
-    except Exception:
-        raise SystemExit('Discord test failed; webhook URL withheld.') from None
+    print('Discord webhook destination verified; no message sent.')
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    ap.add_argument('command', choices=['collect','notify','test-notification'])
+    ap.add_argument('command', choices=['collect','notify','verify-webhook'])
     ap.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     a=ap.parse_args()
-    {'collect':collect,'notify':notify,'test-notification':test_notification}[a.command](a.root)
+    {'collect':collect,'notify':notify,'verify-webhook':verify_webhook}[a.command](a.root)

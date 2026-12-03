@@ -7,7 +7,7 @@
 - 월별: 최초 검출월로 누적 JSON 및 1080×1350 SVG 포스터(24곡/장). 웹에서 PNG로 저장할 수 있습니다. 초기 기준 곡을 새로 검출한 곡으로 소급하지 않습니다.
 - 즐겨찾기·예약목록: 현재 브라우저 localStorage. VRChat Persistence/월드 예약과 연결된 기능이 아닙니다. 기존 Unity 검색 JSON은 수정하지 않습니다.
 - 디스코드: `DISCORD_NEW_SONGS_WEBHOOK` GitHub Actions Secret만 사용. URL은 코드·JSON·포스터에 저장하지 않습니다. 지정 채널 ID를 검증하고 사이트 배포 성공 후 신규곡 알림만 전송합니다. 예약 실행에서 신곡이 없으면 전송하지 않습니다.
-- 수동 실행의 `test_notification=true`는 연결 확인 메시지를 1회 보냅니다. 평상시 false로 둡니다.
+- 별도의 연결 테스트 메시지는 보내지 않습니다. 웹후크 채널 조회로 목적지 연결을 검증합니다.
 - 전송 실패 시 outbox를 보존합니다. Discord 수신 성공 직후 GitHub 체크포인트 저장 전에 실행이 강제 종료되면 다음 실행에서 같은 배치가 다시 전송될 수 있습니다.
 - 유튜브 정보가 검증되지 않은 곡은 `미확인`. 곡 수집·후보 공개와 실제 VRChat/YAMA 재생 가능성은 다릅니다.
 - 상태: `new-songs/state.json`(번호 비교 기준·누적·outbox), 공개 차트 `new-songs/chart.json`, 월별 `new-songs/months/YYYY-MM.json`, 포스터 `new-songs/posters/YYYY-MM-N.svg`.
