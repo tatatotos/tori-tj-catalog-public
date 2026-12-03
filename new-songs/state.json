@@ -287,7 +287,7 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-03T10:54:55+09:00",
+      "lastSuccess": "2026-12-03T10:58:12+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 328,
       "status": "ok"
@@ -442,7 +442,7 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-03T10:54:55+09:00",
+      "lastSuccess": "2026-12-03T10:58:12+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 147,
       "status": "ok"
@@ -451,17 +451,17 @@
   "songs": {},
   "pending": [],
   "schema": 1,
-  "checkedAt": "2026-12-03T10:54:55+09:00",
+  "checkedAt": "2026-12-03T10:58:12+09:00",
   "date": "2026-12-03",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-03T10:54:55+09:00",
+      "lastSuccess": "2026-12-03T10:58:12+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 328,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-03T10:54:55+09:00",
+      "lastSuccess": "2026-12-03T10:58:12+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 147,
       "status": "ok"
