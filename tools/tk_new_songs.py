@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Daily official recent-list delta; additive archive, no changes to VRChat shards."""
+import argparse
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+from pathlib import Path
+import re
+import time
+import urllib.parse
+import urllib.request
+from zoneinfo import ZoneInfo
+from lxml import html as lh
+
+KST = ZoneInfo('Asia/Seoul')
+TJ = 'https://www.tjmedia.com/song/recent_song'
+KY = 'https://kysing.kr/latest/'
+SITE = 'https://tatatotos.github.io/tori-tj-catalog-public/'
+AGENT = 'TORI-Songbook-NewSongs/1.0'
+
+def read(path, default):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else default
+
+def write(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(path.suffix + '.tmp')
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    temp.replace(path)
+
+def get(url, form=None):
+    req = urllib.request.Request(url, data=urllib.parse.urlencode(form).encode() if form else None,
+                                 headers={'User-Agent': AGENT, 'Referer': TJ if 'tjmedia.com' in url else KY})
+    with urllib.request.urlopen(req, timeout=35) as r:
+        if urllib.parse.urlsplit(r.url).hostname != urllib.parse.urlsplit(url).hostname:
+            raise ValueError('unexpected source redirect')
+        raw = r.read(6_000_001)
+        if len(raw) > 6_000_000:
+            raise ValueError('source response too large')
+        return raw.decode(r.headers.get_content_charset() or 'utf-8')
+
+def clean(value):
+    return ' '.join(re.sub('[\u200b-\u200f\ufeff]', '', str(value or '')).split())
+
+def row(provider, number, title, artist, release, source, video=''):
+    number, title, artist = str(number).strip(), clean(title), clean(artist)
+    if not re.fullmatch(r'\d{1,8}', number) or not title or not artist:
+        raise ValueError('invalid official song identity')
+    return dict(provider=provider, number=number, title=title, artist=artist,
+                releaseDate=release, sourceUrl=source, videoUrl=video, videoStatus='미확인')
+
+def parse_tj(payload, month):
+    if str(payload.get('resultCode')) != '99':
+        raise ValueError('TJ unsuccessful result')
+    data = payload['resultData']
+    if len(data['items']) != int(data['itemsTotalCount']):
+        raise ValueError('TJ incomplete monthly list')
+    rows = []
+    for x in data['items']:
+        release = str(x.get('publishdate') or '')[:10]
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', release) or release[:7].replace('-', '') != month:
+            raise ValueError('TJ unexpected release date')
+        rows.append(row('TJ', x['pro'], x['indexTitle'], x['indexSong'], release,
+                        TJ + '?searchYm=' + month))
+    return rows
+
+def tj_recent(today):
+    # Previous month catches additions around month boundaries; never scan all historical IDs.
+    previous = today.replace(day=1) - dt.timedelta(days=1)
+    rows = []
+    for d in [previous, today]:
+        month = d.strftime('%Y%m')
+        rows += parse_tj(json.loads(get('https://www.tjmedia.com/legacy/api/newSongOfMonth',
+                                       {'searchYm': month})), month)
+        time.sleep(1.5)
+    if not rows:
+        raise ValueError('TJ unexpectedly empty recent lists')
+    return rows
+
+def parse_ky(raw, page):
+    doc = lh.fromstring(raw)
+    rows = []
+    for ul in doc.xpath('//ul[contains(concat(" ",normalize-space(@class)," ")," search_chart_list ")]'):
+        def cell(name):
+            return ul.xpath('./li[contains(concat(" ",normalize-space(@class)," ")," '+name+' ")]')
+        nums = cell('search_chart_num')
+        if not nums:
+            continue
+        n = clean(nums[0].text_content())
+        if n == '곡번호':
+            continue
+        title = cell('search_chart_tit')[0].xpath('./span[contains(concat(" ",@class," ")," tit ") and not(contains(@class,"mo-art"))]')
+        if len(title) != 1:
+            raise ValueError('KY title markup changed')
+        release = clean(cell('search_chart_rel')[0].text_content())
+        if not re.fullmatch(r'\d{4}\.\d{2}', release):
+            raise ValueError('KY release month changed')
+        rows.append(row('KY', n, title[0].text_content(), cell('search_chart_sng')[0].text_content(),
+                        release.replace('.', '-'), KY + '?s_page=' + str(page)))
+    if not rows:
+        raise ValueError('KY empty or changed markup')
+    next_pages = []
+    for href in doc.xpath('//div[contains(@class,"search_chart_page_nav")]//a/@href'):
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
+        if 's_page' in q:
+            next_pages.append(int(q['s_page'][0]))
+    return rows, min([p for p in next_pages if p > page], default=None)
+
+def ky_recent(today):
+    rows, seen, page = [], set(), 1
+    while page:
+        if page > 80:
+            raise ValueError('KY pagination bound exceeded')
+        batch, following = parse_ky(get(KY + '?s_page=' + str(page)), page)
+        ids = {r['number'] for r in batch}
+        if ids & seen:
+            raise ValueError('KY repeated pagination')
+        seen |= ids
+        rows += batch
+        page = following
+        if page:
+            time.sleep(1.5)
+    return rows
+
+def update(state, snapshots, errors, today, timestamp):
+    state.setdefault('sources', {})
+    state.setdefault('songs', {})
+    state.setdefault('pending', [])
+    additions = []
+    for provider, rows in snapshots.items():
+        old = state['sources'].get(provider)
+        seen = set(old.get('seen', [])) if old else set()
+        # First successful observation is a baseline, never a mass new-song alert.
+        if old and old.get('baselineAt'):
+            for r in rows:
+                identity = provider + ':' + r['number']
+                if r['number'] not in seen and identity not in state['songs']:
+                    item = dict(r, id=identity, addedDate=today.isoformat(), detectedAt=timestamp)
+                    state['songs'][identity] = item
+                    additions.append(item)
+        state['sources'][provider] = dict(seen=sorted(seen | {r['number'] for r in rows}),
+                                          lastSuccess=timestamp, baselineAt=(old or {}).get('baselineAt') or timestamp,
+                                          lastCount=len(rows), status='ok')
+    for provider, message in errors.items():
+        # Keep successful baseline and seen IDs on all source failures.
+        saved = state['sources'].setdefault(provider, {})
+        saved['status'] = 'error'
+        saved['error'] = message
+    if additions:
+        ids = sorted(x['id'] for x in additions)
+        batchid = hashlib.sha256(('\n'.join(ids)).encode()).hexdigest()[:20]
+        state['pending'].append(dict(id=batchid, createdAt=timestamp, songIds=ids))
+    state.update(schema=1, checkedAt=timestamp, date=today.isoformat())
+    return additions
+
+def sort_rows(rows):
+    return sorted(rows, key=lambda r:(r['provider'] != 'TJ', -int(r['addedDate'].replace('-', '')), int(r['number'])))
+
+def poster(rows, month, page, pages):
+    esc = html.escape
+    def short(s, n):
+        return s if len(s) <= n else s[:n-1] + '…'
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">',
+           '<rect width="1080" height="1350" fill="#151b32"/>',
+           '<circle cx="1020" cy="50" r="210" fill="#6655db" opacity=".4"/>',
+           '<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" fill="#fff">',
+           '<text x="64" y="94" font-size="26" letter-spacing="5">TK · TORI KARAOKE</text>',
+           '<text x="64" y="174" font-size="62" font-weight="bold">'+esc(month)+' 신곡차트</text>',
+           '<text x="64" y="224" font-size="25" fill="#c5bbff">TK 노래방 신곡 업데이트</text>',
+           '<text x="64" y="272" font-size="21" fill="#bac3db">공식 목록 최초 검출 기준 · TJ 우선 · '+str(page)+' / '+str(pages)+'</text>',
+           '<path d="M64 305H1016" stroke="#59617b"/>']
+    if not rows:
+        out += ['<text x="64" y="430" font-size="34">새 곡 번호 검출을 기다리고 있어요</text>',
+                '<text x="64" y="485" font-size="24" fill="#bac3db">첫 점검은 비교 기준만 저장합니다.</text>']
+    for i, r in enumerate(rows):
+        y = 356 + i*37
+        out += [f'<text x="64" y="{y}" fill="#b8abff" font-size="19">{esc(r["provider"])} {esc(r["number"])}</text>',
+                f'<text x="215" y="{y}" font-size="21">{esc(short(r["title"], 22))}</text>',
+                f'<text x="730" y="{y}" fill="#cbd2e3" font-size="18">{esc(short(r["artist"], 14))}</text>']
+    out += ['<path d="M64 1254H1016" stroke="#59617b"/>',
+            '<text x="64" y="1295" font-size="18" fill="#bac3db">공식 곡 정보 · 월드 예약/영상 재생 가능 여부는 별도 확인</text>', '</g></svg>']
+    return '\n'.join(out)
+
+def publish_files(root, state, today):
+    out = root / 'new-songs'
+    all_rows = sort_rows(state['songs'].values())
+    window = [(today-dt.timedelta(days=i)).isoformat() for i in [2,1,0]]
+    chart = [r for r in all_rows if r['addedDate'] in window]
+    months = sorted({r['addedDate'][:7] for r in all_rows} | {today.strftime('%Y-%m')}, reverse=True)
+    entries = []
+    for month in months:
+        rows = [r for r in all_rows if r['addedDate'].startswith(month)]
+        count = max(1, (len(rows)+23)//24)
+        links = []
+        for p in range(count):
+            name = f'posters/{month}-{p+1}.svg'
+            path = out / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(poster(rows[p*24:(p+1)*24], month, p+1, count), encoding='utf-8')
+            links.append(name)
+        write(out / 'months' / (month+'.json'), dict(month=month, songs=rows, posters=links))
+        entries.append(dict(month=month, count=len(rows), posters=links))
+    write(out/'chart.json', dict(schema=1, title='TK 노래방 신곡 업데이트', checkedAt=state['checkedAt'],
+                                 dates=window, songs=chart, sources=state['sourcesPublic'], months=entries))
+
+def collect(root):
+    timestamp = dt.datetime.now(KST).isoformat(timespec='seconds')
+    today = dt.datetime.fromisoformat(timestamp).date()
+    path = root/'new-songs/state.json'
+    state = read(path, {})
+    snapshots, errors = {}, {}
+    for provider, fetch in [('TJ', tj_recent), ('KY', ky_recent)]:
+        try:
+            snapshots[provider] = fetch(today)
+        except Exception as e:
+            # Do not log response bodies or credentials.
+            errors[provider] = type(e).__name__ + ': source unavailable or schema changed'
+    additions = update(state, snapshots, errors, today, timestamp)
+    state['sourcesPublic'] = {k:{n:v for n,v in s.items() if n!='seen'} for k,s in state['sources'].items()}
+    write(path, state)
+    publish_files(root, state, today)
+    print(json.dumps(dict(newSongs=len(additions), errors=errors, checkedAt=timestamp), ensure_ascii=False))
+
+def notify(root):
+    path = root/'new-songs/state.json'
+    state = read(path, {})
+    pending = state.get('pending', [])
+    if not pending:
+        print('No new song numbers; no Discord notification.')
+        return
+    hook = os.environ.get('DISCORD_NEW_SONGS_WEBHOOK', '')
+    if not re.fullmatch(r'https://discord\.com/api/webhooks/\d+/[A-Za-z0-9_-]+', hook):
+        raise SystemExit('Discord webhook secret is missing or invalid; outbox retained.')
+    check_hook(hook)
+    for batch in list(pending):
+        rows = sort_rows([state['songs'][s] for s in batch['songIds']])
+        lines = [f'{r["provider"]} {r["number"]} · {r["title"]} / {r["artist"]}' for r in rows[:12]]
+        text = '\n'.join(lines)
+        payload = dict(username='TK 노래방 신곡 업데이트', allowed_mentions={'parse':[]},
+                       embeds=[dict(title='TK 노래방 신곡 업데이트', url=SITE+'#new-songs',
+                                    description=(f'새 곡 번호 **{len(rows)}곡**이 추가됐어요.\n\n'+text)[:3500],
+                                    color=0x6655DB, footer={'text':'최근 3일 신곡차트 · 월별 목록과 포스터는 웹사이트에서 확인'})])
+        req = urllib.request.Request(hook+'?wait=true', data=json.dumps(payload).encode(),
+                                     headers={'Content-Type':'application/json','User-Agent':AGENT}, method='POST')
+        try:
+            with urllib.request.urlopen(req,timeout=25) as r:
+                ack=json.load(r)
+                if str(ack.get('channel_id')) != '1388449834255650897' or not ack.get('id'):
+                    raise ValueError('unexpected webhook destination')
+        except Exception:
+            # Never print exception URL: it contains the webhook token.
+            raise SystemExit('Discord send failed; unsent outbox retained. Check channel/webhook.') from None
+        pending.remove(batch)
+        write(path, state)
+        print('Discord accepted new-song batch '+batch['id'])
+
+def check_hook(hook):
+    try:
+        req=urllib.request.Request(hook,headers={'User-Agent':AGENT})
+        with urllib.request.urlopen(req,timeout=25) as r:
+            meta=json.load(r)
+        if str(meta.get('channel_id'))!='1388449834255650897':
+            raise ValueError()
+    except Exception:
+        raise SystemExit('Discord webhook channel validation failed; nothing sent.') from None
+
+def test_notification(root):
+    hook=os.environ.get('DISCORD_NEW_SONGS_WEBHOOK','')
+    if not re.fullmatch(r'https://discord\.com/api/webhooks/\d+/[A-Za-z0-9_-]+',hook):
+        raise SystemExit('Discord webhook secret missing or invalid.')
+    check_hook(hook)
+    payload={'username':'TK 노래방 신곡 업데이트','allowed_mentions':{'parse':[]},
+             'content':'**TK 노래방 신곡 업데이트**\n자동 알림 연결 확인이 완료됐습니다.\n매일 오전 6시(한국 시간) 공식 목록 점검을 시작하며, 새 곡 번호가 검출된 날에만 알려드립니다.\n최근 3일 신곡차트 · 월별 누적 목록 · 포스터: '+SITE+'#new-songs\n※ 이 메시지는 연결 확인용이며 신곡 검출 알림이 아닙니다.'}
+    try:
+        req=urllib.request.Request(hook+'?wait=true',data=json.dumps(payload).encode(),
+                                   headers={'Content-Type':'application/json','User-Agent':AGENT},method='POST')
+        with urllib.request.urlopen(req,timeout=25) as r:
+            ack=json.load(r)
+        if not ack.get('id'):raise ValueError()
+        print('Discord test accepted; message ID '+str(ack['id']))
+    except Exception:
+        raise SystemExit('Discord test failed; webhook URL withheld.') from None
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('command', choices=['collect','notify','test-notification'])
+    ap.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
+    a=ap.parse_args()
+    {'collect':collect,'notify':notify,'test-notification':test_notification}[a.command](a.root)
