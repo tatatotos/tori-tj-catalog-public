@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "operation": "offline-legacy-candidate-priority-queue",
+  "sourceRows": 216346,
+  "sourceType": "operator-provided song.json backup, live source freshness not established",
+  "priorAuditRowsReviewed": 1036,
+  "strictOfflineCandidates": 84,
+  "alreadyInArchiveManifest": 0,
+  "archiveManifestConflicts": [],
+  "verifiedVideoAccess": false,
+  "verifiedVRChatPlayback": false,
+  "promotedToLiveCatalog": 0,
+  "notes": "Pending candidates only. Exact normalized artist/title with archive karaoke brand or explicit MR; five recovered from multi-video group. Do not retry recorded HTTP 401 URLs. Verify live catalog absence and authorized video metadata before promotion. No new-song workflow changes.",
+  "candidates": [
+    {
+      "number": "335",
+      "videoId": "LDMoLG4ym2E",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "526",
+      "videoId": "vNkRfKbMzAs",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "581",
+      "videoId": "S1E28Sy6k8Y",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "662",
+      "videoId": "LdD6yEiNqhU",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "665",
+      "videoId": "YYC38DSEBxM",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "742",
+      "videoId": "MC_tHXt251Q",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "3363",
+      "videoId": "c1-vsmEMVG0",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "3403",
+      "videoId": "MYZXRKqnK0I",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "3461",
+      "videoId": "k2bje3M__tA",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "5763",
+      "videoId": "pbT_QdpeD4w",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "9711",
+      "videoId": "euu93k_l0OE",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "9845",
+      "videoId": "y0BE9JnU7jg",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10493",
+      "videoId": "qIZhblOTouo",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10578",
+      "videoId": "-WxRb2u5ttk",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10651",
+      "videoId": "YNrk1glHD4U",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10652",
+      "videoId": "MhSat5J-6fA",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10657",
+      "videoId": "GQ7FTuoFhbk",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10758",
+      "videoId": "6L-sxaRdQYI",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10780",
+      "videoId": "APCnFTLGMPc",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10782",
+      "videoId": "hK3BIOwKLUU",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10868",
+      "videoId": "voU7LE6xfm4",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10890",
+      "videoId": "5XB8lU8vAlY",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10954",
+      "videoId": "_PJKpaAvqtg",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10964",
+      "videoId": "WSe_Wh_O0Fo",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "10968",
+      "videoId": "hrR7AHuk_wE",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "11047",
+      "videoId": "eLV3HYSIbVY",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "11048",
+      "videoId": "RBqnOPaBUck",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "11049",
+      "videoId": "L8h8SXdXKuc",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "11050",
+      "videoId": "pREIbWMgWLQ",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "11413",
+      "videoId": "qcj1wYIPfYM",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "11516",
+      "videoId": "JZByJUqmh7k",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "12253",
+      "videoId": "ELKrzb7ZUTI",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "12575",
+      "videoId": "m9MeH6jqEWc",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "12815",
+      "videoId": "SfyEkbr_wl0",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "13260",
+      "videoId": "AA-S0ccQCf8",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "14742",
+      "videoId": "aRqZ3Wc57Oo",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "14749",
+      "videoId": "aJAPkgrBezs",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "15047",
+      "videoId": "Ce6tKN0qQP8",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "15059",
+      "videoId": "H5QLx5OpSfY",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "15483",
+      "videoId": "2OTVGbolfLo",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "15489",
+      "videoId": "YKVKRCrFlyE",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "15573",
+      "videoId": "EbBzRKDWg5g",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "15869",
+      "videoId": "rviMPgTw0fM",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "16160",
+      "videoId": "L1gw93kqL1w",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "16521",
+      "videoId": "l0eGsQ2ekGs",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "16737",
+      "videoId": "8xcK5Hz5x3s",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "17936",
+      "videoId": "GxTNs8ZWgu4",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "17948",
+      "videoId": "jxy54-8k7Qg",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "18411",
+      "videoId": "B7n0SIpZUs4",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "18787",
+      "videoId": "xGLs7wAHt0c",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "18814",
+      "videoId": "1u7ua1uYjEI",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "19148",
+      "videoId": "Tv5PFvTBCS8",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "19412",
+      "videoId": "UcSpdyplJag",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "19913",
+      "videoId": "My47GPOhT1k",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "25051",
+      "videoId": "zvpcDAwfdnE",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "29748",
+      "videoId": "vvaitlWHT-c",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "30110",
+      "videoId": "RxJa27zivdg",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "32512",
+      "videoId": "Pq0LNVCiA8k",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "33115",
+      "videoId": "Pp5FYmIGjuc",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "33195",
+      "videoId": "O5QE3eNhWyw",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "34159",
+      "videoId": "O1xJ9mmuzZ8",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "37010",
+      "videoId": "ysLD9gy2Lho",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "37262",
+      "videoId": "W78MN6ac61w",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "37566",
+      "videoId": "QBEPhoh4fA8",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "37971",
+      "videoId": "CC7NxoM-GMU",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "45791",
+      "videoId": "sJD2nQiSGBc",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "49574",
+      "videoId": "1cOKFiOIJXE",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "64331",
+      "videoId": "2MahOJqcbtg",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "75206",
+      "videoId": "emjE3vQQjJo",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "75477",
+      "videoId": "ZXQuiNthVCQ",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "84428",
+      "videoId": "xB2FL-OfCYM",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "85395",
+      "videoId": "2MahOJqcbtg",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "89316",
+      "videoId": "cBUZjVuCfu0",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "89429",
+      "videoId": "Jb-AzMgEvGE",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "89791",
+      "videoId": "TIidraEXLd8",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "93943",
+      "videoId": "7KMe38cwCr4",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "97879",
+      "videoId": "D1XKyDIqYfQ",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "98634",
+      "videoId": "8b0ankDEFWs",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "99991",
+      "videoId": "TXlHOYQ_LrE",
+      "evidence": "archive-karaoke-brand-label"
+    },
+    {
+      "number": "7267",
+      "videoId": "WLiOnkUbQ3M",
+      "evidence": "explicit-instrumental-unique"
+    },
+    {
+      "number": "20155",
+      "videoId": "wRWaaTNClsU",
+      "evidence": "explicit-instrumental-unique"
+    },
+    {
+      "number": "21491",
+      "videoId": "Z7IkU83EjzA",
+      "evidence": "explicit-instrumental-unique"
+    },
+    {
+      "number": "22238",
+      "videoId": "53TdaptlJVE",
+      "evidence": "explicit-instrumental-unique"
+    },
+    {
+      "number": "79424",
+      "videoId": "bKw82O453zE",
+      "evidence": "explicit-instrumental-unique"
+    }
+  ]
+}
