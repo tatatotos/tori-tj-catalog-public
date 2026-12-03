@@ -274,6 +274,7 @@ def main():
         obj = pages[p]
         obj["revision"] = hashlib.sha256(packed(obj["songs"]).encode("utf-8")).hexdigest()[:12]
         write_json(p, obj, opts.apply, modified)
+    category_synced = sync_category_video_fields(root, master, opts.apply, modified)
     if new_numbers:
         p = root / "v2/info.json"
         info = json.loads(p.read_text(encoding="utf-8"))
@@ -306,10 +307,40 @@ def main():
         "pendingApproved": pending,
         "playbackRequiresEditorBakedVRCUrl": True,
         "existingWorldShardPathsPreserved": True,
+        "categoryVideoFieldsSynchronized": category_synced,
     }
     write_json(root / "v2/auto-update-status.json", report, opts.apply, modified)
     print(json.dumps({**report, "filesToWrite": len(modified), "applied": opts.apply},
                      ensure_ascii=False, indent=2))
+
+
+def sync_category_video_fields(root, master, apply, modified):
+    """Fill stale browser video fields without changing existing URLs or paths."""
+    pending = []
+    count = 0
+    for path in sorted((root / "v2/category").glob("*/*.json")):
+        obj = json.loads(path.read_text(encoding="utf-8"))
+        if obj.get("schema") != 2 or obj.get("mode") != "category":
+            raise ValueError("Unexpected category shard")
+        changed = False
+        for row in obj["songs"]:
+            canonical = master.get(str(row[0]))
+            if canonical is None or tuple(row[1:3]) != tuple(canonical[1:3]):
+                raise ValueError("Category identity conflict " + str(row[0]))
+            if row[5] and row[5] != canonical[5]:
+                raise ValueError("Existing category video conflict " + str(row[0]))
+            if not row[5] and canonical[5]:
+                row[3], row[5], row[7] = canonical[3], canonical[5], canonical[7]
+                count += 1
+                changed = True
+        if changed:
+            obj["revision"] = hashlib.sha256(packed(obj["songs"]).encode("utf-8")).hexdigest()[:12]
+            if len(obj["songs"]) > 500 or len(packed(obj).encode("utf-8")) + 1 > 98304:
+                raise ValueError("Category shard exceeds baked size limit")
+            pending.append((path, obj))
+    for path, obj in pending:
+        write_json(path, obj, apply, modified)
+    return count
 
 
 if __name__ == "__main__":
