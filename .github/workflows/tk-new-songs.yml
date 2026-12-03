@@ -1,5 +1,8 @@
 name: TK 노래방 신곡 업데이트
 on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json']
   schedule:
     - cron: '0 21 * * *' # 06:00 Asia/Seoul; GitHub may queue scheduled runs
   workflow_dispatch:
@@ -35,8 +38,10 @@ jobs:
           python -m pip install --disable-pip-version-check 'lxml>=5,<7'
           python tools/test_tk_new_songs.py
       - name: Check official recent lists and build three-day chart and monthly posters
+        if: ${{ github.event_name != 'push' }}
         run: python tools/tk_new_songs.py collect
       - name: Save additive archive and outbox
+        if: ${{ github.event_name != 'push' }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -53,7 +58,7 @@ jobs:
           cp index.html new-songs.js new-songs.css /tmp/tk-public/
           cp -r v2 /tmp/tk-public/v2
           cp status.json /tmp/tk-public/status.json
-          cp -r new-songs /tmp/tk-public/new-songs
+          if [ -d new-songs ]; then cp -r new-songs /tmp/tk-public/new-songs; fi
           rm -f /tmp/tk-public/new-songs/state.json
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -62,6 +67,7 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@v4
       - name: Notify Discord only about new song numbers
+        if: ${{ github.event_name != 'push' }}
         env:
           DISCORD_NEW_SONGS_WEBHOOK: ${{ secrets.DISCORD_NEW_SONGS_WEBHOOK }}
         run: python tools/tk_new_songs.py notify

@@ -9,8 +9,10 @@ import os
 from pathlib import Path
 import re
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from lxml import html as lh
 
@@ -59,8 +61,11 @@ def parse_tj(payload, month):
     rows = []
     for x in data['items']:
         release = str(x.get('publishdate') or '')[:10]
-        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', release) or release[:7].replace('-', '') != month:
+        # Official endpoint returns a rolling interval beginning at searchYm,
+        # including subsequent months (confirmed against the public page API).
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', release) or release[:7].replace('-', '') < month:
             raise ValueError('TJ unexpected release date')
+        dt.date.fromisoformat(release)
         rows.append(row('TJ', x['pro'], x['indexTitle'], x['indexSong'], release,
                         TJ + '?searchYm=' + month))
     return rows
@@ -99,7 +104,12 @@ def parse_ky(raw, page):
         rows.append(row('KY', n, title[0].text_content(), cell('search_chart_sng')[0].text_content(),
                         release.replace('.', '-'), KY + '?s_page=' + str(page)))
     if not rows:
-        raise ValueError('KY empty or changed markup')
+        # KY renders a complete table header even one page past the end and
+        # still shows a next link. Accept that terminal page only after page 1.
+        headers=doc.xpath('//form[@id="search_chart_frm"]//li[contains(@class,"search_chart_num") and normalize-space(.)="곡번호"]')
+        if page > 1 and headers:
+            return [], None
+        raise ValueError('KY empty or changed markup at page '+str(page))
     next_pages = []
     for href in doc.xpath('//div[contains(@class,"search_chart_page_nav")]//a/@href'):
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(href).query)
@@ -118,6 +128,7 @@ def ky_recent(today):
             raise ValueError('KY repeated pagination')
         seen |= ids
         rows += batch
+        print('KY page',page,'rows',len(batch),flush=True)
         page = following
         if page:
             time.sleep(1.5)
@@ -156,6 +167,44 @@ def update(state, snapshots, errors, today, timestamp):
 
 def sort_rows(rows):
     return sorted(rows, key=lambda r:(r['provider'] != 'TJ', -int(r['addedDate'].replace('-', '')), int(r['number'])))
+
+def song_key(value):
+    return ''.join(c for c in unicodedata.normalize('NFKC',value).casefold() if c.isalnum())
+
+def verified_recent_videos(state, today):
+    """Only exact title+artist from the official TJ feed, then live oEmbed check.
+    No search URL or fabricated ID is published as a confirmed video.
+    """
+    targets=[r for r in state['songs'].values() if r['provider']=='TJ' and
+             r['addedDate'] >= (today-dt.timedelta(days=2)).isoformat() and r['videoStatus']!='확인됨']
+    if not targets:
+        return
+    channel='UCZUhx8ClCv6paFW7qi3qljg'
+    try:
+        doc=ET.fromstring(get('https://www.youtube.com/feeds/videos.xml?channel_id='+channel))
+        ns={'a':'http://www.w3.org/2005/Atom','yt':'http://www.youtube.com/xml/schemas/2015'}
+        matches={}
+        for entry in doc.findall('a:entry',ns):
+            if entry.findtext('yt:channelId','',ns)!=channel:continue
+            title=entry.findtext('a:title','',ns)
+            found=re.fullmatch(r'\[TJ노래방\]\s*(.+?)\s+[-–—]\s+(.+?)\s*/\s*TJ Karaoke',title,re.I)
+            vid=entry.findtext('yt:videoId','',ns)
+            if found and re.fullmatch('[A-Za-z0-9_-]{11}',vid):
+                key=(song_key(found[1]),song_key(found[2]))
+                matches.setdefault(key,[]).append((vid,title))
+        for r in targets[:40]:
+            options=matches.get((song_key(r['title']),song_key(r['artist'])),[])
+            if len(options)!=1:continue
+            vid,title=options[0];watch='https://www.youtube.com/watch?v='+vid
+            try:
+                live=json.loads(get('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':watch,'format':'json'})))
+                if clean(live.get('title'))!=clean(title):continue
+                r.update(videoUrl=watch,videoStatus='확인됨',videoCheckedAt=dt.datetime.now(KST).isoformat(timespec='seconds'))
+            except Exception:
+                continue
+            time.sleep(1)
+    except Exception:
+        print('Official video feed unavailable; unverified links remain empty.')
 
 def poster(rows, month, page, pages):
     esc = html.escape
@@ -217,6 +266,7 @@ def collect(root):
             # Do not log response bodies or credentials.
             errors[provider] = type(e).__name__ + ': source unavailable or schema changed'
     additions = update(state, snapshots, errors, today, timestamp)
+    verified_recent_videos(state,today)
     state['sourcesPublic'] = {k:{n:v for n,v in s.items() if n!='seen'} for k,s in state['sources'].items()}
     write(path, state)
     publish_files(root, state, today)

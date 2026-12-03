@@ -44,6 +44,13 @@ class ChartTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.parse_tj({'resultCode':'99','resultData':{'itemsTotalCount':1,'items':[]}},'202612')
 
+    def test_rolling_tj_month_and_ky_end_page(self):
+        x={'resultCode':'99','resultData':{'itemsTotalCount':1,'items':[dict(pro=1,indexTitle='곡',indexSong='가수',publishdate='2026-12-01')]}}
+        self.assertEqual(len(m.parse_tj(x,'202611')),1)
+        markup='<form id="search_chart_frm"><ul class="search_chart_list"><li class="search_chart_num">곡번호</li></ul></form>'
+        self.assertEqual(m.parse_ky(markup,2),([],None))
+        with self.assertRaises(ValueError):m.parse_ky(markup,1)
+
     def test_svg_escapes_source_text_and_paginates(self):
         r=dict(self.item(),addedDate='2026-12-04');r['title']='<script>bad</script>'
         svg=m.poster([r],'2026-12',1,1)
