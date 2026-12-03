@@ -2,7 +2,7 @@ name: TK 노래방 신곡 업데이트
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json']
+    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', '.github/workflows/tk-new-songs.yml']
   schedule:
     - cron: '0 21 * * *' # 06:00 Asia/Seoul; GitHub may queue scheduled runs
   workflow_dispatch:
@@ -45,6 +45,18 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m 'TK official new-song chart and monthly archive'
             git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Reconcile approved video candidates before Pages snapshot
+        run: |
+          set -euo pipefail
+          python tools/test_tori_catalog_autosync.py
+          python tools/tori_catalog_autosync.py --apply --no-rss
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v2 status.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'TK reconcile approved catalog links before Pages'
             git push origin HEAD:main
           fi
       - name: Pin published snapshot
