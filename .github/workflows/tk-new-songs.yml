@@ -2,7 +2,7 @@ name: TK 노래방 신곡 업데이트
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', '.github/workflows/tk-new-songs.yml']
+    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', 'new-songs/playback-ready.json', '.github/workflows/tk-new-songs.yml']
   schedule:
     - cron: '0 15 * * *' # 00:00 Asia/Seoul; GitHub may queue scheduled runs
   workflow_dispatch:
@@ -105,8 +105,7 @@ jobs:
       - name: Publish website before notifying Discord
         id: deploy
         uses: actions/deploy-pages@v4
-      - name: Notify Discord only about new song numbers
-        if: ${{ github.event_name != 'push' }}
+      - name: Notify Discord only about reservation-ready new song numbers
         env:
           DISCORD_NEW_SONGS_WEBHOOK: ${{ secrets.DISCORD_NEW_SONGS_WEBHOOK }}
         run: |
