@@ -313,6 +313,9 @@ def main():
     if new_numbers and opts.apply and (root / "tools/tori_artist_alias_index.py").exists():
         import tori_artist_alias_index
         tori_artist_alias_index.main(root, True)
+        if (root / "tools/tori_artist_alias_legacy.py").exists():
+            import tori_artist_alias_legacy
+            tori_artist_alias_legacy.main(root, True)
     print(json.dumps({**report, "filesToWrite": len(modified), "applied": opts.apply},
                      ensure_ascii=False, indent=2))
 
