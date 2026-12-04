@@ -72,6 +72,10 @@ def combine_state(remote, local):
         raise ValueError("Missing local scan progress")
     if remote is None:
         return dict(local)
+    remote_pass = int(remote.get("sweepPass", 1))
+    local_pass = int(local.get("sweepPass", 1))
+    if remote_pass != local_pass:
+        return dict(local if local_pass > remote_pass else remote)
     result = dict(remote if str(remote.get("lastRun", "")) > str(local.get("lastRun", "")) else local)
     for name in ("일본곡", "팝송", "가요"):
         left = int(remote.get("cursors", {}).get(name, 0))
