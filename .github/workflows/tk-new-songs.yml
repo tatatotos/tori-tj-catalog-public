@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', '.github/workflows/tk-new-songs.yml']
   schedule:
-    - cron: '0 21 * * *' # 06:00 Asia/Seoul; GitHub may queue scheduled runs
+    - cron: '59 14 * * *' # 23:59 Asia/Seoul; GitHub may queue scheduled runs
   workflow_dispatch:
 permissions:
   contents: write
