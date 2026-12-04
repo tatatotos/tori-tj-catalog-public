@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', '.github/workflows/tk-new-songs.yml']
   schedule:
-    - cron: '59 14 * * *' # 23:59 Asia/Seoul; GitHub may queue scheduled runs
+    - cron: '0 15 * * *' # 00:00 Asia/Seoul; GitHub may queue scheduled runs
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,6 +35,9 @@ jobs:
       - name: Check official recent lists and build three-day chart and monthly posters
         if: ${{ github.event_name != 'push' }}
         run: python tools/tk_new_songs.py collect
+      - name: Collect official TJ combined TOP100
+        continue-on-error: true
+        run: python tools/tk_top100.py
       - name: Save additive archive and outbox
         if: ${{ github.event_name != 'push' }}
         run: |
@@ -55,6 +58,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add v2 status.json incoming/approved_songs.json new-songs/chart.json new-songs/months
+          if [ -f new-songs/top100.json ]; then git add new-songs/top100.json; fi
           if ! git diff --cached --quiet; then
             git commit -m 'TK reconcile approved catalog links before Pages'
             git push origin HEAD:main
