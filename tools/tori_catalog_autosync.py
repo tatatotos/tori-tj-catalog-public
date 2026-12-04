@@ -19,7 +19,7 @@ OFFICIAL_CHANNEL = "UCZUhx8ClCv6paFW7qi3qljg"
 INITIALS = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
 ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 N = re.compile(r"^[0-9]{1,8}$")
-MODES = ("number", "title", "artist")
+MODES = ("number", "title", "artist", "artist-alias")
 CATEGORIES = {"가요": "KOR", "팝송": "ENG", "일본곡": "JPN"}
 
 
@@ -310,6 +310,9 @@ def main():
         "categoryVideoFieldsSynchronized": category_synced,
     }
     write_json(root / "v2/auto-update-status.json", report, opts.apply, modified)
+    if new_numbers and opts.apply and (root / "tools/tori_artist_alias_index.py").exists():
+        import tori_artist_alias_index
+        tori_artist_alias_index.main(root, True)
     print(json.dumps({**report, "filesToWrite": len(modified), "applied": opts.apply},
                      ensure_ascii=False, indent=2))
 
