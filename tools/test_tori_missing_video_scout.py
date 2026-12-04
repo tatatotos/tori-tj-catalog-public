@@ -52,6 +52,23 @@ class ScoutTests(unittest.TestCase):
         official["title"] = "[TJ노래방] 그리운 날(Remix) - 노래가수 / TJ Karaoke"
         self.assertIsNotNone(scout.pick_video(remix, [official])[0])
 
+    def test_second_pass_exact_labelled_mr(self):
+        row = self.row("사랑", "김철수", "가요")
+        item = self.item("김철수 - 사랑 (MR)", "independent-channel")
+        self.assertEqual(scout.pick_fallback(row, [item])[1], "fallback-exact")
+        item["title"] = "김철수 - 사랑"
+        self.assertIsNone(scout.pick_fallback(row, [item])[0])
+        item["title"] = "박영희 - 사랑 (MR)"
+        self.assertIsNone(scout.pick_fallback(row, [item])[0])
+        item["title"] = "김철수 - 사랑 (남자키) (MR)"
+        self.assertIsNone(scout.pick_fallback(row, [item])[0])
+
+    def test_second_pass_state_not_merged_with_old_sweep(self):
+        old = {"schema": 1, "sweepScannedNumbers": ["6102"], "sweepComplete": True}
+        new = {"schema": 1, "sweepPass": 2, "sweepScannedNumbers": [], "sweepComplete": False}
+        self.assertEqual(publish.combine_state(old, new), new)
+        self.assertEqual(publish.combine_state(new, old), new)
+
     def test_duplicates_count_once_and_cursor(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
