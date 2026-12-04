@@ -2,6 +2,11 @@ name: TORI TJ complete remaining video sweep
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tori-tj-daily.yml']
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   actions: write
@@ -21,6 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: main
       - name: Python
         uses: actions/setup-python@v5
         with:
@@ -35,11 +41,12 @@ jobs:
       - name: Scan unexamined songs continuously with GitHub checkpoints
         id: sweep
         run: python tools/tori_continuous_sweep.py --limit 120 --workers 3 --max-cycles 35 --max-minutes 155
-      - name: Rebuild public Pages after scan
+      - name: Publish integrated catalog and playback slots
+        if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        run: gh workflow run tk-new-songs.yml --repo "${{ github.repository }}" --ref main
       - name: Continue unfinished healthy scan without a cron schedule
         if: ${{ steps.sweep.outputs.resume == 'true' }}
         env:

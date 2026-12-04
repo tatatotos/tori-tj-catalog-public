@@ -130,11 +130,13 @@ def pick_video(row, records):
 def youtube_query(row):
     title, artist, category = str(row[1]), str(row[2]), row[4]
     plain_title = ENDING_INFO.sub("", title).strip()
+    # Recheck remaining songs with provider-specific search terms.
+    artist = re.sub(r"(?i)\s*\((?:feat\.?|ft\.?|featuring)\s+[^)]*\)", "", artist).strip()
     if category == "일본곡":
         return f"【カラオケ】 {plain_title} {artist}"
     if category == "팝송":
         return f"{artist} {plain_title} instrumental karaoke"
-    return f"TJ노래방 {plain_title} {artist}"
+    return f"{plain_title} {artist} 금영 노래방"
 
 
 def search_ytdlp(row, exe, timeout):
