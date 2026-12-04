@@ -12,6 +12,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 from lxml import html as lh
@@ -175,8 +176,10 @@ def verified_recent_videos(state, today):
     """Only exact title+artist from the official TJ feed, then live oEmbed check.
     No search URL or fabricated ID is published as a confirmed video.
     """
+    pending_ids={sid for batch in state.get('pending',[]) for sid in batch['songIds']}
     targets=[r for r in state['songs'].values() if r['provider']=='TJ' and
-             r['addedDate'] >= (today-dt.timedelta(days=2)).isoformat() and r['videoStatus']!='확인됨']
+             (r['addedDate'] >= (today-dt.timedelta(days=2)).isoformat() or r['id'] in pending_ids)
+             and r['videoStatus']!='확인됨']
     if not targets:
         return
     channel='UCZUhx8ClCv6paFW7qi3qljg'
@@ -273,25 +276,57 @@ def collect(root):
     print(json.dumps(dict(newSongs=len(additions), errors=errors, checkedAt=timestamp), ensure_ascii=False))
 
 def reservation_ready(root, row):
-    # A published catalog entry alone does not make a VRChat VRCUrl playable.
-    # Only exact IDs acknowledged by a deployed-world or tested relay release
-    # may be announced as ready for reservation.
-    url = row.get('videoUrl', '')
-    match = re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})', url)
-    if row.get('videoStatus') != '확인됨' or not match:
-        return False
-    vid = match[1]
+    # Never announce an untested world release. After a one-time real VRChat
+    # relay playback test, verify each new immutable slot automatically.
     ready = read(root/'new-songs/playback-ready.json', {})
-    entry = ready.get('songs', {}).get(row['id'], {})
-    if not (entry.get('videoId') == vid and entry.get('reservationVerified') is True
-            and entry.get('release') and entry.get('checkedAt')):
-        return False
     if row['provider'] != 'TJ':
-        return False  # KY-only reservation path not yet deployed.
+        return False
+    candidate = None
     for file in (root/'v2/number'/row['number'][:3]).glob('*.json'):
-        for candidate in read(file, {}).get('songs', []):
-            if len(candidate) > 5 and str(candidate[0]) == row['number'] and candidate[5] == vid:
-                return True
+        for item in read(file, {}).get('songs', []):
+            if len(item) > 5 and str(item[0]) == row['number']:
+                candidate = item
+                break
+        if candidate is not None:
+            break
+    if candidate is None:
+        return False
+    vid = candidate[5]
+    if not isinstance(vid,str) or not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid):
+        return False
+    entry = ready.get('songs', {}).get(row['id'], {})
+    if (entry.get('videoId') == vid and entry.get('reservationVerified') is True
+            and entry.get('release') and entry.get('checkedAt')):
+        return True
+    release = ready.get('relayRelease', {})
+    base='https://tori-tk-song-relay.tori320.workers.dev/v1/play/'
+    if not (release.get('reservationVerified') is True and release.get('release')
+            and release.get('checkedAt') and release.get('baseUrl') == base):
+        return False
+    reg = read(root/'v2/relay-slots.json', {})
+    slot = reg.get('current', {}).get(row['id'])
+    if type(slot) is not int or not 0 <= slot < 16384 or len(candidate)<10 or candidate[9]!=slot:
+        return False
+    record=reg.get('entries',{}).get(str(slot),{})
+    if record.get('song')!=row['id'] or record.get('videoId')!=vid:
+        return False
+    # Check the deployed public search shard, not merely the GitHub checkout.
+    try:
+        published=json.loads(get(SITE.rstrip('/')+'/v2/number/'+row['number'][:3]+'/0.json'))
+        if not any(len(x)>9 and str(x[0])==row['number'] and x[5]==vid and x[9]==slot
+                   for x in published.get('songs',[])):
+            return False
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                return None
+        request=urllib.request.Request(base+str(slot),method='HEAD')
+        try:
+            urllib.request.build_opener(NoRedirect).open(request,timeout=12)
+        except urllib.error.HTTPError as err:
+            return (err.code==302 and err.headers.get('Location')=='https://www.youtube.com/watch?v='+vid
+                    and err.headers.get('X-TK-Song')==row['id'])
+    except Exception:
+        return False
     return False
 
 def notify(root):
