@@ -21,23 +21,24 @@
  .song-heading{align-items:baseline;gap:5px 8px}
  .song-heading .num{padding:7px 9px}
 }
-</style><link rel="stylesheet" href="new-songs.css"></head><body><header>♪ TORI SONGBOOK <small>TJ · VRChat</small></header><main><h1>오늘은 어떤 노래를 부를까요?</h1><p>토리 노래방의 모든 곡을 한곳에서 검색하세요.</p><div class="stats"><div class="stat"><span>전체 등록곡</span><strong id="total">—</strong></div><div class="stat"><span>영상 후보 확보</span><strong id="matched">—</strong></div><div class="stat"><span>영상 미확보</span><strong id="missing">—</strong></div></div><p id="progress" class="hint"></p><div class="chart-tabs" role="tablist" aria-label="노래책 메뉴"><button id="tab-search" role="tab" aria-selected="true" aria-controls="search-panel">전체 곡 검색</button><button id="tab-news" role="tab" aria-selected="false" aria-controls="news-panel">신곡차트</button></div><section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>TK 노래방 신곡 업데이트</h2><span>TJ 우선 · 금영 KY</span></div><p id="chart-updated" class="chart-note" role="status">공식 목록 확인 중…</p><div class="chart-toolbar"><button id="chart-recent">최근 3일</button><button id="chart-archive">월별 목록 · 포스터</button><button id="chart-favorites" aria-pressed="false">★ 즐겨찾기</button><select id="chart-month" aria-label="보관 월" hidden></select></div><p class="chart-note">즐겨찾기와 예약목록은 이 브라우저에 저장됩니다. 웹 예약은 VRChat 월드로 전송되지 않습니다.</p><p id="chart-message" class="chart-note" role="status"></p><div id="chart-content"></div><div id="chart-queue" class="web-queue"></div></section><section id="search-panel" class="panel" role="tabpanel"><form id="form" class="search"><input id="q" placeholder="곡명 · 가수 · TJ 번호 · 초성 검색" aria-label="검색어"><button class="primary" id="go">검색</button></form><p class="hint">초성·완성형 혼합 검색: ㅂ → ㅂㅌ → ㅂㅌㅅ → ㅂㅌㅅㄴㄷ · 방ㅌㅅㄴㄷ · 방 탄 · 방 ㅌ ㅅㄴㄷ · 방탄소년단</p><div id="status" role="status">검색어를 입력하면 등록된 모든 곡에서 찾아줍니다.</div><p id="source-note" class="hint">검색 범위는 현재 공개 저장소에 등록된 곡입니다. 등록 원본에 빠진 곡은 검색 결과에도 나오지 않으므로 원본 데이터 보완이 필요합니다.</p><div id="results"></div><div id="sentinel" aria-hidden="true"></div></section></main><footer>TORI WORLD · 영상 후보는 실제 VRChat 재생 검증을 의미하지 않습니다. · <a href="v2/info.json">VRChat 데이터</a></footer><script>
+</style><link rel="stylesheet" href="new-songs.css"></head><body><header>♪ TORI SONGBOOK <small>TJ · KY · VRChat</small></header><main><h1>오늘은 어떤 노래를 부를까요?</h1><p>토리 노래방의 모든 곡을 한곳에서 검색하세요.</p><div class="stats"><div class="stat"><span>전체 등록곡</span><strong id="total">—</strong></div><div class="stat"><span>영상 후보 확보</span><strong id="matched">—</strong></div><div class="stat"><span>영상 미확보</span><strong id="missing">—</strong></div></div><p id="progress" class="hint"></p><div class="chart-tabs" role="tablist" aria-label="노래책 메뉴"><button id="tab-search" role="tab" aria-selected="true" aria-controls="search-panel">전체 곡 검색</button><button id="tab-news" role="tab" aria-selected="false" aria-controls="news-panel">신곡차트</button></div><section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>TK 노래방 신곡 업데이트</h2><span>TJ 우선 · 금영 KY</span></div><p id="chart-updated" class="chart-note" role="status">공식 목록 확인 중…</p><div class="chart-toolbar"><button id="chart-recent">최근 3일</button><button id="chart-archive">월별 목록 · 포스터</button><button id="chart-favorites" aria-pressed="false">★ 즐겨찾기</button><select id="chart-month" aria-label="보관 월" hidden></select></div><p class="chart-note">즐겨찾기와 예약목록은 이 브라우저에 저장됩니다. 웹 예약은 VRChat 월드로 전송되지 않습니다.</p><p id="chart-message" class="chart-note" role="status"></p><div id="chart-content"></div><div id="chart-queue" class="web-queue"></div></section><section id="search-panel" class="panel" role="tabpanel"><form id="form" class="search"><input id="q" placeholder="곡명 · 가수 · TJ 번호 · 초성 검색" aria-label="검색어"><button class="primary" id="go">검색</button></form><p class="hint">초성·완성형 혼합 검색: ㅂ → ㅂㅌ → ㅂㅌㅅ → ㅂㅌㅅㄴㄷ · 방ㅌㅅㄴㄷ · 방 탄 · 방 ㅌ ㅅㄴㄷ · 방탄소년단</p><div id="status" role="status">검색어를 입력하면 등록된 모든 곡에서 찾아줍니다.</div><p id="source-note" class="hint">검색 범위는 현재 공개 저장소에 등록된 곡입니다. 등록 원본에 빠진 곡은 검색 결과에도 나오지 않으므로 원본 데이터 보완이 필요합니다.</p><div id="results"></div><div id="sentinel" aria-hidden="true"></div></section></main><footer>TORI WORLD · 영상 후보는 실제 VRChat 재생 검증을 의미하지 않습니다. · <a href="v2/info.json">VRChat 데이터</a></footer><script>
 
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('ko-KR');
 const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',BATCH=60;
-let catalogPromise=null,catalog=[],results=[],shown=0,searchRun=0,searchBusy=false;
+let catalogPromise=null,catalog=[],results=[],shown=0,searchRun=0,searchBusy=false,providerData=null;
 async function json(path){const r=await fetch(path);if(!r.ok)throw new Error(path+': HTTP '+r.status);return r.json()}
 // Use NFC to preserve compatibility initials (ㅂ, ㅌ, ㅅ); NFKC converts them to another alphabet.
 const norm=s=>String(s??'').normalize('NFC').toLowerCase().replace(/\s+/g,'');
 function first(c){const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?initials[Math.floor(n/588)]:c}
 function matching(s,q){s=norm(s);q=norm(q);if(!q)return true;for(let i=0;i<=s.length-q.length;i++){let ok=true;for(let j=0;j<q.length;j++){const a=q[j],b=s[i+j];if(a!==b&&!(initials.includes(a)&&first(b)===a)){ok=false;break}}if(ok)return true}return false}
 function artistMatches(s,q){return matching(s,q)||(q==='아이유'&&/\biu\b/i.test(s))}
-function matches(r,q){return String(r[0]).startsWith(q)||matching(r[1],q)||artistMatches(r[2],q)}
+function matches(r,q){const m=r[8]||{},p=q.match(/^(tj|ky):?(\d+)$/);if(p)return (p[1]==='tj'?[m.tj]:m.ky||[]).some(n=>String(n||'').startsWith(p[2]));return (m.tj&&m.tj.startsWith(q))||(m.ky||[]).some(n=>n.startsWith(q))||matching(r[1],q)||artistMatches(r[2],q)}
 function rank(r,q){if(norm(r[2])===q)return 0;if(artistMatches(r[2],q))return 1;if(norm(r[1])===q)return 2;if(norm(r[1]).startsWith(q))return 3;return 4}
 async function getCatalog(){
  if(catalogPromise)return catalogPromise;
  catalogPromise=(async()=>{
   const manifest=await json('v2/manifest.json');
+  providerData=await json('v2/provider-numbers.json').catch(()=>({aliases:{},kyOnly:[],review:[]}));
   const paths=[];
   for(const [bucket,n] of Object.entries(manifest.nonEmptyBuckets)){
    if(!bucket.startsWith('category/'))continue;
@@ -51,7 +52,9 @@ async function getCatalog(){
    $('status').textContent='전체 노래 데이터 읽는 중: '+done+'/'+paths.length+'묶음 · '+fmt(loaded.length)+'곡';
   }
   const unique=new Map();
-  for(const r of loaded)unique.set(String(r[0]),r);
+  for(const r of loaded)unique.set(String(r[0]),[...r,{tj:String(r[0]),ky:[]}]);
+  for(const [ky,tj] of Object.entries(providerData.aliases||{})){const r=unique.get(tj);if(r)r[8].ky.push(ky)}
+  for(const r of providerData.kyOnly||[])unique.set('KY:'+r.kyNumber,['KY:'+r.kyNumber,r.title,r.artist,!!r.videoId,'가요',r.videoId,r.category,'KY_ONLY',{tj:'',ky:[r.kyNumber]}]);
   catalog=Array.from(unique.values());
   return catalog;
  })().catch(err=>{catalogPromise=null;throw err});
@@ -59,11 +62,11 @@ async function getCatalog(){
 }
 function el(tag,text,className){const n=document.createElement(tag);n.textContent=text??'';if(className)n.className=className;return n}
 function songElement(r){
- const line=el('div','','song'),n=el('button',String(r[0]),'num');n.type='button';n.title='TJ 곡 번호 복사';
- n.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(String(r[0]));n.textContent='복사됨';setTimeout(()=>n.textContent=r[0],1100)}catch{window.prompt('곡 번호 복사',String(r[0]))}});
+ const line=el('div','','song'),m=r[8]||{tj:String(r[0]),ky:[]};
+ function numberButton(provider,num){const n=el('button',provider+' '+num,'num');n.type='button';n.title=provider+' 곡 번호 복사';n.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(num);n.textContent='복사됨';setTimeout(()=>n.textContent=provider+' '+num,1100)}catch{window.prompt('곡 번호 복사',num)}});return n}
  const detail=el('div','','song-info');
  const heading=el('div','','song-heading'),title=el('strong',String(r[1]),'song-title');
- heading.append(n,title);
+ if(m.tj)heading.append(numberButton("TJ",m.tj));for(const ky of m.ky||[])heading.append(numberButton("KY",ky));heading.append(title);
  const artist=el('div','','artist');artist.append(el('b','가수: '),document.createTextNode(String(r[2])));
  detail.append(heading,artist);
  const state=el('span',r[3]?'후보 확보':'미확보','state '+(r[3]?'yes':'no'));
@@ -88,8 +91,8 @@ async function search(){
  try{
   const all=await getCatalog();if(run!==searchRun)return;
   results=all.filter(r=>matches(r,q));
-  if(q)results.sort((a,b)=>rank(a,q)-rank(b,q)||Number(a[0])-Number(b[0]));
-  else results.sort((a,b)=>Number(a[0])-Number(b[0]));
+  if(q)results.sort((a,b)=>rank(a,q)-rank(b,q)||Number(a[8]?.tj||a[8]?.ky?.[0]||0)-Number(b[8]?.tj||b[8]?.ky?.[0]||0));
+  else results.sort((a,b)=>Number(a[8]?.tj||a[8]?.ky?.[0]||0)-Number(b[8]?.tj||b[8]?.ky?.[0]||0));
   const artists=q?results.filter(r=>artistMatches(r[2],q)).length:0;
   $('status').textContent=fmt(results.length)+'곡 검색 결과'+(q?' · 가수 일치 '+fmt(artists)+'곡':'')+' · 아래로 내리면 계속 표시됩니다.';
   if(!results.length)$('results').append(el('p','일치하는 곡이 없습니다. 저장소의 곡 정보에 누락된 항목이 있을 수 있습니다.','hint'));
@@ -100,10 +103,10 @@ async function search(){
 $('form').addEventListener('submit',e=>{e.preventDefault();search()});
 let delay=null;
 $('q').addEventListener('input',()=>{if(!catalog.length)return;clearTimeout(delay);delay=setTimeout(search,250)});
-Promise.all([json('v2/auto-update-status.json'),json('v2/missing-search-status.json')]).then(([a,b])=>{
- $('total').textContent=fmt(a.publishedSongCount);
+Promise.all([json('v2/auto-update-status.json'),json('v2/missing-search-status.json'),json('v2/provider-numbers.json').catch(()=>({kyOnly:[]}))]).then(([a,b,d])=>{
+ $('total').textContent=fmt(a.publishedSongCount+(d.kyOnly||[]).length);
  $('matched').textContent=fmt(a.catalogVideoCandidates);
- $('missing').textContent=fmt(a.songsWithoutVideoCandidate);
+ $('missing').textContent=fmt(a.songsWithoutVideoCandidate+(d.kyOnly||[]).filter(r=>!r.videoId).length);
  $('progress').textContent='전수 검색 '+fmt(b.sweepExamined)+' / '+fmt(b.sweepInitialMissing)+'곡 · '+(b.sweepComplete?'완료':'진행 중')+' · 실제 VRChat 재생 검증 미완료 · 갱신 '+new Date(a.checkedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
 }).catch(()=>{$('progress').textContent='수집 현황을 불러오지 못했습니다.'});
 
