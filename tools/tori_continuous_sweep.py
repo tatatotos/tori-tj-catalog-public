@@ -64,7 +64,8 @@ def main():
     try:
         while batches < args.max_cycles and time.monotonic() - start < args.max_minutes * 60:
             current = read(STATE) if STATE.exists() else {}
-            if current.get("sweepComplete") is True and current.get("sweepInitialMissing", 0) > 0:
+            if (int(current.get("sweepPass", 1)) == int(os.getenv("TORI_SCOUT_PASS", "1"))
+                and current.get("sweepComplete") is True and current.get("sweepInitialMissing", 0) > 0):
                 print("SWEEP_ALREADY_COMPLETED", flush=True)
                 break
             print("SWEEP_CYCLE", batches + 1, "already_examined",
