@@ -67,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           python tools/tk_relay_slots.py
-          git add v2
+          git add v2 new-songs/top100.json
           if ! git diff --cached --quiet; then
             git commit -m 'TK assign immutable playback slots'
             git push origin HEAD:main
