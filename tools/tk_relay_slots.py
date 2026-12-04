@@ -13,10 +13,16 @@ def main():
  # Append-only immutable slot identity, never reassign a queued song.
  for f in sorted((ROOT/'new-songs/months').glob('*.json')):
   for s in load(f)['songs']:
-   if s['videoStatus']!='확인됨':continue
-   m=re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})',s.get('videoUrl',''))
-   if not m or not re.fullmatch(r'(TJ|KY):[0-9]{1,8}',s['id']):continue
-   vid=m[1];old=reg['current'].get(s['id'])
+   # Prefer the canonical integrated catalog candidate for TJ songs. For KY,
+   # keep only explicitly confirmed source videos; never change provider IDs.
+   identity=s['id']
+   if not re.fullmatch(r'(TJ|KY):[0-9]{1,8}',identity):continue
+   url=s.get('videoUrl','') if s.get('videoStatus')=='확인됨' else ''
+   if identity.startswith('TJ:') and s.get('catalogId')==identity:
+    url=s.get('catalogVideoUrl') or url
+   m=re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})',url)
+   if not m:continue
+   vid=m[1];old=reg['current'].get(identity)
    if old is not None and reg['entries'][str(old)]['videoId']==vid:continue
    i=reg['next']
    if i>=CAPACITY or str(i) in reg['entries']:raise RuntimeError('relay slots exhausted or reused')
@@ -42,5 +48,15 @@ def main():
     obj['revision']=hashlib.sha256(json.dumps(obj['songs'],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()[:12]
     assert len(json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode())+1<=98304
     save(f,obj)
+ # Include the slot in live popularity data only if the video IDs agree.
+ chart=ROOT/'new-songs/top100.json'
+ if chart.exists():
+  obj=load(chart)
+  for row in obj['songs']:
+   i=reg['current'].get('TJ:'+str(row['number']))
+   if i is not None and reg['entries'][str(i)]['videoId']==row.get('videoId'):
+    row['relaySlot']=i
+   else:row.pop('relaySlot',None)
+  save(chart,obj)
  print('relay slots',reg['next'],'row updates',count)
 if __name__=='__main__':main()
