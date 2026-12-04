@@ -272,6 +272,28 @@ def collect(root):
     publish_files(root, state, today)
     print(json.dumps(dict(newSongs=len(additions), errors=errors, checkedAt=timestamp), ensure_ascii=False))
 
+def reservation_ready(root, row):
+    # A published catalog entry alone does not make a VRChat VRCUrl playable.
+    # Only exact IDs acknowledged by a deployed-world or tested relay release
+    # may be announced as ready for reservation.
+    url = row.get('videoUrl', '')
+    match = re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})', url)
+    if row.get('videoStatus') != '확인됨' or not match:
+        return False
+    vid = match[1]
+    ready = read(root/'new-songs/playback-ready.json', {})
+    entry = ready.get('songs', {}).get(row['id'], {})
+    if not (entry.get('videoId') == vid and entry.get('reservationVerified') is True
+            and entry.get('release') and entry.get('checkedAt')):
+        return False
+    if row['provider'] != 'TJ':
+        return False  # KY-only reservation path not yet deployed.
+    for file in (root/'v2/number'/row['number'][:3]).glob('*.json'):
+        for candidate in read(file, {}).get('songs', []):
+            if len(candidate) > 5 and str(candidate[0]) == row['number'] and candidate[5] == vid:
+                return True
+    return False
+
 def notify(root):
     path = root/'new-songs/state.json'
     state = read(path, {})
@@ -284,12 +306,16 @@ def notify(root):
         raise SystemExit('Discord webhook secret is missing or invalid; outbox retained.')
     check_hook(hook)
     for batch in list(pending):
-        rows = sort_rows([state['songs'][s] for s in batch['songIds']])
+        rows = sort_rows([state['songs'][s] for s in batch['songIds'] if reservation_ready(root,state['songs'][s])])
+        if not rows:
+            print('Discord deferred: no reservation-ready songs in '+batch['id'])
+            continue
+        delivered = {r['id'] for r in rows}
         lines = [f'{r["provider"]} {r["number"]} · {r["title"]} / {r["artist"]}' for r in rows[:12]]
         text = '\n'.join(lines)
         payload = dict(username='TK 노래방 신곡 업데이트', allowed_mentions={'parse':[]},
                        embeds=[dict(title='TK 노래방 신곡 업데이트', url=SITE+'#new-songs',
-                                    description=(f'새 곡 번호 **{len(rows)}곡**이 추가됐어요.\n\n'+text)[:3500],
+                                    description=(f'예약 가능한 신곡 **{len(rows)}곡**이 추가됐어요.\n\n'+text)[:3500],
                                     color=0x6655DB, footer={'text':'최근 3일 신곡차트 · 월별 목록과 포스터는 웹사이트에서 확인'})])
         req = urllib.request.Request(hook+'?wait=true', data=json.dumps(payload).encode(),
                                      headers={'Content-Type':'application/json','User-Agent':AGENT}, method='POST')
@@ -301,7 +327,11 @@ def notify(root):
         except Exception:
             # Never print exception URL: it contains the webhook token.
             raise SystemExit('Discord send failed; unsent outbox retained. Check channel/webhook.') from None
-        pending.remove(batch)
+        remaining = [sid for sid in batch['songIds'] if sid not in delivered]
+        if remaining:
+            batch['songIds'] = remaining
+        else:
+            pending.remove(batch)
         write(path, state)
         print('Discord accepted new-song batch '+batch['id'])
 
