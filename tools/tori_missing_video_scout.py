@@ -127,11 +127,63 @@ def pick_video(row, records):
     return {"videoId": vid, "channel": channel, "title": raw}, "exact"
 
 
+def pick_fallback(row, records):
+    """Second sweep: explicit karaoke/MR label plus exact title and artist.
+    No cover, tutorial, vocal guide, altered key or alternate version.
+    """
+    strict, reason = pick_video(row, records)
+    if strict or reason == "ambiguous":
+        return strict, reason
+    found = {}
+    for record in records:
+        vid = str(record.get("id") or record.get("videoId") or "")
+        channel = str(record.get("channel_id") or record.get("channelId") or "")
+        raw = unescape(str(record.get("title", ""))).strip()
+        if not VALID_ID.fullmatch(vid) or not channel:
+            continue
+        if re.search(r"(?i)\b(?:cover|tutorial|reaction|vocal guide|with vocals|male key|female key|shorts|sped up|slowed|lyrics video)\b|커버|레슨|가이드보컬|남자키|여자키|키업|키다운|歌ってみた", raw):
+            continue
+        # Require a clearly labelled backing track, not a regular music video.
+        marker = r"(?i)(?:karaoke(?: version)?|instrumental(?: version)?|MR(?:/Inst\.?)?|노래방|반주|カラオケ|オフボーカル|off vocal)"
+        if not re.search(marker, raw):
+            continue
+        clean = re.sub(r"(?i)^\s*[\[【(（][^]】)）]*(?:karaoke|노래방|カラオケ|금영|KY ENTERTAINMENT)[^]】)）]*[\]】)）]\s*", "", raw)
+        clean = re.sub(r"(?i)\s*/\s*(?:TJ|KY)\s+Karaoke\s*$", "", clean)
+        clean = re.sub(r"(?i)\s*\(KY\.\s*\d+\)\s*$", "", clean)
+        # Strip only explicit standalone format labels, leaving arrangement tags.
+        for _ in range(4):
+            clean = re.sub(r"\s*[\[【(（]\s*" + marker.replace("(?i)", "") + r"\s*[\]】)）]\s*$", "", clean, flags=re.I)
+        clean = re.sub(r"\s*[-–—|]\s*" + marker.replace("(?i)", "") + r"\s*$", "", clean, flags=re.I)
+        parts = re.split(r"\s+[-–—/|]\s+", clean, maxsplit=1)
+        if len(parts) != 2:
+            continue
+        for title, artist in (parts, parts[::-1]):
+            title_ok = norm(title) == norm(row[1]) if VERSION.search(row[1]) else title_key(title) == title_key(row[1])
+            if title_ok and artist_key(artist) == artist_key(row[2]):
+                rank = 0 if channel == CHANNELS["TJ"] else 1 if channel == CHANNELS["KY"] else 2 if channel in CHANNELS.values() else 3
+                found[vid] = (rank, channel, raw)
+                break
+    if not found:
+        return None, "no-exact-labelled-backing-track"
+    best_rank = min(v[0] for v in found.values())
+    best = [(vid, v) for vid, v in found.items() if v[0] == best_rank]
+    if len(best) != 1:
+        return None, "ambiguous-fallback"
+    vid, (_, channel, raw) = best[0]
+    return {"videoId": vid, "channel": channel, "title": raw}, "fallback-exact"
+
+
 def youtube_query(row):
     title, artist, category = str(row[1]), str(row[2]), row[4]
     plain_title = ENDING_INFO.sub("", title).strip()
     # Recheck remaining songs with provider-specific search terms.
     artist = re.sub(r"(?i)\s*\((?:feat\.?|ft\.?|featuring)\s+[^)]*\)", "", artist).strip()
+    if os.getenv("TORI_SCOUT_PASS") == "2":
+        if category == "일본곡":
+            return f"{plain_title} {artist} カラオケ off vocal"
+        if category == "팝송":
+            return f"{artist} {plain_title} karaoke backing track"
+        return f"{plain_title} {artist} 노래방 MR 반주"
     if category == "일본곡":
         return f"【カラオケ】 {plain_title} {artist}"
     if category == "팝송":
@@ -143,7 +195,7 @@ def search_ytdlp(row, exe, timeout):
     args = [exe, "--ignore-config", "--flat-playlist", "--no-warnings",
             "--skip-download", "--no-playlist", "--socket-timeout", "7",
             "--retries", "0", "--extractor-retries", "0", "-j",
-            "ytsearch8:" + youtube_query(row)]
+            ("ytsearch16:" if os.getenv("TORI_SCOUT_PASS") == "2" else "ytsearch8:") + youtube_query(row)]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     try:
         result = subprocess.run(args, capture_output=True, timeout=timeout,
@@ -252,6 +304,9 @@ def main():
     if args.limit < 1 or args.limit > 120 or args.workers < 1 or args.workers > 5:
         raise ValueError("Search limit 1..120 and workers 1..5")
     missing = candidates(root)
+    sweep_pass = int(os.getenv("TORI_SCOUT_PASS", "1"))
+    if int(state.get("sweepPass", 1)) != sweep_pass:
+        state = {k: state.get(k, 0) for k in ("runs", "totalSearches", "totalNewCandidates")}
     sweep_seen = {str(n) for n in state.get("sweepScannedNumbers", [])}
     sweep_total = int(state.get("sweepInitialMissing", sum(len(v) for v in missing.values())))
     missing_unscanned = {
@@ -327,7 +382,7 @@ def main():
                     continue
                 searched.append(row)
                 searched_ids.add(str(row[0]))
-                match, reason = pick_video(row, videos)
+                match, reason = (pick_fallback(row, videos) if sweep_pass == 2 else pick_video(row, videos))
                 outcomes[reason] += 1
                 if match:
                     accepted[str(row[0])] = match["videoId"]
@@ -360,7 +415,7 @@ def main():
         if str(row[0]) not in updated_seen
     )
     next_state = {
-        "schema": 1, "cursors": advanced, "retryNumbers": pending_retry,
+        "schema": 1, "sweepPass": sweep_pass, "cursors": advanced, "retryNumbers": pending_retry,
         "sweepScannedNumbers": sorted(updated_seen, key=int),
         "sweepInitialMissing": sweep_total,
         "sweepRemainingToExamine": unexamined_count,
@@ -371,7 +426,7 @@ def main():
         "totalNewCandidates": int(state.get("totalNewCandidates", 0)) + additions,
     }
     report = {
-        "schema": 1, "checkedAt": stamp(), "method": method,
+        "schema": 1, "sweepPass": sweep_pass, "checkedAt": stamp(), "method": method,
         "remainingBefore": sum(len(x) for x in missing.values()),
         "searched": len(searched), "selected": len(selected),
         "newStrictVideoCandidates": additions, "pausedForProviderErrors": blocked,
@@ -384,7 +439,7 @@ def main():
         "sweepComplete": unexamined_count == 0,
         "outcomes": dict(outcomes), "cursors": advanced,
         "verifiedVRChatPlayable": False,
-        "notes": "Only strict channel+title+artist matches; playback not tested",
+        "notes": "Exact title and artist; explicit backing track label for pass 2; playback not tested",
     }
     if not args.dry_run:
         write_json(manifest_path, manifest)
