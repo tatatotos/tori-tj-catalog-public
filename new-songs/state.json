@@ -216,6 +216,8 @@
         "71670",
         "71672",
         "71674",
+        "71675",
+        "71676",
         "71712",
         "71713",
         "71714",
@@ -296,9 +298,9 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-04T19:28:04+09:00",
+      "lastSuccess": "2026-12-05T02:33:25+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 346,
+      "lastCount": 350,
       "status": "ok"
     },
     "KY": {
@@ -453,6 +455,8 @@
         "52087",
         "52088",
         "52089",
+        "52090",
+        "52091",
         "57707",
         "57708",
         "57709",
@@ -465,9 +469,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-04T19:28:04+09:00",
+      "lastSuccess": "2026-12-05T02:33:25+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 155,
+      "lastCount": 151,
       "status": "ok"
     }
   },
@@ -776,23 +780,88 @@
       "id": "KY:57711",
       "addedDate": "2026-12-04",
       "detectedAt": "2026-12-04T19:28:04+09:00"
+    },
+    "TJ:71676": {
+      "provider": "TJ",
+      "number": "71676",
+      "title": "️2ttam️",
+      "artist": "️허성현(rosy)(Feat.바비)️",
+      "releaseDate": "2026-12-05",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=-fnKuR8N5J4",
+      "videoStatus": "확인됨",
+      "id": "TJ:71676",
+      "addedDate": "2026-12-05",
+      "detectedAt": "2026-12-05T02:33:25+09:00",
+      "videoCheckedAt": "2026-12-05T02:34:33+09:00"
+    },
+    "TJ:71675": {
+      "provider": "TJ",
+      "number": "71675",
+      "title": "️Greedy️",
+      "artist": "️KISS OF LIFE️",
+      "releaseDate": "2026-12-05",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=7crHFgOocp8",
+      "videoStatus": "확인됨",
+      "id": "TJ:71675",
+      "addedDate": "2026-12-05",
+      "detectedAt": "2026-12-05T02:33:25+09:00",
+      "videoCheckedAt": "2026-12-05T02:34:34+09:00"
+    },
+    "KY:52090": {
+      "provider": "KY",
+      "number": "52090",
+      "title": "나의 20대에게 (Harmonica. 하림)",
+      "artist": "솔라(마마무)",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=2",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52090",
+      "addedDate": "2026-12-05",
+      "detectedAt": "2026-12-05T02:33:25+09:00"
+    },
+    "KY:52091": {
+      "provider": "KY",
+      "number": "52091",
+      "title": "Trace My Shadow (미스터리 수사반)",
+      "artist": "잠뜰",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=14",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52091",
+      "addedDate": "2026-12-05",
+      "detectedAt": "2026-12-05T02:33:25+09:00"
     }
   },
-  "pending": [],
+  "pending": [
+    {
+      "id": "dbbd06c5daa23346b4cd",
+      "createdAt": "2026-12-05T02:33:25+09:00",
+      "songIds": [
+        "KY:52090",
+        "KY:52091",
+        "TJ:71675",
+        "TJ:71676"
+      ]
+    }
+  ],
   "schema": 1,
-  "checkedAt": "2026-12-04T19:28:04+09:00",
-  "date": "2026-12-04",
+  "checkedAt": "2026-12-05T02:33:25+09:00",
+  "date": "2026-12-05",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-04T19:28:04+09:00",
+      "lastSuccess": "2026-12-05T02:33:25+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 346,
+      "lastCount": 350,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-04T19:28:04+09:00",
+      "lastSuccess": "2026-12-05T02:33:25+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 155,
+      "lastCount": 151,
       "status": "ok"
     }
   }
