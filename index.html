@@ -66,7 +66,7 @@ async function getCatalog(){
    $('status').textContent='전체 노래 데이터 읽는 중: '+done+'/'+paths.length+'묶음 · '+fmt(loaded.length)+'곡';
   }
   const unique=new Map();
-  for(const r of loaded)unique.set(String(r[0]),[...r,{tj:String(r[0]),ky:[]}]);
+  for(const r of loaded)unique.set(String(r[0]),[...r.slice(0,8),{tj:String(r[0]),ky:[]}]);
   for(const [ky,tj] of Object.entries(providerData.aliases||{})){const r=unique.get(tj);if(r)r[8].ky.push(ky)}
   for(const r of providerData.kyOnly||[])unique.set('KY:'+r.kyNumber,['KY:'+r.kyNumber,r.title,r.artist,!!r.videoId,'가요',r.videoId,r.category,'KY_ONLY',{tj:'',ky:[r.kyNumber]}]);
   catalog=Array.from(unique.values());
