@@ -43,6 +43,8 @@ function actions(r,localMode='default'){
  }else if(v){
   const q=button('웹 예약',()=>{if(state.queue.some(x=>id(x)===ident))return;if(set('queue',[...state.queue,{...r,id:ident}])){select(r);sync();say('이 브라우저의 웹 예약 목록에 담았습니다. VRChat에는 전송되지 않습니다.')}},'tk-queue');
   q.dataset.tkQueue=ident;q.setAttribute('aria-label',r.title+' 웹 예약');q.disabled=state.queue.some(x=>id(x)===ident);if(q.disabled)q.textContent='담김';g.append(q);
+ }else if(localMode==='recent'){
+  const unavailable=el('span','영상 없음','tk-number');unavailable.title='영상 링크가 확인되면 웹 예약할 수 있습니다.';g.append(unavailable);
  }
  return g;
 }
@@ -89,7 +91,7 @@ async function renderNews(){
   const today=dates.format(new Date()),base=new Date(today+'T12:00:00+09:00');
   const wanted=Array.from({length:3},(_,i)=>dates.format(new Date(base.getTime()-i*86400000)));
   const nodes=[];
-  for(const date of wanted){const tracks=state.news.songs.filter(r=>r.addedDate===date);nodes.push(el('h3',date+' · '+tracks.length+'곡','chart-date'),tracks.length?rows(tracks,'read'):el('p',state.news.dates.includes(date)?'새로 등록된 곡이 없습니다.':'이 날짜의 확인 결과를 기다리는 중입니다.'))}
+  for(const date of wanted){const tracks=state.news.songs.filter(r=>r.addedDate===date);nodes.push(el('h3',date+' · '+tracks.length+'곡','chart-date'),tracks.length?rows(tracks,'recent'):el('p',state.news.dates.includes(date)?'새로 등록된 곡이 없습니다.':'이 날짜의 확인 결과를 기다리는 중입니다.'))}
   root.replaceChildren(...nodes);return;
  }
  try{const month=pick.value;if(!/^\d{4}-\d{2}$/.test(month)){root.replaceChildren(el('p','월별 보관 기록이 없습니다.'));return}
