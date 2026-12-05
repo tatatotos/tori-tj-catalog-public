@@ -218,6 +218,8 @@
         "71674",
         "71675",
         "71676",
+        "71677",
+        "71678",
         "71712",
         "71713",
         "71714",
@@ -298,9 +300,9 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-05T18:00:39+09:00",
+      "lastSuccess": "2026-12-06T02:07:20+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 350,
+      "lastCount": 354,
       "status": "ok"
     },
     "KY": {
@@ -457,6 +459,8 @@
         "52089",
         "52090",
         "52091",
+        "52092",
+        "52093",
         "57707",
         "57708",
         "57709",
@@ -469,9 +473,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-05T18:00:39+09:00",
+      "lastSuccess": "2026-12-06T02:07:20+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 151,
+      "lastCount": 143,
       "status": "ok"
     }
   },
@@ -834,6 +838,60 @@
       "id": "KY:52091",
       "addedDate": "2026-12-05",
       "detectedAt": "2026-12-05T02:33:25+09:00"
+    },
+    "TJ:71678": {
+      "provider": "TJ",
+      "number": "71678",
+      "title": "거짓말 자판기",
+      "artist": "까치산",
+      "releaseDate": "2026-12-06",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=95AAQpqaqwE",
+      "videoStatus": "확인됨",
+      "id": "TJ:71678",
+      "addedDate": "2026-12-06",
+      "detectedAt": "2026-12-06T02:07:20+09:00",
+      "videoCheckedAt": "2026-12-06T02:08:24+09:00"
+    },
+    "TJ:71677": {
+      "provider": "TJ",
+      "number": "71677",
+      "title": "️널 버릴 거야️",
+      "artist": "️임창정️",
+      "releaseDate": "2026-12-06",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=aHaEp4HcEZk",
+      "videoStatus": "확인됨",
+      "id": "TJ:71677",
+      "addedDate": "2026-12-06",
+      "detectedAt": "2026-12-06T02:07:20+09:00",
+      "videoCheckedAt": "2026-12-06T02:08:25+09:00"
+    },
+    "KY:52093": {
+      "provider": "KY",
+      "number": "52093",
+      "title": "Earrings",
+      "artist": "Malcolm Todd",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=10",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52093",
+      "addedDate": "2026-12-06",
+      "detectedAt": "2026-12-06T02:07:20+09:00"
+    },
+    "KY:52092": {
+      "provider": "KY",
+      "number": "52092",
+      "title": "Stop The Wedding!",
+      "artist": "Ashe",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52092",
+      "addedDate": "2026-12-06",
+      "detectedAt": "2026-12-06T02:07:20+09:00"
     }
   },
   "pending": [
@@ -843,22 +901,32 @@
       "songIds": [
         "TJ:71675"
       ]
+    },
+    {
+      "id": "ea76c7d74849b34a9362",
+      "createdAt": "2026-12-06T02:07:20+09:00",
+      "songIds": [
+        "KY:52092",
+        "KY:52093",
+        "TJ:71677",
+        "TJ:71678"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-05T18:00:39+09:00",
-  "date": "2026-12-05",
+  "checkedAt": "2026-12-06T02:07:20+09:00",
+  "date": "2026-12-06",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-05T18:00:39+09:00",
+      "lastSuccess": "2026-12-06T02:07:20+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 350,
+      "lastCount": 354,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-05T18:00:39+09:00",
+      "lastSuccess": "2026-12-06T02:07:20+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 151,
+      "lastCount": 143,
       "status": "ok"
     }
   }
