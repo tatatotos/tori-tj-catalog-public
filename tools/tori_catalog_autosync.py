@@ -158,8 +158,8 @@ def accept(page, row):
 
 def choose_route(pages, root, mode, route, row):
     folder = root / "v2" / mode / route
-    paths = sorted(folder.glob("*.json"),
-                   key=lambda p: int(p.stem) if p.stem.isdigit() else 999999)
+    paths = sorted((p for p in pages if p.parent == folder and p.stem.isdigit()),
+                   key=lambda p: int(p.stem))
     for p in reversed(paths):
         if p in pages and accept(pages[p], row):
             return p
@@ -196,6 +196,7 @@ def main():
         except Exception as e:
             print("WARNING: RSS unavailable; approved source still checked:", e)
     routes_changed = set()
+    artist_pages_added = 0
     pending, new_numbers, pending_videos = [], [], {}
     for row in approved:
         n = row[0]
@@ -206,8 +207,22 @@ def main():
                 pending_videos[n] = (row[5], "OPERATOR_APPROVED_VIDEO_CANDIDATE")
             continue
         choices = []
+        overflow = []
         for mode, route in routes(row):
             target = choose_route(pages, root, mode, route, row)
+            if target is None and mode == "artist":
+                folder = root / "v2" / mode / route
+                existing = sorted((p for p in pages if p.parent == folder and p.stem.isdigit()),
+                                  key=lambda p: int(p.stem))
+                if existing and [int(p.stem) for p in existing] == list(range(len(existing))):
+                    page = len(existing)
+                    target = folder / f"{page}.json"
+                    obj = {"schema": 2, "provider": "TJ", "mode": mode, "key": route,
+                           "page": page, "pages": page + 1, "songs": []}
+                    if accept(obj, row):
+                        overflow.append((target, obj, existing))
+                    else:
+                        target = None
             if target is None:
                 pending.append({"number": n, "reason": "missing-or-full-baked-shard",
                                 "route": mode + "/" + route})
@@ -216,6 +231,12 @@ def main():
             choices.append(target)
         if not choices or len(choices) < 5:
             continue
+        for target, obj, existing in overflow:
+            for p in existing:
+                pages[p]["pages"] = obj["pages"]
+                routes_changed.add(p)
+            pages[target] = obj
+            artist_pages_added += 1
         master[n] = list(row)
         new_numbers.append(n)
         for p in choices:
@@ -279,6 +300,8 @@ def main():
         p = root / "v2/info.json"
         info = json.loads(p.read_text(encoding="utf-8"))
         info["songs"] = len(master)
+        if artist_pages_added and isinstance(info.get("files"), int):
+            info["files"] += artist_pages_added
         info["actualLargestFileRows"] = max(len(x["songs"]) for x in pages.values())
         info["actualLargestFileBytes"] = max(len(packed(x).encode("utf-8")) + 1 for x in pages.values())
         write_json(p, info, opts.apply, modified)
