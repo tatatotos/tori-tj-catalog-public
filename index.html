@@ -21,7 +21,21 @@
  .song-heading{align-items:baseline;gap:5px 8px}
  .song-heading .num{padding:7px 9px}
 }
-</style><link rel="stylesheet" href="new-songs.css"></head><body><header>♪ TORI SONGBOOK <small>TJ · KY · VRChat</small></header><main><h1>오늘은 어떤 노래를 부를까요?</h1><p>토리 노래방의 모든 곡을 한곳에서 검색하세요.</p><div class="stats"><div class="stat"><span>전체 등록곡</span><strong id="total">—</strong></div><div class="stat"><span>영상 후보 확보</span><strong id="matched">—</strong></div><div class="stat"><span>영상 미확보</span><strong id="missing">—</strong></div></div><p id="progress" class="hint"></p><div class="chart-tabs" role="tablist" aria-label="노래책 메뉴"><button id="tab-search" role="tab" aria-selected="true" aria-controls="search-panel">전체 곡 검색</button><button id="tab-news" role="tab" aria-selected="false" aria-controls="news-panel">신곡차트</button></div><section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>TK 노래방 신곡 업데이트</h2><span>TJ 우선 · 금영 KY</span></div><p id="chart-updated" class="chart-note" role="status">공식 목록 확인 중…</p><div class="chart-toolbar"><button id="chart-recent">최근 3일</button><button id="chart-archive">월별 목록 · 포스터</button><button id="chart-favorites" aria-pressed="false">★ 즐겨찾기</button><select id="chart-month" aria-label="보관 월" hidden></select></div><p class="chart-note">즐겨찾기와 예약목록은 이 브라우저에 저장됩니다. 웹 예약은 VRChat 월드로 전송되지 않습니다.</p><p id="chart-message" class="chart-note" role="status"></p><div id="chart-content"></div><div id="chart-queue" class="web-queue"></div></section><section id="search-panel" class="panel" role="tabpanel"><form id="form" class="search"><input id="q" placeholder="곡명 · 가수 · TJ 번호 · 초성 검색" aria-label="검색어"><button class="primary" id="go">검색</button></form><p class="hint">초성·완성형 혼합 검색: ㅂ → ㅂㅌ → ㅂㅌㅅ → ㅂㅌㅅㄴㄷ · 방ㅌㅅㄴㄷ · 방 탄 · 방 ㅌ ㅅㄴㄷ · 방탄소년단</p><div id="status" role="status">검색어를 입력하면 등록된 모든 곡에서 찾아줍니다.</div><p id="source-note" class="hint">검색 범위는 현재 공개 저장소에 등록된 곡입니다. 등록 원본에 빠진 곡은 검색 결과에도 나오지 않으므로 원본 데이터 보완이 필요합니다.</p><div id="results"></div><div id="sentinel" aria-hidden="true"></div></section></main><footer>TORI WORLD · 영상 후보는 실제 VRChat 재생 검증을 의미하지 않습니다. · <a href="v2/info.json">VRChat 데이터</a></footer><script>
+</style><link rel="stylesheet" href="new-songs.css?v=kiosk1"></head><body><main class="tk-shell"><div class="tk-header"><div class="tk-brand"><span class="tk-mark">TK</span><div><h1>TORI KARAOKE</h1><p>토리 가라오케</p></div></div><svg class="tk-cat" width="121" height="79" viewBox="0 0 121 79" aria-hidden="true"><path d="M27 53C20 9 99 9 94 53" fill="none" stroke="#8680ca" stroke-width="8"/><path d="M34 37 37 12Q43 10 57 27h13Q84 10 89 13l4 26" fill="#fbf7ff" stroke="#5f5896" stroke-width="3"/><path d="m41 19 9 11-9 4zM85 19l-9 11 9 4z" fill="#ffbddb"/><ellipse cx="63" cy="49" rx="34" ry="22" fill="#fbf7ff" stroke="#5f5896" stroke-width="3"/><path d="M49 48q4-5 8 0m12 0q4-5 8 0m-18 7q2 4 5 0 3 4 5 0" fill="none" stroke="#282343" stroke-width="2.5" stroke-linecap="round"/><rect x="25" y="41" width="10" height="20" rx="5" fill="#7e70d7"/><rect x="92" y="41" width="10" height="20" rx="5" fill="#7e70d7"/><path d="M7 38V20l14-4v17M7 38a5 4 0 1 1 0-4m14-1a5 4 0 1 1 0-4" fill="none" stroke="#ae9aff" stroke-width="2.5"/></svg><span class="tk-badge">WEB SONGBOOK</span></div>
+<div class="chart-tabs" role="tablist" aria-label="노래책 메뉴">
+<button id="tab-search" role="tab" aria-selected="true" aria-controls="search-panel">곡 검색</button>
+<button id="tab-favorites" role="tab" aria-selected="false" aria-controls="favorites-panel">즐겨찾기</button>
+<button id="tab-queue" role="tab" aria-selected="false" aria-controls="queue-panel">예약 목록</button>
+<button id="tab-top" role="tab" aria-selected="false" aria-controls="top-panel">인기곡</button>
+<button id="tab-news" role="tab" aria-selected="false" aria-controls="news-panel">신곡차트</button></div>
+<div class="tk-screen"><div class="tk-content">
+<section id="favorites-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>즐겨찾기</h2><span>브라우저에 저장</span></div><div id="tk-favorites"></div></section>
+<section id="queue-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>웹 예약 목록</h2><span>VRChat 미연동</span></div><div id="chart-queue"></div></section>
+<section id="top-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>TJ 인기 TOP 100</h2><a href="https://www.tjmedia.com/chart/top100" rel="noopener noreferrer" target="_blank">TJ 공식 차트 ↗</a></div><p id="top-updated" class="chart-note" role="status"></p><div id="top-content"></div></section>
+<section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>신곡차트</h2><span>TJ · KY / 보기 전용</span></div><p id="chart-updated" class="chart-note" role="status"></p><div class="chart-toolbar"><button id="chart-recent" aria-pressed="true">최근 3일</button><button id="chart-archive" aria-pressed="false">월별 목록 · 포스터</button><select id="chart-month" aria-label="보관 월" hidden></select></div><div id="chart-content"></div></section>
+<section id="search-panel" class="panel" role="tabpanel"><form id="form" class="search"><input id="q" placeholder="곡명 · 가수 · TJ 번호 · 초성 검색" aria-label="검색어"><button class="primary" id="go">검색</button></form><p class="hint">초성·완성형 혼합 검색: ㅂ → ㅂㅌ → ㅂㅌㅅ → ㅂㅌㅅㄴㄷ · 방ㅌㅅㄴㄷ · 방 탄 · 방 ㅌ ㅅㄴㄷ · 방탄소년단</p><div id="status" role="status">검색어를 입력하면 등록된 모든 곡에서 찾아줍니다.</div><p id="source-note" class="hint">검색 범위는 현재 공개 저장소에 등록된 곡입니다. 등록 원본에 빠진 곡은 검색 결과에도 나오지 않으므로 원본 데이터 보완이 필요합니다.</p><div id="results"></div><div id="sentinel" aria-hidden="true"></div></section></div><aside class="tk-preview" aria-label="선택한 곡"><b class="tk-preview-label">♫ SELECTED SONG</b><span class="tk-disc" aria-hidden="true">♪</span><strong id="tk-selected">곡을 선택해 주세요</strong><span id="tk-selected-meta">인기곡과 신곡을 둘러보세요.</span><a id="tk-video" target="_blank" rel="noopener noreferrer" hidden>유튜브에서 보기 ↗</a><small id="tk-queue-count">웹 예약 0곡</small></aside></div><p id="chart-message" class="tk-message" role="status"></p><div class="tk-footer">웹 예약은 이 브라우저에만 저장됩니다. VRChat 월드와 연동되지 않습니다.</div>
+<details class="tk-stats"><summary>카탈로그 현황</summary><div class="stats"><div class="stat"><span>전체 등록곡</span><strong id="total">—</strong></div><div class="stat"><span>영상 후보 확보</span><strong id="matched">—</strong></div><div class="stat"><span>영상 미확보</span><strong id="missing">—</strong></div></div><p id="progress" class="hint"></p></details></main><footer>TORI WORLD · 웹 영상 링크는 VRChat 재생 검증과 별개입니다.</footer>
+<script>
 
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('ko-KR');
 const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',BATCH=60;
@@ -74,7 +88,8 @@ function songElement(r){
  if(r[3]&&/^[a-zA-Z0-9_-]{11}$/.test(String(r[5]))){
   const a=el('a','▶ 영상 보기');a.href='https://www.youtube.com/watch?v='+r[5];a.target='_blank';a.rel='noopener noreferrer';video.replaceChildren(a);
  }
- line.append(detail,state,video);return line;
+ const track={provider:m.tj?'TJ':'KY',number:m.tj||m.ky?.[0]||String(r[0]),title:String(r[1]),artist:String(r[2]),videoId:String(r[5]||'')};
+ line.append(detail,state,window.TKBook?.actions(track)||video);return line;
 }
 function more(){
  if(shown>=results.length)return;
@@ -110,4 +125,4 @@ Promise.all([json('v2/auto-update-status.json'),json('v2/missing-search-status.j
  $('progress').textContent='전수 검색 '+fmt(b.sweepExamined)+' / '+fmt(b.sweepInitialMissing)+'곡 · '+(b.sweepComplete?'완료':'진행 중')+' · 실제 VRChat 재생 검증 미완료 · 갱신 '+new Date(a.checkedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
 }).catch(()=>{$('progress').textContent='수집 현황을 불러오지 못했습니다.'});
 
-</script><script src="new-songs.js" defer></script></body></html>
+</script><script src="new-songs.js?v=kiosk1" defer></script></body></html>
