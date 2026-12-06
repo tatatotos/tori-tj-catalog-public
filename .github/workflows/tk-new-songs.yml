@@ -43,15 +43,34 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
-          today = datetime.now(ZoneInfo('Asia/Seoul')).date()
+          kst = ZoneInfo('Asia/Seoul')
+          today = datetime.now(kst).date()
           expected = [(today - timedelta(days=i)).isoformat() for i in (2, 1, 0)]
+
+          def source_current(sources, provider):
+              if not isinstance(sources, dict):
+                  return False
+              source = sources.get(provider)
+              if not isinstance(source, dict) or source.get('status') != 'ok':
+                  return False
+              try:
+                  last_success = datetime.fromisoformat(source.get('lastSuccess'))
+              except (TypeError, ValueError):
+                  return False
+              return last_success.tzinfo is not None and last_success.astimezone(kst).date() == today
+
           try:
-              current = json.loads(Path('new-songs/chart.json').read_text(encoding='utf-8')).get('dates') == expected
-          except (OSError, ValueError, AttributeError):
-              current = False
+              payload = json.loads(Path('new-songs/chart.json').read_text(encoding='utf-8'))
+          except (OSError, ValueError):
+              payload = {}
+          if not isinstance(payload, dict):
+              payload = {}
+          sources = payload.get('sources')
+          source_states = {provider: source_current(sources, provider) for provider in ('TJ', 'KY')}
+          current = payload.get('dates') == expected and all(source_states.values())
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
               print(f'chart_current={str(current).lower()}', file=out)
-          print('KST chart window:', expected, '| current:', current)
+          print('KST chart window:', expected, '| source freshness:', source_states, '| current:', current)
           PY
       - name: Check official recent lists and build three-day chart and monthly posters
         if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '0 15 * * *' || steps.freshness.outputs.chart_current != 'true' }}
