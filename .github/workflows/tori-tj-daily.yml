@@ -21,6 +21,8 @@ jobs:
   sweep:
     runs-on: ubuntu-latest
     timeout-minutes: 210
+    env:
+      TORI_SCOUT_PASS: "2"
     steps:
       - name: Checkout public TJ catalog
         uses: actions/checkout@v4
@@ -40,8 +42,6 @@ jobs:
           python tools/tori_missing_video_scout.py --dry-run --limit 120
       - name: Scan remaining songs with expanded karaoke and MR matching
         id: sweep
-        env:
-          TORI_SCOUT_PASS: "2"
         run: python tools/tori_continuous_sweep.py --limit 120 --workers 5 --max-cycles 35 --max-minutes 155
       - name: Publish integrated catalog and playback slots
         if: always()
