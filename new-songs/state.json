@@ -220,6 +220,14 @@
         "71676",
         "71677",
         "71678",
+        "71679",
+        "71680",
+        "71681",
+        "71683",
+        "71684",
+        "71686",
+        "71687",
+        "71689",
         "71712",
         "71713",
         "71714",
@@ -244,6 +252,9 @@
         "74190",
         "74191",
         "74192",
+        "74193",
+        "74194",
+        "74195",
         "74199",
         "90080",
         "90082",
@@ -300,9 +311,9 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-07T08:19:55+09:00",
+      "lastSuccess": "2026-12-07T12:44:17+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 354,
+      "lastCount": 376,
       "status": "ok"
     },
     "KY": {
@@ -489,7 +500,7 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-07T08:19:55+09:00",
+      "lastSuccess": "2026-12-07T12:44:17+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 152,
       "status": "ok"
@@ -1116,6 +1127,149 @@
       "id": "KY:52113",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00"
+    },
+    "TJ:74195": {
+      "provider": "TJ",
+      "number": "74195",
+      "title": "️All I Want for Christmas Is You(2005)️",
+      "artist": "️My Chemical Romance️",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:74195",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:74194": {
+      "provider": "TJ",
+      "number": "74194",
+      "title": "️Christmas Saves the Year️",
+      "artist": "️Twenty One Pilots️",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:74194",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:74193": {
+      "provider": "TJ",
+      "number": "74193",
+      "title": "️Holding on to You",
+      "artist": "️Twenty One Pilots",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:74193",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71689": {
+      "provider": "TJ",
+      "number": "71689",
+      "title": "️해가 멈춘 밤, 달이 멈춘 아침️",
+      "artist": "️하은(포맨)️",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71689",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71687": {
+      "provider": "TJ",
+      "number": "71687",
+      "title": "️언젠가 우리(신병4:사보타주OST)",
+      "artist": "️김재민",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71687",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71686": {
+      "provider": "TJ",
+      "number": "71686",
+      "title": "️세월이 가면",
+      "artist": "️임바다,허채민",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71686",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71684": {
+      "provider": "TJ",
+      "number": "71684",
+      "title": "Baila️",
+      "artist": "임영웅️",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71684",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71683": {
+      "provider": "TJ",
+      "number": "71683",
+      "title": "바랑️",
+      "artist": "김다나️",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71683",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71681": {
+      "provider": "TJ",
+      "number": "71681",
+      "title": "사랑이라 믿었던 것들은️",
+      "artist": "김소연,정다은️",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71681",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71680": {
+      "provider": "TJ",
+      "number": "71680",
+      "title": "Like You(나의유죄인간OST)",
+      "artist": "임시완",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71680",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
+    },
+    "TJ:71679": {
+      "provider": "TJ",
+      "number": "71679",
+      "title": "쏭쏭핑송(쥬얼스타캐치!티니핑OST)",
+      "artist": "캐치! 티니핑",
+      "releaseDate": "2026-12-07",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71679",
+      "addedDate": "2026-12-07",
+      "detectedAt": "2026-12-07T12:44:17+09:00"
     }
   },
   "pending": [
@@ -1157,20 +1311,37 @@
         "KY:52112",
         "KY:52113"
       ]
+    },
+    {
+      "id": "6126216f40624a769061",
+      "createdAt": "2026-12-07T12:44:17+09:00",
+      "songIds": [
+        "TJ:71679",
+        "TJ:71680",
+        "TJ:71681",
+        "TJ:71683",
+        "TJ:71684",
+        "TJ:71686",
+        "TJ:71687",
+        "TJ:71689",
+        "TJ:74193",
+        "TJ:74194",
+        "TJ:74195"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-07T08:19:55+09:00",
+  "checkedAt": "2026-12-07T12:44:17+09:00",
   "date": "2026-12-07",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-07T08:19:55+09:00",
+      "lastSuccess": "2026-12-07T12:44:17+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 354,
+      "lastCount": 376,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-07T08:19:55+09:00",
+      "lastSuccess": "2026-12-07T12:44:17+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 152,
       "status": "ok"
