@@ -311,7 +311,7 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-07T16:59:33+09:00",
+      "lastSuccess": "2026-12-08T06:50:49+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 376,
       "status": "ok"
@@ -474,6 +474,9 @@
         "52093",
         "52095",
         "52096",
+        "52097",
+        "52098",
+        "52099",
         "52100",
         "52101",
         "52102",
@@ -488,6 +491,13 @@
         "52111",
         "52112",
         "52113",
+        "52114",
+        "52115",
+        "52116",
+        "52117",
+        "52118",
+        "52119",
+        "52120",
         "57707",
         "57708",
         "57709",
@@ -500,9 +510,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-07T16:59:33+09:00",
+      "lastSuccess": "2026-12-08T06:50:49+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 152,
+      "lastCount": 161,
       "status": "ok"
     }
   },
@@ -1174,11 +1184,12 @@
       "artist": "️하은(포맨)️",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=vJuwqm2HsCI",
+      "videoStatus": "확인됨",
       "id": "TJ:71689",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:05+09:00"
     },
     "TJ:71687": {
       "provider": "TJ",
@@ -1187,11 +1198,12 @@
       "artist": "️김재민",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=Q1rtAIDKy38",
+      "videoStatus": "확인됨",
       "id": "TJ:71687",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:06+09:00"
     },
     "TJ:71686": {
       "provider": "TJ",
@@ -1200,11 +1212,12 @@
       "artist": "️임바다,허채민",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=bufAaQml_YA",
+      "videoStatus": "확인됨",
       "id": "TJ:71686",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:07+09:00"
     },
     "TJ:71684": {
       "provider": "TJ",
@@ -1213,11 +1226,12 @@
       "artist": "임영웅️",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=CK-5AditJGw",
+      "videoStatus": "확인됨",
       "id": "TJ:71684",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:08+09:00"
     },
     "TJ:71683": {
       "provider": "TJ",
@@ -1226,11 +1240,12 @@
       "artist": "김다나️",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=70LqDz2sfBY",
+      "videoStatus": "확인됨",
       "id": "TJ:71683",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:09+09:00"
     },
     "TJ:71681": {
       "provider": "TJ",
@@ -1239,11 +1254,12 @@
       "artist": "김소연,정다은️",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=HAt_eJQsZ7U",
+      "videoStatus": "확인됨",
       "id": "TJ:71681",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:10+09:00"
     },
     "TJ:71680": {
       "provider": "TJ",
@@ -1252,11 +1268,12 @@
       "artist": "임시완",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=Ks3gdXqwRzM",
+      "videoStatus": "확인됨",
       "id": "TJ:71680",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:11+09:00"
     },
     "TJ:71679": {
       "provider": "TJ",
@@ -1265,11 +1282,142 @@
       "artist": "캐치! 티니핑",
       "releaseDate": "2026-12-07",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=nSPfwflRsZU",
+      "videoStatus": "확인됨",
       "id": "TJ:71679",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoCheckedAt": "2026-12-08T06:52:12+09:00"
+    },
+    "KY:52114": {
+      "provider": "KY",
+      "number": "52114",
+      "title": "1440",
+      "artist": "박다혜",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=1",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52114",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52099": {
+      "provider": "KY",
+      "number": "52099",
+      "title": "손님",
+      "artist": "악동뮤지션",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=6",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52099",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52118": {
+      "provider": "KY",
+      "number": "52118",
+      "title": "안녕 너희",
+      "artist": "허각",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=7",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52118",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52119": {
+      "provider": "KY",
+      "number": "52119",
+      "title": "약속의 고리 (드라마\"오싹한 연애\")",
+      "artist": "김태래(ZEROBASEONE)",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=7",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52119",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52120": {
+      "provider": "KY",
+      "number": "52120",
+      "title": "젓가락 장단",
+      "artist": "민수현",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=8",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52120",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52115": {
+      "provider": "KY",
+      "number": "52115",
+      "title": "Before Sunrise",
+      "artist": "웬디(레드벨벳)",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=10",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52115",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52116": {
+      "provider": "KY",
+      "number": "52116",
+      "title": "Happiest",
+      "artist": "Mark Lee",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=12",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52116",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52097": {
+      "provider": "KY",
+      "number": "52097",
+      "title": "Lowkey",
+      "artist": "PLAVE,RIIZE",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52097",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52117": {
+      "provider": "KY",
+      "number": "52117",
+      "title": "My Wish",
+      "artist": "디오(EXO)",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=14",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52117",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
+    },
+    "KY:52098": {
+      "provider": "KY",
+      "number": "52098",
+      "title": "Unspecial",
+      "artist": "태연(소녀시대)",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=15",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52098",
+      "addedDate": "2026-12-08",
+      "detectedAt": "2026-12-08T06:50:49+09:00"
     }
   },
   "pending": [
@@ -1328,22 +1476,38 @@
         "TJ:74194",
         "TJ:74195"
       ]
+    },
+    {
+      "id": "416d7c0800f85b15cf2a",
+      "createdAt": "2026-12-08T06:50:49+09:00",
+      "songIds": [
+        "KY:52097",
+        "KY:52098",
+        "KY:52099",
+        "KY:52114",
+        "KY:52115",
+        "KY:52116",
+        "KY:52117",
+        "KY:52118",
+        "KY:52119",
+        "KY:52120"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-07T16:59:33+09:00",
-  "date": "2026-12-07",
+  "checkedAt": "2026-12-08T06:50:49+09:00",
+  "date": "2026-12-08",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-07T16:59:33+09:00",
+      "lastSuccess": "2026-12-08T06:50:49+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 376,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-07T16:59:33+09:00",
+      "lastSuccess": "2026-12-08T06:50:49+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 152,
+      "lastCount": 161,
       "status": "ok"
     }
   }
