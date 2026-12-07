@@ -3,7 +3,7 @@
 
 GitHub Actions workflow_dispatch launches the sweep. Checkpoint every batch so
 a later runner can resume; chain next runs only for unfinished, healthy sweeps.
-No cron, no 24/7 idle runner, no unlimited retry loop.
+Scheduled runs pick up newly eligible numbers without rescanning completed work.
 """
 import argparse
 from datetime import datetime, timezone
@@ -13,6 +13,8 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+
+from tori_missing_video_scout import candidates
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "incoming/missing_search_state.json"
@@ -46,6 +48,16 @@ def output(name, value):
             f.write(f"{name}={value}\n")
 
 
+def completed_pass_is_idle(state, pass_number, root):
+    if int(state.get("sweepPass", 1)) != pass_number or state.get("sweepComplete") is not True:
+        return False
+    scanned = {str(number) for number in state.get("sweepScannedNumbers", [])}
+    # Completion only describes the numbers already examined by this pass.
+    # Never clear its history just to admit a newly missing number.
+    return not any(str(row[0]) not in scanned
+                   for rows in candidates(root).values() for row in rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=120)
@@ -57,6 +69,7 @@ def main():
         raise RuntimeError("Continuous sweep must run in GitHub Actions")
     if args.max_cycles < 1 or args.max_cycles > 60 or args.limit < 1 or args.limit > 120:
         raise ValueError("Unexpected sweep limits")
+    pass_number = int(os.getenv("TORI_SCOUT_PASS", "1"))
     start = time.monotonic()
     batches = 0
     blocked = False
@@ -64,9 +77,8 @@ def main():
     try:
         while batches < args.max_cycles and time.monotonic() - start < args.max_minutes * 60:
             current = read(STATE) if STATE.exists() else {}
-            if (int(current.get("sweepPass", 1)) == int(os.getenv("TORI_SCOUT_PASS", "1"))
-                and current.get("sweepComplete") is True and current.get("sweepInitialMissing", 0) > 0):
-                print("SWEEP_ALREADY_COMPLETED", flush=True)
+            if completed_pass_is_idle(current, pass_number, ROOT):
+                print("SWEEP_IDLE", "pass", pass_number, "eligible", 0, flush=True)
                 break
             print("SWEEP_CYCLE", batches + 1, "already_examined",
                   len(current.get("sweepScannedNumbers", [])), flush=True)
