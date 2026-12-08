@@ -243,7 +243,18 @@ def search_recent_missing(state, today):
                 print('KY direct candidate not verified:',r['number'],flush=True)
             except Exception as exc:
                 print('KY direct candidate unavailable:',r['number'],type(exc).__name__,flush=True)
-        for query in (f"{brand {r['number']} {r['title']} {r['artist']}",
+        if provider == 'KY' and re.fullmatch(r'https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}', direct):
+            try:
+                live = json.loads(get('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':direct,'format':'json'})))
+                author = urllib.parse.urlparse(live.get('author_url',''))
+                if author.hostname in ('www.youtube.com','youtube.com') and author.path.rstrip('/') == '/channel/'+CHANNELS['TJ']:
+                    candidate, _ = pick_video(row, [{'id':direct[-11:], 'channel_id':CHANNELS['TJ'], 'title':live.get('title','')}])
+                    if candidate:
+                        print('Verified KY cross-provider TJ backing:',r['number'],flush=True)
+                        return direct
+            except Exception as exc:
+                print('KY cross-provider check unavailable:',r['number'],type(exc).__name__,flush=True)
+        for query in (f"{brand} {r['number']} {r['title']} {r['artist']}",
                       f"{brand} {r['title']} {r['artist']}"):
             try:
                 result = subprocess.run(['yt-dlp','--ignore-config','--flat-playlist',
