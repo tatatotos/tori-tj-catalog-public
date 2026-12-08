@@ -56,6 +56,7 @@ def main():
    i=reg['current'].get('TJ:'+str(row['number']))
    if i is not None and reg['entries'][str(i)]['videoId']==row.get('videoId'):
     row['relaySlot']=i
+    row['playbackVideoUrl']=url
    else:row.pop('relaySlot',None)
   save(chart,obj)
  # Publish the same immutable slot on recent and archived new-song rows.
@@ -65,7 +66,9 @@ def main():
   for row in obj['songs']:
    identity=row.get('id','')
    i=reg['current'].get(identity)
-   url=row.get('videoUrl') or row.get('catalogVideoUrl') or ''
+   url=row.get('videoUrl','') if row.get('videoStatus')=='확인됨' else ''
+   if identity.startswith('TJ:') and row.get('catalogId')==identity:
+    url=row.get('catalogVideoUrl') or url
    m=re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})',url)
    if i is not None and m and reg['entries'][str(i)]['song']==identity and reg['entries'][str(i)]['videoId']==m[1]:
     row['relaySlot']=i
