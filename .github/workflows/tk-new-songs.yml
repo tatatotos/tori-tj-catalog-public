@@ -2,7 +2,7 @@ name: TK 노래방 신곡 업데이트
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', 'tools/tori_catalog_autosync.py', 'tools/tk_new_songs.py', 'tools/tori_missing_video_scout.py', 'new-songs/playback-ready.json', '.github/workflows/tk-new-songs.yml']
+    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', 'tools/tori_catalog_autosync.py', 'tools/tk_new_songs.py', 'tools/tk_relay_slots.py', 'tools/tori_missing_video_scout.py', 'new-songs/playback-ready.json', '.github/workflows/tk-new-songs.yml']
   schedule:
     - cron: '0 15 * * *' # 00:00 Asia/Seoul (primary)
     - cron: '7,17,27,37,47,57 * * * *' # Retry recent unmatched songs throughout the day
@@ -108,6 +108,20 @@ jobs:
         run: |
           set -euo pipefail
           python tools/tk_relay_slots.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          reg=json.loads(Path('v2/relay-slots.json').read_text())
+          chart=json.loads(Path('new-songs/chart.json').read_text())
+          expected=0
+          for row in chart['songs']:
+              i=reg['current'].get(row.get('id'))
+              url=row.get('videoUrl') or row.get('catalogVideoUrl') or ''
+              if i is not None and url=='https://www.youtube.com/watch?v='+reg['entries'][str(i)]['videoId']:
+                  expected+=1
+                  assert row.get('relaySlot')==i, 'Missing playback slot: '+row['id']
+          print('Verified new-song playback slots:',expected)
+          PY
           git add v2 new-songs/top100.json new-songs/chart.json new-songs/months
           if ! git diff --cached --quiet; then
             git commit -m 'TK assign immutable playback slots'
