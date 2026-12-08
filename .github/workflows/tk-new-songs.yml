@@ -2,7 +2,7 @@ name: TK 노래방 신곡 업데이트
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', 'tools/tori_catalog_autosync.py', 'new-songs/playback-ready.json', '.github/workflows/tk-new-songs.yml']
+    paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', 'tools/tori_catalog_autosync.py', 'tools/tk_new_songs.py', 'tools/tori_missing_video_scout.py', 'new-songs/playback-ready.json', '.github/workflows/tk-new-songs.yml']
   schedule:
     - cron: '0 15 * * *' # 00:00 Asia/Seoul (primary)
     - cron: '7,17,27,37,47,57 * * * *' # Retry recent unmatched songs throughout the day
@@ -73,13 +73,13 @@ jobs:
           print('KST chart window:', expected, '| source freshness:', source_states, '| current:', current)
           PY
       - name: Check official recent lists and build three-day chart and monthly posters
-        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || steps.freshness.outputs.chart_current != 'true' }}
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push' || steps.freshness.outputs.chart_current != 'true' }}
         run: python tools/tk_new_songs.py collect
       - name: Collect official TJ combined TOP100
         continue-on-error: true
         run: python tools/tk_top100.py
       - name: Save additive archive and outbox
-        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || steps.freshness.outputs.chart_current != 'true' }}
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push' || steps.freshness.outputs.chart_current != 'true' }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
@@ -101,6 +101,7 @@ jobs:
           if [ -f new-songs/top100.json ]; then git add new-songs/top100.json; fi
           if ! git diff --cached --quiet; then
             git commit -m 'TK reconcile approved catalog links before Pages'
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
       - name: Assign immutable TK playback slots
@@ -110,6 +111,7 @@ jobs:
           git add v2 new-songs/top100.json
           if ! git diff --cached --quiet; then
             git commit -m 'TK assign immutable playback slots'
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
       - name: Pin published snapshot
