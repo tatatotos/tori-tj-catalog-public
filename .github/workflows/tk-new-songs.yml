@@ -117,7 +117,7 @@ jobs:
           for row in chart['songs']:
               i=reg['current'].get(row.get('id'))
               url=row.get('videoUrl','') if row.get('videoStatus')=='확인됨' else ''
-              if str(row.get('id','')).startswith('TJ:') and row.get('catalogId')==row.get('id'):
+              if (str(row.get('id','')).startswith('TJ:') and row.get('catalogId')==row.get('id')) or (str(row.get('id','')).startswith('KY:') and str(row.get('catalogId','')).startswith('TJ:') and not url):
                   url=row.get('catalogVideoUrl') or url
               if i is not None and url=='https://www.youtube.com/watch?v='+reg['entries'][str(i)]['videoId']:
                   expected+=1
