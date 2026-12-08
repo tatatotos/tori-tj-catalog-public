@@ -116,7 +116,9 @@ jobs:
           expected=0
           for row in chart['songs']:
               i=reg['current'].get(row.get('id'))
-              url=row.get('videoUrl') or row.get('catalogVideoUrl') or ''
+              url=row.get('videoUrl','') if row.get('videoStatus')=='확인됨' else ''
+              if str(row.get('id','')).startswith('TJ:') and row.get('catalogId')==row.get('id'):
+                  url=row.get('catalogVideoUrl') or url
               if i is not None and url=='https://www.youtube.com/watch?v='+reg['entries'][str(i)]['videoId']:
                   expected+=1
                   assert row.get('relaySlot')==i, 'Missing playback slot: '+row['id']
