@@ -58,5 +58,18 @@ def main():
     row['relaySlot']=i
    else:row.pop('relaySlot',None)
   save(chart,obj)
+ # Publish the same immutable slot on recent and archived new-song rows.
+ for chart in [ROOT/'new-songs/chart.json', *sorted((ROOT/'new-songs/months').glob('*.json'))]:
+  if not chart.exists():continue
+  obj=load(chart)
+  for row in obj['songs']:
+   identity=row.get('id','')
+   i=reg['current'].get(identity)
+   url=row.get('videoUrl') or row.get('catalogVideoUrl') or ''
+   m=re.fullmatch(r'https://www\\.youtube\\.com/watch\\?v=([A-Za-z0-9_-]{11})',url)
+   if i is not None and m and reg['entries'][str(i)]['song']==identity and reg['entries'][str(i)]['videoId']==m[1]:
+    row['relaySlot']=i
+   else:row.pop('relaySlot',None)
+  save(chart,obj)
  print('relay slots',reg['next'],'row updates',count)
 if __name__=='__main__':main()
