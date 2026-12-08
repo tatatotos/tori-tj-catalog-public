@@ -5,7 +5,7 @@ on:
     paths: ['index.html', 'new-songs.js', 'new-songs.css', 'v2/**', 'status.json', 'incoming/approved_video_links.json', 'tools/tori_catalog_autosync.py', 'new-songs/playback-ready.json', '.github/workflows/tk-new-songs.yml']
   schedule:
     - cron: '0 15 * * *' # 00:00 Asia/Seoul (primary)
-    - cron: '11,41 15 * * *' # 00:11 and 00:41 KST (catch up after missed/delayed run)
+    - cron: '7,17,27,37,47,57 * * * *' # Retry recent unmatched songs throughout the day
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,7 +31,7 @@ jobs:
           python-version: '3.12'
       - name: Install HTML parser and verify date/delta rules
         run: |
-          python -m pip install --disable-pip-version-check 'lxml>=5,<7'
+          python -m pip install --disable-pip-version-check 'lxml>=5,<7' yt-dlp
           python tools/test_tk_new_songs.py
       - name: Check three-day chart freshness in Korea
         id: freshness
@@ -73,13 +73,13 @@ jobs:
           print('KST chart window:', expected, '| source freshness:', source_states, '| current:', current)
           PY
       - name: Check official recent lists and build three-day chart and monthly posters
-        if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '0 15 * * *' || steps.freshness.outputs.chart_current != 'true' }}
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || steps.freshness.outputs.chart_current != 'true' }}
         run: python tools/tk_new_songs.py collect
       - name: Collect official TJ combined TOP100
         continue-on-error: true
         run: python tools/tk_top100.py
       - name: Save additive archive and outbox
-        if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '0 15 * * *' || steps.freshness.outputs.chart_current != 'true' }}
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || steps.freshness.outputs.chart_current != 'true' }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
