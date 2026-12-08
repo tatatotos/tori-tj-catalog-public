@@ -66,7 +66,7 @@ def main():
    identity=row.get('id','')
    i=reg['current'].get(identity)
    url=row.get('videoUrl') or row.get('catalogVideoUrl') or ''
-   m=re.fullmatch(r'https://www\\.youtube\\.com/watch\\?v=([A-Za-z0-9_-]{11})',url)
+   m=re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})',url)
    if i is not None and m and reg['entries'][str(i)]['song']==identity and reg['entries'][str(i)]['videoId']==m[1]:
     row['relaySlot']=i
    else:row.pop('relaySlot',None)
