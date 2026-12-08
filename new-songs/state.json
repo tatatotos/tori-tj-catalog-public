@@ -324,7 +324,7 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-08T16:40:33+09:00",
+      "lastSuccess": "2026-12-08T18:29:55+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 402,
       "status": "ok"
@@ -523,7 +523,7 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-08T16:40:33+09:00",
+      "lastSuccess": "2026-12-08T18:29:55+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 161,
       "status": "ok"
@@ -1162,7 +1162,8 @@
       "videoStatus": "미확인",
       "id": "TJ:74195",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoSearchAt": "2026-12-08T18:31:45+09:00"
     },
     "TJ:74194": {
       "provider": "TJ",
@@ -1175,7 +1176,8 @@
       "videoStatus": "미확인",
       "id": "TJ:74194",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoSearchAt": "2026-12-08T18:31:45+09:00"
     },
     "TJ:74193": {
       "provider": "TJ",
@@ -1188,7 +1190,8 @@
       "videoStatus": "미확인",
       "id": "TJ:74193",
       "addedDate": "2026-12-07",
-      "detectedAt": "2026-12-07T12:44:17+09:00"
+      "detectedAt": "2026-12-07T12:44:17+09:00",
+      "videoSearchAt": "2026-12-08T18:31:45+09:00"
     },
     "TJ:71689": {
       "provider": "TJ",
@@ -1443,7 +1446,8 @@
       "videoStatus": "미확인",
       "id": "TJ:90280",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoSearchAt": "2026-12-08T18:31:47+09:00"
     },
     "TJ:90279": {
       "provider": "TJ",
@@ -1456,7 +1460,8 @@
       "videoStatus": "미확인",
       "id": "TJ:90279",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoSearchAt": "2026-12-08T18:31:47+09:00"
     },
     "TJ:90226": {
       "provider": "TJ",
@@ -1469,7 +1474,8 @@
       "videoStatus": "미확인",
       "id": "TJ:90226",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoSearchAt": "2026-12-08T18:31:45+09:00"
     },
     "TJ:71791": {
       "provider": "TJ",
@@ -1478,11 +1484,12 @@
       "artist": "️코드쿤스트(Feat.정국)",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=yVVA9DcVSMQ",
+      "videoStatus": "확인됨",
       "id": "TJ:71791",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:33+09:00"
     },
     "TJ:71745": {
       "provider": "TJ",
@@ -1505,11 +1512,12 @@
       "artist": "진성",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=_N2Q_YHYCWY",
+      "videoStatus": "확인됨",
       "id": "TJ:71708",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:34+09:00"
     },
     "TJ:71705": {
       "provider": "TJ",
@@ -1518,11 +1526,12 @@
       "artist": "️먼데이키즈,곽범️",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=aSNcUqyuiBE",
+      "videoStatus": "확인됨",
       "id": "TJ:71705",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:36+09:00"
     },
     "TJ:71702": {
       "provider": "TJ",
@@ -1531,11 +1540,12 @@
       "artist": "️순순희(기태),백예슬",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=emrEcp_ClB0",
+      "videoStatus": "확인됨",
       "id": "TJ:71702",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:37+09:00"
     },
     "TJ:71697": {
       "provider": "TJ",
@@ -1544,11 +1554,12 @@
       "artist": "이영훈️",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=ubQYOaNZSYI",
+      "videoStatus": "확인됨",
       "id": "TJ:71697",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:38+09:00"
     },
     "TJ:71696": {
       "provider": "TJ",
@@ -1557,11 +1568,12 @@
       "artist": "키드밀리,OKASHII,MATTHEW 외 3명️",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=6N6SCkE8yPo",
+      "videoStatus": "확인됨",
       "id": "TJ:71696",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:39+09:00"
     },
     "TJ:71692": {
       "provider": "TJ",
@@ -1570,11 +1582,12 @@
       "artist": "️ASH ISLAND(Feat.BE'O(비오))️",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=DQMPt3XChA8",
+      "videoStatus": "확인됨",
       "id": "TJ:71692",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:40+09:00"
     },
     "TJ:71691": {
       "provider": "TJ",
@@ -1583,11 +1596,12 @@
       "artist": "️김재환️",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=Jo_eGLTdYX0",
+      "videoStatus": "확인됨",
       "id": "TJ:71691",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:41+09:00"
     },
     "TJ:71690": {
       "provider": "TJ",
@@ -1596,11 +1610,12 @@
       "artist": "️에스파(aespa)️",
       "releaseDate": "2026-12-08",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=1XdVPRVrpwM",
+      "videoStatus": "확인됨",
       "id": "TJ:71690",
       "addedDate": "2026-12-08",
-      "detectedAt": "2026-12-08T13:07:50+09:00"
+      "detectedAt": "2026-12-08T13:07:50+09:00",
+      "videoCheckedAt": "2026-12-08T18:31:42+09:00"
     }
   },
   "pending": [
@@ -1697,17 +1712,17 @@
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-08T16:40:33+09:00",
+  "checkedAt": "2026-12-08T18:29:55+09:00",
   "date": "2026-12-08",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-08T16:40:33+09:00",
+      "lastSuccess": "2026-12-08T18:29:55+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 402,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-08T16:40:33+09:00",
+      "lastSuccess": "2026-12-08T18:29:55+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 161,
       "status": "ok"
