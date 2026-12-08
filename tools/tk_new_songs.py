@@ -209,6 +209,57 @@ def verified_recent_videos(state, today):
     except Exception:
         print('Official video feed unavailable; unverified links remain empty.')
 
+
+def search_recent_missing(state, today):
+    """Search recent TJ songs individually, including uploads outside the RSS window."""
+    import subprocess
+    from concurrent.futures import ThreadPoolExecutor
+    from tori_missing_video_scout import CHANNELS, pick_video
+    cutoff = (today-dt.timedelta(days=2)).isoformat()
+    targets = [r for r in state['songs'].values()
+               if r['provider']=='TJ' and r['addedDate'] >= cutoff
+               and r['videoStatus']!='확인됨']
+    targets.sort(key=lambda r: (r.get('videoSearchAt',''), r['addedDate'], r['number']))
+    def lookup(r):
+        row = [r['number'], r['title'], r['artist'], '', '가요']
+        records = []
+        for query in (f"TJ노래방 {r['number']} {r['title']} {r['artist']}",
+                      f"TJ노래방 {r['title']} {r['artist']}"):
+            try:
+                result = subprocess.run(['yt-dlp','--ignore-config','--flat-playlist',
+                    '--skip-download','--no-warnings','--socket-timeout','7',
+                    '--retries','0','--extractor-retries','0','-j','ytsearch8:'+query],
+                    capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=25)
+                for line in result.stdout.splitlines():
+                    try:
+                        item = json.loads(line)
+                        if isinstance(item,dict) and item.get('channel_id') == CHANNELS['TJ']:
+                            records.append(item)
+                    except ValueError:
+                        continue
+            except (OSError, subprocess.TimeoutExpired):
+                continue
+        candidate, _ = pick_video(row, records)
+        if not candidate:
+            return None
+        watch = 'https://www.youtube.com/watch?v='+candidate['videoId']
+        try:
+            live = json.loads(get('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':watch,'format':'json'})))
+            if clean(live.get('title')) == clean(candidate['title']):
+                return watch
+        except Exception:
+            pass
+        return None
+    batch = targets[:24]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for r, watch in zip(batch, pool.map(lookup, batch)):
+            now = dt.datetime.now(KST).isoformat(timespec='seconds')
+            r['videoSearchAt'] = now
+            if watch:
+                r.update(videoUrl=watch,videoStatus='확인됨',videoCheckedAt=now)
+    print('Recent TJ individual search:', len(batch), 'attempted')
+
+
 def poster(rows, month, page, pages):
     esc = html.escape
     def short(s, n):
@@ -270,6 +321,7 @@ def collect(root):
             errors[provider] = type(e).__name__ + ': source unavailable or schema changed'
     additions = update(state, snapshots, errors, today, timestamp)
     verified_recent_videos(state,today)
+    search_recent_missing(state,today)
     state['sourcesPublic'] = {k:{n:v for n,v in s.items() if n!='seen'} for k,s in state['sources'].items()}
     write(path, state)
     publish_files(root, state, today)
