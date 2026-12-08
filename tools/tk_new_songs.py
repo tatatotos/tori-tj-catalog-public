@@ -221,7 +221,7 @@ def search_recent_missing(state, today):
                and r['videoStatus']!='확인됨']
     previous = read(Path(__file__).resolve().parents[1]/'new-songs/chart.json', {'songs': []})
     candidates = {r['id']: r.get('catalogVideoUrl','') for r in previous['songs']
-                  if r.get('catalogId') == r.get('id')}
+                  if r.get('catalogId') == r.get('id') or (r.get('provider')=='KY' and str(r.get('catalogId','')).startswith('TJ:'))}
     targets.sort(key=lambda r: (not bool(candidates.get(r['id'])), r.get('videoSearchAt',''), r['addedDate'], r['number']))
     def lookup(r):
         row = [r['number'], r['title'], r['artist'], '', '가요']
