@@ -219,13 +219,31 @@ def search_recent_missing(state, today):
     targets = [r for r in state['songs'].values()
                if r['provider'] in ('TJ','KY') and r['addedDate'] >= cutoff
                and r['videoStatus']!='확인됨']
-    targets.sort(key=lambda r: (r.get('videoSearchAt',''), r['addedDate'], r['number']))
+    previous = read(Path(__file__).resolve().parents[1]/'new-songs/chart.json', {'songs': []})
+    candidates = {r['id']: r.get('catalogVideoUrl','') for r in previous['songs']
+                  if r.get('catalogId') == r.get('id')}
+    targets.sort(key=lambda r: (not bool(candidates.get(r['id'])), r.get('videoSearchAt',''), r['addedDate'], r['number']))
     def lookup(r):
         row = [r['number'], r['title'], r['artist'], '', '가요']
         records = []
         provider = r['provider']
         brand = 'TJ노래방' if provider == 'TJ' else 'KY 금영노래방'
-        for query in (f"{brand} {r['number']} {r['title']} {r['artist']}",
+        direct = candidates.get(r['id'],'')
+        if provider == 'KY' and re.fullmatch(r'https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}', direct):
+            try:
+                live = json.loads(get('https://www.youtube.com/oembed?'+urllib.parse.urlencode({'url':direct,'format':'json'})))
+                author = urllib.parse.urlparse(live.get('author_url',''))
+                official = author.hostname in ('www.youtube.com','youtube.com') and author.path.rstrip('/') == '/channel/'+CHANNELS['KY']
+                title = live.get('title','')
+                if official and re.search(r'(?i)\bKY\s*\.?\s*'+re.escape(str(r['number']))+r'\b', title):
+                    candidate, _ = pick_video(row, [{'id':direct[-11:], 'channel_id':CHANNELS['KY'], 'title':title}])
+                    if candidate:
+                        print('Verified KY direct candidate:',r['number'],flush=True)
+                        return direct
+                print('KY direct candidate not verified:',r['number'],flush=True)
+            except Exception as exc:
+                print('KY direct candidate unavailable:',r['number'],type(exc).__name__,flush=True)
+        for query in (f"{brand {r['number']} {r['title']} {r['artist']}",
                       f"{brand} {r['title']} {r['artist']}"):
             try:
                 result = subprocess.run(['yt-dlp','--ignore-config','--flat-playlist',
