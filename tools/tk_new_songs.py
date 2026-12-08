@@ -217,14 +217,16 @@ def search_recent_missing(state, today):
     from tori_missing_video_scout import CHANNELS, pick_video
     cutoff = (today-dt.timedelta(days=2)).isoformat()
     targets = [r for r in state['songs'].values()
-               if r['provider']=='TJ' and r['addedDate'] >= cutoff
+               if r['provider'] in ('TJ','KY') and r['addedDate'] >= cutoff
                and r['videoStatus']!='확인됨']
     targets.sort(key=lambda r: (r.get('videoSearchAt',''), r['addedDate'], r['number']))
     def lookup(r):
         row = [r['number'], r['title'], r['artist'], '', '가요']
         records = []
-        for query in (f"TJ노래방 {r['number']} {r['title']} {r['artist']}",
-                      f"TJ노래방 {r['title']} {r['artist']}"):
+        provider = r['provider']
+        brand = 'TJ노래방' if provider == 'TJ' else 'KY 금영노래방'
+        for query in (f"{brand} {r['number']} {r['title']} {r['artist']}",
+                      f"{brand} {r['title']} {r['artist']}"):
             try:
                 result = subprocess.run(['yt-dlp','--ignore-config','--flat-playlist',
                     '--skip-download','--no-warnings','--socket-timeout','7',
@@ -233,7 +235,7 @@ def search_recent_missing(state, today):
                 for line in result.stdout.splitlines():
                     try:
                         item = json.loads(line)
-                        if isinstance(item,dict) and item.get('channel_id') == CHANNELS['TJ']:
+                        if isinstance(item,dict) and item.get('channel_id') == CHANNELS[provider]:
                             records.append(item)
                     except ValueError:
                         continue
@@ -241,6 +243,8 @@ def search_recent_missing(state, today):
                 continue
         candidate, _ = pick_video(row, records)
         if not candidate:
+            return None
+        if provider == 'KY' and not re.search(r'(?i)\bKY\s*\.?\s*'+re.escape(str(r['number']))+r'\b', candidate['title']):
             return None
         watch = 'https://www.youtube.com/watch?v='+candidate['videoId']
         try:
@@ -257,7 +261,7 @@ def search_recent_missing(state, today):
             r['videoSearchAt'] = now
             if watch:
                 r.update(videoUrl=watch,videoStatus='확인됨',videoCheckedAt=now)
-    print('Recent TJ individual search:', len(batch), 'attempted')
+    print('Recent TJ/KY individual search:', len(batch), 'attempted')
 
 
 def poster(rows, month, page, pages):
