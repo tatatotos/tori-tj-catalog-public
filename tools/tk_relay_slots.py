@@ -18,7 +18,7 @@ def main():
    identity=s['id']
    if not re.fullmatch(r'(TJ|KY):[0-9]{1,8}',identity):continue
    url=s.get('videoUrl','') if s.get('videoStatus')=='확인됨' else ''
-   if identity.startswith('TJ:') and s.get('catalogId')==identity:
+   if (identity.startswith('TJ:') and s.get('catalogId')==identity) or (identity.startswith('KY:') and str(s.get('catalogId','')).startswith('TJ:') and not url):
     url=s.get('catalogVideoUrl') or url
    m=re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})',url)
    if not m:continue
@@ -56,7 +56,7 @@ def main():
    i=reg['current'].get('TJ:'+str(row['number']))
    if i is not None and reg['entries'][str(i)]['videoId']==row.get('videoId'):
     row['relaySlot']=i
-    row['playbackVideoUrl']=url
+    row['playbackVideoUrl']='https://www.youtube.com/watch?v='+row['videoId']
    else:row.pop('relaySlot',None)
   save(chart,obj)
  # Publish the same immutable slot on recent and archived new-song rows.
@@ -67,7 +67,7 @@ def main():
    identity=row.get('id','')
    i=reg['current'].get(identity)
    url=row.get('videoUrl','') if row.get('videoStatus')=='확인됨' else ''
-   if identity.startswith('TJ:') and row.get('catalogId')==identity:
+   if (identity.startswith('TJ:') and row.get('catalogId')==identity) or (identity.startswith('KY:') and str(row.get('catalogId','')).startswith('TJ:') and not url):
     url=row.get('catalogVideoUrl') or url
    m=re.fullmatch(r'https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})',url)
    if i is not None and m and reg['entries'][str(i)]['song']==identity and reg['entries'][str(i)]['videoId']==m[1]:
