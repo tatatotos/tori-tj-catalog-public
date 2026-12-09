@@ -330,7 +330,7 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-09T10:13:59+09:00",
+      "lastSuccess": "2026-12-09T14:41:27+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 414,
       "status": "ok"
@@ -534,7 +534,7 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-09T10:13:59+09:00",
+      "lastSuccess": "2026-12-09T14:41:27+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 165,
       "status": "ok"
@@ -968,7 +968,7 @@
       "id": "KY:52107",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T10:15:05+09:00"
+      "videoSearchAt": "2026-12-09T14:42:38+09:00"
     },
     "KY:52108": {
       "provider": "KY",
@@ -982,7 +982,7 @@
       "id": "KY:52108",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T05:24:00+09:00"
+      "videoSearchAt": "2026-12-09T14:42:42+09:00"
     },
     "KY:52109": {
       "provider": "KY",
@@ -996,7 +996,7 @@
       "id": "KY:52109",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T10:15:05+09:00"
+      "videoSearchAt": "2026-12-09T14:42:38+09:00"
     },
     "KY:52110": {
       "provider": "KY",
@@ -1010,7 +1010,7 @@
       "id": "KY:52110",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T10:15:06+09:00"
+      "videoSearchAt": "2026-12-09T14:42:38+09:00"
     },
     "KY:52096": {
       "provider": "KY",
@@ -1024,7 +1024,7 @@
       "id": "KY:52096",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T06:34:17+09:00"
+      "videoSearchAt": "2026-12-09T14:42:46+09:00"
     },
     "KY:52111": {
       "provider": "KY",
@@ -1038,7 +1038,7 @@
       "id": "KY:52111",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T10:15:06+09:00"
+      "videoSearchAt": "2026-12-09T14:42:38+09:00"
     },
     "KY:52100": {
       "provider": "KY",
@@ -1122,7 +1122,7 @@
       "id": "KY:52112",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T10:15:07+09:00"
+      "videoSearchAt": "2026-12-09T14:42:40+09:00"
     },
     "KY:52105": {
       "provider": "KY",
@@ -1150,7 +1150,7 @@
       "id": "KY:52106",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T05:23:59+09:00"
+      "videoSearchAt": "2026-12-09T14:42:41+09:00"
     },
     "KY:52095": {
       "provider": "KY",
@@ -1164,7 +1164,7 @@
       "id": "KY:52095",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T10:15:03+09:00"
+      "videoSearchAt": "2026-12-09T14:42:36+09:00"
     },
     "KY:52113": {
       "provider": "KY",
@@ -1178,7 +1178,7 @@
       "id": "KY:52113",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T02:04:42+09:00",
-      "videoSearchAt": "2026-12-09T10:15:07+09:00"
+      "videoSearchAt": "2026-12-09T14:42:40+09:00"
     },
     "TJ:74195": {
       "provider": "TJ",
@@ -1192,7 +1192,7 @@
       "id": "TJ:74195",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T12:44:17+09:00",
-      "videoSearchAt": "2026-12-09T06:34:17+09:00"
+      "videoSearchAt": "2026-12-09T14:42:46+09:00"
     },
     "TJ:74194": {
       "provider": "TJ",
@@ -1206,7 +1206,7 @@
       "id": "TJ:74194",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T12:44:17+09:00",
-      "videoSearchAt": "2026-12-09T06:34:16+09:00"
+      "videoSearchAt": "2026-12-09T14:42:44+09:00"
     },
     "TJ:74193": {
       "provider": "TJ",
@@ -1220,7 +1220,7 @@
       "id": "TJ:74193",
       "addedDate": "2026-12-07",
       "detectedAt": "2026-12-07T12:44:17+09:00",
-      "videoSearchAt": "2026-12-09T06:34:16+09:00"
+      "videoSearchAt": "2026-12-09T14:42:44+09:00"
     },
     "TJ:71689": {
       "provider": "TJ",
@@ -1346,7 +1346,7 @@
       "id": "KY:52114",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T10:15:07+09:00"
+      "videoSearchAt": "2026-12-09T14:42:40+09:00"
     },
     "KY:52099": {
       "provider": "KY",
@@ -1360,7 +1360,7 @@
       "id": "KY:52099",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T05:24:01+09:00"
+      "videoSearchAt": "2026-12-09T14:42:42+09:00"
     },
     "KY:52118": {
       "provider": "KY",
@@ -1374,7 +1374,7 @@
       "id": "KY:52118",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T10:15:03+09:00"
+      "videoSearchAt": "2026-12-09T14:42:36+09:00"
     },
     "KY:52119": {
       "provider": "KY",
@@ -1388,7 +1388,7 @@
       "id": "KY:52119",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T06:34:16+09:00"
+      "videoSearchAt": "2026-12-09T14:42:45+09:00"
     },
     "KY:52120": {
       "provider": "KY",
@@ -1402,7 +1402,7 @@
       "id": "KY:52120",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T10:15:03+09:00"
+      "videoSearchAt": "2026-12-09T14:42:36+09:00"
     },
     "KY:52115": {
       "provider": "KY",
@@ -1416,7 +1416,7 @@
       "id": "KY:52115",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T05:24:01+09:00"
+      "videoSearchAt": "2026-12-09T14:42:43+09:00"
     },
     "KY:52116": {
       "provider": "KY",
@@ -1430,7 +1430,7 @@
       "id": "KY:52116",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T06:34:14+09:00"
+      "videoSearchAt": "2026-12-09T14:42:43+09:00"
     },
     "KY:52097": {
       "provider": "KY",
@@ -1444,7 +1444,7 @@
       "id": "KY:52097",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T05:24:00+09:00"
+      "videoSearchAt": "2026-12-09T14:42:42+09:00"
     },
     "KY:52117": {
       "provider": "KY",
@@ -1458,7 +1458,7 @@
       "id": "KY:52117",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T06:34:15+09:00"
+      "videoSearchAt": "2026-12-09T14:42:44+09:00"
     },
     "KY:52098": {
       "provider": "KY",
@@ -1472,7 +1472,7 @@
       "id": "KY:52098",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-09T05:24:01+09:00"
+      "videoSearchAt": "2026-12-09T14:42:42+09:00"
     },
     "TJ:90280": {
       "provider": "TJ",
@@ -1500,7 +1500,7 @@
       "id": "TJ:90279",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T13:07:50+09:00",
-      "videoSearchAt": "2026-12-09T10:15:03+09:00"
+      "videoSearchAt": "2026-12-09T14:42:36+09:00"
     },
     "TJ:90226": {
       "provider": "TJ",
@@ -1761,12 +1761,13 @@
       "artist": "김다현️",
       "releaseDate": "2026-12-09",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=BOFjJxg3n4A",
+      "videoStatus": "확인됨",
       "id": "TJ:71743",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T10:13:59+09:00",
-      "videoSearchAt": "2026-12-09T10:15:10+09:00"
+      "videoSearchAt": "2026-12-09T10:15:10+09:00",
+      "videoCheckedAt": "2026-12-09T14:42:30+09:00"
     },
     "TJ:71725": {
       "provider": "TJ",
@@ -1775,12 +1776,13 @@
       "artist": "금잔디",
       "releaseDate": "2026-12-09",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=nnUbQkR1EBY",
+      "videoStatus": "확인됨",
       "id": "TJ:71725",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T10:13:59+09:00",
-      "videoSearchAt": "2026-12-09T10:15:10+09:00"
+      "videoSearchAt": "2026-12-09T10:15:10+09:00",
+      "videoCheckedAt": "2026-12-09T14:42:31+09:00"
     },
     "TJ:71721": {
       "provider": "TJ",
@@ -1789,12 +1791,13 @@
       "artist": "️투모로우바이투게더️",
       "releaseDate": "2026-12-09",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=b6mtr-XIXfU",
+      "videoStatus": "확인됨",
       "id": "TJ:71721",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T10:13:59+09:00",
-      "videoSearchAt": "2026-12-09T10:15:10+09:00"
+      "videoSearchAt": "2026-12-09T10:15:10+09:00",
+      "videoCheckedAt": "2026-12-09T14:42:32+09:00"
     },
     "TJ:71716": {
       "provider": "TJ",
@@ -1803,12 +1806,13 @@
       "artist": "️윤종신(With 박재정)",
       "releaseDate": "2026-12-09",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=l4KCsReSYPk",
+      "videoStatus": "확인됨",
       "id": "TJ:71716",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T10:13:59+09:00",
-      "videoSearchAt": "2026-12-09T10:15:08+09:00"
+      "videoSearchAt": "2026-12-09T10:15:08+09:00",
+      "videoCheckedAt": "2026-12-09T14:42:33+09:00"
     }
   },
   "pending": [
@@ -1928,17 +1932,17 @@
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-09T10:13:59+09:00",
+  "checkedAt": "2026-12-09T14:41:27+09:00",
   "date": "2026-12-09",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-09T10:13:59+09:00",
+      "lastSuccess": "2026-12-09T14:41:27+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 414,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-09T10:13:59+09:00",
+      "lastSuccess": "2026-12-09T14:41:27+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 165,
       "status": "ok"
