@@ -2,6 +2,9 @@
   "sources": {
     "TJ": {
       "seen": [
+        "64983",
+        "64984",
+        "64985",
         "70048",
         "70051",
         "70059",
@@ -246,6 +249,11 @@
         "71745",
         "71746",
         "71749",
+        "71752",
+        "71753",
+        "71754",
+        "71757",
+        "71760",
         "71791",
         "74170",
         "74171",
@@ -311,6 +319,8 @@
         "90277",
         "90279",
         "90280",
+        "90281",
+        "90282",
         "91129",
         "91143",
         "91145",
@@ -330,9 +340,9 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-10T05:47:28+09:00",
+      "lastSuccess": "2026-12-10T14:35:26+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 414,
+      "lastCount": 434,
       "status": "ok"
     },
     "KY": {
@@ -522,6 +532,13 @@
         "52124",
         "52125",
         "52126",
+        "52127",
+        "52128",
+        "52129",
+        "52130",
+        "52131",
+        "52132",
+        "52133",
         "57707",
         "57708",
         "57709",
@@ -534,9 +551,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-10T05:47:28+09:00",
+      "lastSuccess": "2026-12-10T14:35:26+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 155,
+      "lastCount": 162,
       "status": "ok"
     }
   },
@@ -1346,7 +1363,7 @@
       "id": "KY:52114",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:35+09:00"
+      "videoSearchAt": "2026-12-10T14:36:46+09:00"
     },
     "KY:52099": {
       "provider": "KY",
@@ -1360,7 +1377,7 @@
       "id": "KY:52099",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:37+09:00"
+      "videoSearchAt": "2026-12-10T14:36:53+09:00"
     },
     "KY:52118": {
       "provider": "KY",
@@ -1374,7 +1391,7 @@
       "id": "KY:52118",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:34+09:00"
+      "videoSearchAt": "2026-12-10T14:36:46+09:00"
     },
     "KY:52119": {
       "provider": "KY",
@@ -1388,7 +1405,7 @@
       "id": "KY:52119",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:40+09:00"
+      "videoSearchAt": "2026-12-10T14:36:55+09:00"
     },
     "KY:52120": {
       "provider": "KY",
@@ -1402,7 +1419,7 @@
       "id": "KY:52120",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:34+09:00"
+      "videoSearchAt": "2026-12-10T14:36:46+09:00"
     },
     "KY:52115": {
       "provider": "KY",
@@ -1416,7 +1433,7 @@
       "id": "KY:52115",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:39+09:00"
+      "videoSearchAt": "2026-12-10T14:36:54+09:00"
     },
     "KY:52116": {
       "provider": "KY",
@@ -1430,7 +1447,7 @@
       "id": "KY:52116",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:39+09:00"
+      "videoSearchAt": "2026-12-10T14:36:55+09:00"
     },
     "KY:52097": {
       "provider": "KY",
@@ -1444,7 +1461,7 @@
       "id": "KY:52097",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:36+09:00"
+      "videoSearchAt": "2026-12-10T14:36:53+09:00"
     },
     "KY:52117": {
       "provider": "KY",
@@ -1458,7 +1475,7 @@
       "id": "KY:52117",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:39+09:00"
+      "videoSearchAt": "2026-12-10T14:36:55+09:00"
     },
     "KY:52098": {
       "provider": "KY",
@@ -1472,7 +1489,7 @@
       "id": "KY:52098",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T06:50:49+09:00",
-      "videoSearchAt": "2026-12-10T05:48:37+09:00"
+      "videoSearchAt": "2026-12-10T14:36:53+09:00"
     },
     "TJ:90280": {
       "provider": "TJ",
@@ -1500,7 +1517,7 @@
       "id": "TJ:90279",
       "addedDate": "2026-12-08",
       "detectedAt": "2026-12-08T13:07:50+09:00",
-      "videoSearchAt": "2026-12-10T05:48:35+09:00"
+      "videoSearchAt": "2026-12-10T14:36:46+09:00"
     },
     "TJ:90226": {
       "provider": "TJ",
@@ -1696,7 +1713,7 @@
       "id": "KY:52126",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T05:22:44+09:00",
-      "videoSearchAt": "2026-12-10T05:48:37+09:00"
+      "videoSearchAt": "2026-12-10T14:36:53+09:00"
     },
     "KY:52123": {
       "provider": "KY",
@@ -1813,6 +1830,244 @@
       "detectedAt": "2026-12-09T10:13:59+09:00",
       "videoSearchAt": "2026-12-09T10:15:08+09:00",
       "videoCheckedAt": "2026-12-09T14:42:33+09:00"
+    },
+    "TJ:90282": {
+      "provider": "TJ",
+      "number": "90282",
+      "title": "ア・ポステリオリ️",
+      "artist": "Mrs. GREEN APPLE️",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90282",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:51+09:00"
+    },
+    "TJ:90281": {
+      "provider": "TJ",
+      "number": "90281",
+      "title": "煙とブルー(TVアニメ 'ヤニねこ' ED)️",
+      "artist": "ネクライトーキー️",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90281",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:51+09:00"
+    },
+    "TJ:71760": {
+      "provider": "TJ",
+      "number": "71760",
+      "title": "️거절할 거야",
+      "artist": "️장기하와얼굴들",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=W-DgQRDL37M",
+      "videoStatus": "확인됨",
+      "id": "TJ:71760",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoCheckedAt": "2026-12-10T14:36:39+09:00"
+    },
+    "TJ:71757": {
+      "provider": "TJ",
+      "number": "71757",
+      "title": "아침에 혼자 눈을 뜨더라도️",
+      "artist": "이창섭,솔라(마마무)️",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=KI9RbzQQXKg",
+      "videoStatus": "확인됨",
+      "id": "TJ:71757",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoCheckedAt": "2026-12-10T14:36:40+09:00"
+    },
+    "TJ:71754": {
+      "provider": "TJ",
+      "number": "71754",
+      "title": "Waking Up The City",
+      "artist": "EXO-KASE",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=nEIF-D3pMz4",
+      "videoStatus": "확인됨",
+      "id": "TJ:71754",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoCheckedAt": "2026-12-10T14:36:41+09:00"
+    },
+    "TJ:71753": {
+      "provider": "TJ",
+      "number": "71753",
+      "title": "In My Head",
+      "artist": "태연",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=yw2Waq3mun0",
+      "videoStatus": "확인됨",
+      "id": "TJ:71753",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoCheckedAt": "2026-12-10T14:36:42+09:00"
+    },
+    "TJ:71752": {
+      "provider": "TJ",
+      "number": "71752",
+      "title": "️FOR.EVER️",
+      "artist": "️승민(스트레이 키즈)️",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=2l8foHF3V9M",
+      "videoStatus": "확인됨",
+      "id": "TJ:71752",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoCheckedAt": "2026-12-10T14:36:43+09:00"
+    },
+    "TJ:64985": {
+      "provider": "TJ",
+      "number": "64985",
+      "title": "️댄스메들리 56️",
+      "artist": "️메들리️",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:64985",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:51+09:00"
+    },
+    "TJ:64984": {
+      "provider": "TJ",
+      "number": "64984",
+      "title": "️이찬원메들리️",
+      "artist": "️이찬원️",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:64984",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:51+09:00"
+    },
+    "TJ:64983": {
+      "provider": "TJ",
+      "number": "64983",
+      "title": "️댄스메들리 55",
+      "artist": "️메들리",
+      "releaseDate": "2026-12-10",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:64983",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:50+09:00"
+    },
+    "KY:52132": {
+      "provider": "KY",
+      "number": "52132",
+      "title": "인생이더라",
+      "artist": "최우진",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=8",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52132",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:49+09:00"
+    },
+    "KY:52133": {
+      "provider": "KY",
+      "number": "52133",
+      "title": "화",
+      "artist": "Panda Gomm,양홍원",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=9",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52133",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:49+09:00"
+    },
+    "KY:52127": {
+      "provider": "KY",
+      "number": "52127",
+      "title": "BACK 2 THE FUTURE",
+      "artist": "이세계 아이돌",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=10",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52127",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:48+09:00"
+    },
+    "KY:52128": {
+      "provider": "KY",
+      "number": "52128",
+      "title": "Hear Me Out",
+      "artist": "태연(소녀시대)",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=12",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52128",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:48+09:00"
+    },
+    "KY:52129": {
+      "provider": "KY",
+      "number": "52129",
+      "title": "New York",
+      "artist": "임영웅",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=14",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52129",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:48+09:00"
+    },
+    "KY:52130": {
+      "provider": "KY",
+      "number": "52130",
+      "title": "Unbelievable",
+      "artist": "H1-KEY(하이키)",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=15",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52130",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:48+09:00"
+    },
+    "KY:52131": {
+      "provider": "KY",
+      "number": "52131",
+      "title": "Waking Up The City",
+      "artist": "EXO-KASE",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=16",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52131",
+      "addedDate": "2026-12-10",
+      "detectedAt": "2026-12-10T14:35:26+09:00",
+      "videoSearchAt": "2026-12-10T14:36:49+09:00"
     }
   },
   "pending": [
@@ -1929,22 +2184,45 @@
         "TJ:74196",
         "TJ:74197"
       ]
+    },
+    {
+      "id": "4651ae04b73de5fad2ff",
+      "createdAt": "2026-12-10T14:35:26+09:00",
+      "songIds": [
+        "KY:52127",
+        "KY:52128",
+        "KY:52129",
+        "KY:52130",
+        "KY:52131",
+        "KY:52132",
+        "KY:52133",
+        "TJ:64983",
+        "TJ:64984",
+        "TJ:64985",
+        "TJ:71752",
+        "TJ:71753",
+        "TJ:71754",
+        "TJ:71757",
+        "TJ:71760",
+        "TJ:90281",
+        "TJ:90282"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-10T05:47:28+09:00",
+  "checkedAt": "2026-12-10T14:35:26+09:00",
   "date": "2026-12-10",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-10T05:47:28+09:00",
+      "lastSuccess": "2026-12-10T14:35:26+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 414,
+      "lastCount": 434,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-10T05:47:28+09:00",
+      "lastSuccess": "2026-12-10T14:35:26+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 155,
+      "lastCount": 162,
       "status": "ok"
     }
   }
