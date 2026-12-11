@@ -254,6 +254,8 @@
         "71754",
         "71757",
         "71760",
+        "71782",
+        "71784",
         "71791",
         "74170",
         "74171",
@@ -285,6 +287,11 @@
         "90083",
         "90086",
         "90087",
+        "90088",
+        "90089",
+        "90100",
+        "90101",
+        "90103",
         "90176",
         "90179",
         "90194",
@@ -340,9 +347,9 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-10T18:32:30+09:00",
+      "lastSuccess": "2026-12-11T11:33:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 434,
+      "lastCount": 448,
       "status": "ok"
     },
     "KY": {
@@ -539,6 +546,9 @@
         "52131",
         "52132",
         "52133",
+        "52134",
+        "52135",
+        "52136",
         "57707",
         "57708",
         "57709",
@@ -551,9 +561,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-10T18:32:30+09:00",
+      "lastSuccess": "2026-12-11T11:33:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 162,
+      "lastCount": 154,
       "status": "ok"
     }
   },
@@ -1713,7 +1723,7 @@
       "id": "KY:52126",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T05:22:44+09:00",
-      "videoSearchAt": "2026-12-10T18:33:51+09:00"
+      "videoSearchAt": "2026-12-11T11:34:30+09:00"
     },
     "KY:52123": {
       "provider": "KY",
@@ -1755,7 +1765,7 @@
       "id": "TJ:74197",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T10:13:59+09:00",
-      "videoSearchAt": "2026-12-10T18:33:54+09:00"
+      "videoSearchAt": "2026-12-11T11:34:30+09:00"
     },
     "TJ:74196": {
       "provider": "TJ",
@@ -1769,7 +1779,7 @@
       "id": "TJ:74196",
       "addedDate": "2026-12-09",
       "detectedAt": "2026-12-09T10:13:59+09:00",
-      "videoSearchAt": "2026-12-10T18:33:54+09:00"
+      "videoSearchAt": "2026-12-11T11:34:30+09:00"
     },
     "TJ:71743": {
       "provider": "TJ",
@@ -1843,7 +1853,7 @@
       "id": "TJ:90282",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:22+09:00"
+      "videoSearchAt": "2026-12-11T11:34:22+09:00"
     },
     "TJ:90281": {
       "provider": "TJ",
@@ -1857,7 +1867,7 @@
       "id": "TJ:90281",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:21+09:00"
+      "videoSearchAt": "2026-12-11T11:34:29+09:00"
     },
     "TJ:71760": {
       "provider": "TJ",
@@ -1941,7 +1951,7 @@
       "id": "TJ:64985",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:21+09:00"
+      "videoSearchAt": "2026-12-11T11:34:29+09:00"
     },
     "TJ:64984": {
       "provider": "TJ",
@@ -1955,7 +1965,7 @@
       "id": "TJ:64984",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:21+09:00"
+      "videoSearchAt": "2026-12-11T11:34:28+09:00"
     },
     "TJ:64983": {
       "provider": "TJ",
@@ -1969,7 +1979,7 @@
       "id": "TJ:64983",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:20+09:00"
+      "videoSearchAt": "2026-12-11T11:34:28+09:00"
     },
     "KY:52132": {
       "provider": "KY",
@@ -1983,7 +1993,7 @@
       "id": "KY:52132",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:20+09:00"
+      "videoSearchAt": "2026-12-11T11:34:28+09:00"
     },
     "KY:52133": {
       "provider": "KY",
@@ -1997,7 +2007,7 @@
       "id": "KY:52133",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:33:49+09:00"
+      "videoSearchAt": "2026-12-11T11:34:23+09:00"
     },
     "KY:52127": {
       "provider": "KY",
@@ -2025,7 +2035,7 @@
       "id": "KY:52128",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:19+09:00"
+      "videoSearchAt": "2026-12-11T11:34:27+09:00"
     },
     "KY:52129": {
       "provider": "KY",
@@ -2039,7 +2049,7 @@
       "id": "KY:52129",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:06:19+09:00"
+      "videoSearchAt": "2026-12-11T11:34:27+09:00"
     },
     "KY:52130": {
       "provider": "KY",
@@ -2053,7 +2063,7 @@
       "id": "KY:52130",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:33:48+09:00"
+      "videoSearchAt": "2026-12-11T11:34:22+09:00"
     },
     "KY:52131": {
       "provider": "KY",
@@ -2067,7 +2077,147 @@
       "id": "KY:52131",
       "addedDate": "2026-12-10",
       "detectedAt": "2026-12-10T14:35:26+09:00",
-      "videoSearchAt": "2026-12-10T18:33:48+09:00"
+      "videoSearchAt": "2026-12-11T11:34:23+09:00"
+    },
+    "TJ:90103": {
+      "provider": "TJ",
+      "number": "90103",
+      "title": "天亮以前说再见️",
+      "artist": "何野️",
+      "releaseDate": "2026-12-11",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90103",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:27+09:00"
+    },
+    "TJ:90101": {
+      "provider": "TJ",
+      "number": "90101",
+      "title": "日不落️",
+      "artist": "蔡依林️",
+      "releaseDate": "2026-12-11",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90101",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:26+09:00"
+    },
+    "TJ:90100": {
+      "provider": "TJ",
+      "number": "90100",
+      "title": "山风山风等等我",
+      "artist": "万海东,李晓杰",
+      "releaseDate": "2026-12-11",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90100",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:26+09:00"
+    },
+    "TJ:90089": {
+      "provider": "TJ",
+      "number": "90089",
+      "title": "可惜没如果(韩剧(杜鹃之巢)的中文主)️",
+      "artist": "林俊杰️",
+      "releaseDate": "2026-12-11",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90089",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:25+09:00"
+    },
+    "TJ:90088": {
+      "provider": "TJ",
+      "number": "90088",
+      "title": "倍儿爽️",
+      "artist": "大张伟️",
+      "releaseDate": "2026-12-11",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90088",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:25+09:00"
+    },
+    "TJ:71784": {
+      "provider": "TJ",
+      "number": "71784",
+      "title": "화이트(White)",
+      "artist": "온앤오프",
+      "releaseDate": "2026-12-11",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71784",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:25+09:00"
+    },
+    "TJ:71782": {
+      "provider": "TJ",
+      "number": "71782",
+      "title": "️Renegade️",
+      "artist": "️THE SQUAD,IVE(아이브),PUBG️",
+      "releaseDate": "2026-12-11",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71782",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:24+09:00"
+    },
+    "KY:52134": {
+      "provider": "KY",
+      "number": "52134",
+      "title": "Lights Out",
+      "artist": "NELL",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=12",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52134",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:24+09:00"
+    },
+    "KY:52135": {
+      "provider": "KY",
+      "number": "52135",
+      "title": "Mark on Me",
+      "artist": "&TEAM",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52135",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:24+09:00"
+    },
+    "KY:52136": {
+      "provider": "KY",
+      "number": "52136",
+      "title": "Moving On (드라마\"굿파트너2\")",
+      "artist": "김재환",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52136",
+      "addedDate": "2026-12-11",
+      "detectedAt": "2026-12-11T11:33:11+09:00",
+      "videoSearchAt": "2026-12-11T11:34:24+09:00"
     }
   },
   "pending": [
@@ -2207,22 +2357,38 @@
         "TJ:90281",
         "TJ:90282"
       ]
+    },
+    {
+      "id": "9fadaa4f07cacccec3d7",
+      "createdAt": "2026-12-11T11:33:11+09:00",
+      "songIds": [
+        "KY:52134",
+        "KY:52135",
+        "KY:52136",
+        "TJ:71782",
+        "TJ:71784",
+        "TJ:90088",
+        "TJ:90089",
+        "TJ:90100",
+        "TJ:90101",
+        "TJ:90103"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-10T18:32:30+09:00",
-  "date": "2026-12-10",
+  "checkedAt": "2026-12-11T11:33:11+09:00",
+  "date": "2026-12-11",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-10T18:32:30+09:00",
+      "lastSuccess": "2026-12-11T11:33:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 434,
+      "lastCount": 448,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-10T18:32:30+09:00",
+      "lastSuccess": "2026-12-11T11:33:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 162,
+      "lastCount": 154,
       "status": "ok"
     }
   }
