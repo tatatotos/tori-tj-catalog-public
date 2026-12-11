@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+<rect width="1080" height="1350" fill="#151b32"/>
+<circle cx="1020" cy="50" r="210" fill="#6655db" opacity=".4"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" fill="#fff">
+<text x="64" y="94" font-size="26" letter-spacing="5">TK · TORI KARAOKE</text>
+<text x="64" y="174" font-size="62" font-weight="bold">2026-12 신곡차트</text>
+<text x="64" y="224" font-size="25" fill="#c5bbff">TK 노래방 신곡 업데이트</text>
+<text x="64" y="272" font-size="21" fill="#bac3db">공식 목록 최초 검출 기준 · TJ 우선 · 6 / 6</text>
+<path d="M64 305H1016" stroke="#59617b"/>
+<text x="64" y="356" fill="#b8abff" font-size="19">KY 57710</text>
+<text x="215" y="356" font-size="21">怪獣 (&quot;チ。―地球の運動について―&quot;OP)</text>
+<text x="730" y="356" fill="#cbd2e3" font-size="18">サカナクション</text>
+<text x="64" y="393" fill="#b8abff" font-size="19">KY 57711</text>
+<text x="215" y="393" font-size="21">プロポーズ</text>
+<text x="730" y="393" fill="#cbd2e3" font-size="18">なとり</text>
+<path d="M64 1254H1016" stroke="#59617b"/>
+<text x="64" y="1295" font-size="18" fill="#bac3db">공식 곡 정보 · 월드 예약/영상 재생 가능 여부는 별도 확인</text>
+</g></svg>
