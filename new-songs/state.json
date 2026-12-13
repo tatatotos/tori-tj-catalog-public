@@ -258,6 +258,8 @@
         "71784",
         "71785",
         "71787",
+        "71788",
+        "71789",
         "71791",
         "74170",
         "74171",
@@ -349,9 +351,9 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-12T20:02:55+09:00",
+      "lastSuccess": "2026-12-13T10:54:05+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 452,
+      "lastCount": 456,
       "status": "ok"
     },
     "KY": {
@@ -552,6 +554,7 @@
         "52135",
         "52136",
         "52137",
+        "52138",
         "57707",
         "57708",
         "57709",
@@ -564,9 +567,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-12T20:02:55+09:00",
+      "lastSuccess": "2026-12-13T10:54:05+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 152,
+      "lastCount": 148,
       "status": "ok"
     }
   },
@@ -2094,7 +2097,7 @@
       "id": "TJ:90103",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:02+09:00"
+      "videoSearchAt": "2026-12-13T10:55:21+09:00"
     },
     "TJ:90101": {
       "provider": "TJ",
@@ -2108,7 +2111,7 @@
       "id": "TJ:90101",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:02+09:00"
+      "videoSearchAt": "2026-12-13T10:55:20+09:00"
     },
     "TJ:90100": {
       "provider": "TJ",
@@ -2122,7 +2125,7 @@
       "id": "TJ:90100",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:09+09:00"
+      "videoSearchAt": "2026-12-13T10:55:23+09:00"
     },
     "TJ:90089": {
       "provider": "TJ",
@@ -2136,7 +2139,7 @@
       "id": "TJ:90089",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:08+09:00"
+      "videoSearchAt": "2026-12-13T10:55:22+09:00"
     },
     "TJ:90088": {
       "provider": "TJ",
@@ -2150,7 +2153,7 @@
       "id": "TJ:90088",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:08+09:00"
+      "videoSearchAt": "2026-12-13T10:55:22+09:00"
     },
     "TJ:71784": {
       "provider": "TJ",
@@ -2194,7 +2197,7 @@
       "id": "KY:52134",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:06+09:00"
+      "videoSearchAt": "2026-12-13T10:55:21+09:00"
     },
     "KY:52135": {
       "provider": "KY",
@@ -2208,7 +2211,7 @@
       "id": "KY:52135",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:02+09:00"
+      "videoSearchAt": "2026-12-13T10:55:20+09:00"
     },
     "KY:52136": {
       "provider": "KY",
@@ -2222,7 +2225,7 @@
       "id": "KY:52136",
       "addedDate": "2026-12-11",
       "detectedAt": "2026-12-11T11:33:11+09:00",
-      "videoSearchAt": "2026-12-12T20:04:06+09:00"
+      "videoSearchAt": "2026-12-13T10:55:22+09:00"
     },
     "TJ:71787": {
       "provider": "TJ",
@@ -2265,7 +2268,49 @@
       "id": "KY:52137",
       "addedDate": "2026-12-12",
       "detectedAt": "2026-12-12T03:38:33+09:00",
-      "videoSearchAt": "2026-12-12T20:04:02+09:00"
+      "videoSearchAt": "2026-12-13T10:55:20+09:00"
+    },
+    "TJ:71789": {
+      "provider": "TJ",
+      "number": "71789",
+      "title": "Cherry Roman Candle️",
+      "artist": "오월오일(五月五日)️",
+      "releaseDate": "2026-12-13",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=u1cacqaJG7A",
+      "videoStatus": "확인됨",
+      "id": "TJ:71789",
+      "addedDate": "2026-12-13",
+      "detectedAt": "2026-12-13T10:54:05+09:00",
+      "videoCheckedAt": "2026-12-13T10:55:15+09:00"
+    },
+    "TJ:71788": {
+      "provider": "TJ",
+      "number": "71788",
+      "title": "나 너️",
+      "artist": "홍이삭️",
+      "releaseDate": "2026-12-13",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=usSDypkIXEI",
+      "videoStatus": "확인됨",
+      "id": "TJ:71788",
+      "addedDate": "2026-12-13",
+      "detectedAt": "2026-12-13T10:54:05+09:00",
+      "videoCheckedAt": "2026-12-13T10:55:16+09:00"
+    },
+    "KY:52138": {
+      "provider": "KY",
+      "number": "52138",
+      "title": "Take A Chance (Feat.규진 of NMIXX)",
+      "artist": "Jason Lee",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52138",
+      "addedDate": "2026-12-13",
+      "detectedAt": "2026-12-13T10:54:05+09:00",
+      "videoSearchAt": "2026-12-13T10:55:20+09:00"
     }
   },
   "pending": [
@@ -2430,22 +2475,31 @@
         "TJ:71785",
         "TJ:71787"
       ]
+    },
+    {
+      "id": "eff2965f693be3d88e83",
+      "createdAt": "2026-12-13T10:54:05+09:00",
+      "songIds": [
+        "KY:52138",
+        "TJ:71788",
+        "TJ:71789"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-12T20:02:55+09:00",
-  "date": "2026-12-12",
+  "checkedAt": "2026-12-13T10:54:05+09:00",
+  "date": "2026-12-13",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-12T20:02:55+09:00",
+      "lastSuccess": "2026-12-13T10:54:05+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 452,
+      "lastCount": 456,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-12T20:02:55+09:00",
+      "lastSuccess": "2026-12-13T10:54:05+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 152,
+      "lastCount": 148,
       "status": "ok"
     }
   }
