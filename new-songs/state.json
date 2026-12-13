@@ -351,7 +351,7 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-13T14:52:54+09:00",
+      "lastSuccess": "2026-12-14T00:26:45+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 456,
       "status": "ok"
@@ -512,6 +512,7 @@
         "52091",
         "52092",
         "52093",
+        "52094",
         "52095",
         "52096",
         "52097",
@@ -555,6 +556,11 @@
         "52136",
         "52137",
         "52138",
+        "52139",
+        "52140",
+        "52141",
+        "52142",
+        "52143",
         "57707",
         "57708",
         "57709",
@@ -567,9 +573,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-13T14:52:54+09:00",
+      "lastSuccess": "2026-12-14T00:26:45+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 148,
+      "lastCount": 150,
       "status": "ok"
     }
   },
@@ -2268,7 +2274,7 @@
       "id": "KY:52137",
       "addedDate": "2026-12-12",
       "detectedAt": "2026-12-12T03:38:33+09:00",
-      "videoSearchAt": "2026-12-13T14:54:03+09:00"
+      "videoSearchAt": "2026-12-14T00:27:48+09:00"
     },
     "TJ:71789": {
       "provider": "TJ",
@@ -2310,7 +2316,91 @@
       "id": "KY:52138",
       "addedDate": "2026-12-13",
       "detectedAt": "2026-12-13T10:54:05+09:00",
-      "videoSearchAt": "2026-12-13T14:54:03+09:00"
+      "videoSearchAt": "2026-12-14T00:27:50+09:00"
+    },
+    "KY:52142": {
+      "provider": "KY",
+      "number": "52142",
+      "title": "믿지 못할 남자",
+      "artist": "강혜연",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=4",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52142",
+      "addedDate": "2026-12-14",
+      "detectedAt": "2026-12-14T00:26:45+09:00",
+      "videoSearchAt": "2026-12-14T00:27:49+09:00"
+    },
+    "KY:52143": {
+      "provider": "KY",
+      "number": "52143",
+      "title": "오로라",
+      "artist": "먼데이키즈,곽범",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=7",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52143",
+      "addedDate": "2026-12-14",
+      "detectedAt": "2026-12-14T00:26:45+09:00",
+      "videoSearchAt": "2026-12-14T00:27:50+09:00"
+    },
+    "KY:52094": {
+      "provider": "KY",
+      "number": "52094",
+      "title": "채로",
+      "artist": "DK(디셈버)",
+      "releaseDate": "2027-01",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=7",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52094",
+      "addedDate": "2026-12-14",
+      "detectedAt": "2026-12-14T00:26:45+09:00",
+      "videoSearchAt": "2026-12-14T00:27:48+09:00"
+    },
+    "KY:52139": {
+      "provider": "KY",
+      "number": "52139",
+      "title": "Love is Blind (Feat.정국 Of BTS)",
+      "artist": "코드 쿤스트,정국",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=12",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52139",
+      "addedDate": "2026-12-14",
+      "detectedAt": "2026-12-14T00:26:45+09:00",
+      "videoSearchAt": "2026-12-14T00:27:48+09:00"
+    },
+    "KY:52140": {
+      "provider": "KY",
+      "number": "52140",
+      "title": "Prankstar (Feat.DPR IAN)",
+      "artist": "코드 쿤스트,DPR IAN",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52140",
+      "addedDate": "2026-12-14",
+      "detectedAt": "2026-12-14T00:26:45+09:00",
+      "videoSearchAt": "2026-12-14T00:27:48+09:00"
+    },
+    "KY:52141": {
+      "provider": "KY",
+      "number": "52141",
+      "title": "Renegade",
+      "artist": "THE SQUAD,IVE(아이..",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52141",
+      "addedDate": "2026-12-14",
+      "detectedAt": "2026-12-14T00:26:45+09:00",
+      "videoSearchAt": "2026-12-14T00:27:49+09:00"
     }
   },
   "pending": [
@@ -2484,22 +2574,34 @@
         "TJ:71788",
         "TJ:71789"
       ]
+    },
+    {
+      "id": "ef785e2e08e7e8cf1150",
+      "createdAt": "2026-12-14T00:26:45+09:00",
+      "songIds": [
+        "KY:52094",
+        "KY:52139",
+        "KY:52140",
+        "KY:52141",
+        "KY:52142",
+        "KY:52143"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-13T14:52:54+09:00",
-  "date": "2026-12-13",
+  "checkedAt": "2026-12-14T00:26:45+09:00",
+  "date": "2026-12-14",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-13T14:52:54+09:00",
+      "lastSuccess": "2026-12-14T00:26:45+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 456,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-13T14:52:54+09:00",
+      "lastSuccess": "2026-12-14T00:26:45+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 148,
+      "lastCount": 150,
       "status": "ok"
     }
   }
