@@ -81,6 +81,9 @@ async function fetchTop(){
   renderTop();
  }catch{status.textContent=state.top?'새 순위를 확인하지 못해 이전 순위를 표시합니다.':'인기차트를 불러오지 못했습니다. 아래에서 다시 시도할 수 있습니다.';if(!state.top)by('top-content').replaceChildren(button('다시 불러오기',fetchTop));}
 }
+const shiftMonth=(m,n)=>{const [y,k]=m.split('-').map(Number);return new Date(Date.UTC(y,k-1+n,1)).toISOString().slice(0,7)};
+const monthLabel=m=>m.slice(0,4)+'년 '+Number(m.slice(5))+'월 신곡';
+const songMonth=r=>{const d=String(r.releaseDate||'');if(/^\d{4}-\d{2}-\d{2}$/.test(d))return shiftMonth(d.slice(0,7),1);if(/^\d{4}-\d{2}$/.test(d))return d;return null};
 function posterSvg(url,month,i){const a=link('SVG 원본',url);a.download='TK_'+month+'_'+(i+1)+'.svg';return a}
 async function png(url,month,i){try{const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(img,0,0);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error();const a=el('a');a.href=URL.createObjectURL(blob);a.download='TK_'+month+'_신곡차트_'+(i+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch{say('PNG로 저장하지 못했습니다. SVG 원본을 이용해 주세요.');}}
 async function renderNews(){
@@ -95,8 +98,8 @@ async function renderNews(){
   root.replaceChildren(...nodes);return;
  }
  try{const month=pick.value;if(!/^\d{4}-\d{2}$/.test(month)){root.replaceChildren(el('p','월별 보관 기록이 없습니다.'));return}
-  root.replaceChildren(el('p','월별 목록을 불러오는 중…'));const archive=await read('new-songs/months/'+month+'.json');if(run!==state.newsRun)return;
-  root.replaceChildren(el('h3',month+' 월별 누적 · '+archive.songs.length+'곡','chart-date'));if(archive.songs.length)root.append(rows(archive.songs,'read'));
+  root.replaceChildren(el('p','월별 목록을 불러오는 중…'));const archives=await Promise.all((state.news.months||[]).map(m=>read('new-songs/months/'+m.month+'.json')));if(run!==state.newsRun)return;const unique=new Map();for(const r of [...archives.flatMap(a=>a.songs),...state.news.songs])if(songMonth(r)===month)unique.set(id(r),r);const archive={songs:[...unique.values()],posters:[]};
+  root.replaceChildren(el('h3',monthLabel(month)+' · 확인된 '+archive.songs.length+'곡','chart-date'));if(archive.songs.length)root.append(rows(archive.songs,'recent'));else root.append(el('p','확인된 수록곡 기록이 없습니다. 과거 전체 신곡은 아직 소급 수집되지 않았을 수 있습니다.'));
   const photos=el('div',undefined,'chart-posters');
   (archive.posters||[]).forEach((file,i)=>{if(!/^posters\/\d{4}-\d{2}-\d+\.svg$/.test(file))return;const box=el('div'),img=el('img');img.src='new-songs/'+file;img.alt=month+' 신곡차트 포스터 '+(i+1);img.loading='lazy';box.append(img,posterSvg(img.src,month,i),button('PNG 저장',()=>png(img.src,month,i)));photos.append(box)});root.append(photos);
  }catch{if(run===state.newsRun)root.replaceChildren(el('p','월별 목록을 불러오지 못했습니다.'))}
@@ -106,7 +109,7 @@ async function fetchNews(){
  try{const data=await read('new-songs/chart.json');if(!Array.isArray(data.songs)||!Array.isArray(data.dates))throw Error();
   state.news=data;const errors=Object.entries(data.sources||{}).filter(([,v])=>v.status==='error').map(([k])=>k);
   status.textContent='최근 3일 · 한국시간 기준 · 마지막 확인 '+dateLabel(data.checkedAt)+(errors.length?' · '+errors.join('·')+' 조회 실패: 이전 기록 유지':'');
-  const pick=by('chart-month'),value=pick.value;pick.replaceChildren(...(data.months||[]).map(m=>{const o=el('option',m.month+' · '+m.count+'곡');o.value=m.month;return o}));if([...pick.options].some(x=>x.value===value))pick.value=value;await renderNews();
+  const pick=by('chart-month'),value=pick.value,now=dates.format(new Date()).slice(0,7),next=shiftMonth(now,1),months=[...new Set([next,now,...Array.from({length:12},(_,i)=>shiftMonth(now,-i)),...(data.months||[]).map(m=>shiftMonth(m.month,1)),...data.songs.map(songMonth).filter(Boolean)])].sort().reverse();pick.replaceChildren(...months.map(m=>{const o=el('option',monthLabel(m)+(m===next?' · 다음 달':m===now?' · 이번 달':''));o.value=m;return o}));pick.value=months.includes(value)?value:next;await renderNews();
  }catch{status.textContent='신곡차트를 확인하지 못했습니다.';if(!state.news)by('chart-content').replaceChildren(button('다시 불러오기',fetchNews));}
 }
 function switchTab(tab,update=false){
