@@ -33,24 +33,25 @@ def enrich_links(songs):
             song.pop("videoId", None)
     print("TOP100 linked:", sum(bool(x.get("videoId")) for x in songs), "/", len(songs))
 
-def save_snapshot(result):
+def save_snapshot(result, OUT=OUT):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tmp.replace(OUT)
 
-def collect():
+def collect_chart(code="", label="종합"):
+    OUT = ROOT / "new-songs" / (f"top100-genre-{code}.json" if code else "top100.json")
     now = dt.datetime.now(ZoneInfo("Asia/Seoul"))
     day = now.date().isoformat()
     if OUT.exists():
         old = json.loads(OUT.read_text(encoding="utf-8"))
-        if old.get("date") == day and len(old.get("songs", [])) == 100:
+        if old.get("date") == day and len(old.get("songs", [])) == 100 and (not code or old.get("genreCode") == code):
             enrich_links(old["songs"])
-            save_snapshot(old)
+            save_snapshot(old, OUT)
             print("Already collected", day)
             return
     start = now.date().replace(day=1).isoformat()
-    body = urllib.parse.urlencode(dict(chartType="TOP", strType="", searchStartDate=start, searchEndDate=day)).encode()
+    body = urllib.parse.urlencode(dict(chartType="TOP", strType=code, searchStartDate=start, searchEndDate=day)).encode()
     req = urllib.request.Request(API, data=body, headers={
         "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
         "User-Agent": "Mozilla/5.0",
@@ -71,8 +72,23 @@ def collect():
         raise ValueError("Incomplete or duplicate official TOP100; previous snapshot retained")
     enrich_links(songs)
     result = dict(schema=1, date=day, checkedAt=now.isoformat(), periodStart=start, periodEnd=day, sourceUrl=SOURCE, songs=songs)
-    save_snapshot(result)
-    print("Official TJ TOP100:", len(songs), day)
+    if code:
+        result.update(genreCode=code, genreLabel=label)
+    save_snapshot(result, OUT)
+    print("Official TJ TOP100:", label, len(songs), day)
+
+GENRES = [["1","가요"],["2","POP"],["3","JPOP"],["4","발라드"],["5","댄스"],["6","트로트"],["7","포크"],["8","OST"],["9","락/메탈"],["10","랩/힙합"],["11","R&B/어반"]]
+
+def collect():
+    failures = []
+    for code, label in [("", "종합"), *GENRES]:
+        try:
+            collect_chart(code, label)
+        except Exception as exc:
+            failures.append(label)
+            print(f"::warning::TJ {label}: {exc}; previous snapshot retained", flush=True)
+    if failures:
+        raise RuntimeError("Failed charts: " + ", ".join(failures))
 
 if __name__ == "__main__":
     collect()

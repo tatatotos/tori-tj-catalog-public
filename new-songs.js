@@ -6,7 +6,7 @@ const dates=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}), formatTime
 const dateLabel=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'시각 미확인':formatTime.format(d)};
 const keys={favorites:'tk-web-favorites-v1',queue:'tk-web-queue-v1'};
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(keys[k])||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[]}catch{return []}};
-const state={favorites:load('favorites'),queue:load('queue'),top:null,news:null,archive:null,mode:'recent',page:0,active:'search',newsRun:0};
+const state={favorites:load('favorites'),queue:load('queue'),top:null,genre:'',topCache:new Map(),topRun:0,news:null,archive:null,mode:'recent',page:0,active:'search',newsRun:0};
 const tabs=['search','favorites','queue','top','news'], hashes={search:'#search',favorites:'#favorites',queue:'#queue',top:'#top100',news:'#new-songs'};
 const id=r=>r.id||r.provider+':'+r.number;
 const say=s=>by('chart-message').textContent=s;
@@ -64,6 +64,17 @@ function renderSaved(k){
  const root=by(k==='queue'?'chart-queue':'tk-favorites'),data=state[k];
  root.replaceChildren(data.length?rows(data,k):el('p',k==='queue'?'웹 예약 목록이 비어 있습니다.':'별표로 저장한 곡이 없습니다.'));
 }
+const genres=["종합","가요","POP","JPOP","발라드","댄스","트로트","포크","OST","락/메탈","랩/힙합","R&B/어반"].map((label,i)=>({label,code:i?String(i):''}));
+for(const {label,code} of genres){
+ const b=button(label,()=>{if(state.genre===code)return;state.genre=code;state.page=0;state.top=state.topCache.get(code)||null;updateGenre();if(state.top)renderTop();fetchTop()});
+ b.dataset.genre=code;by('top-genres').append(b);
+}
+function updateGenre(){
+ const label=genres.find(g=>g.code===state.genre).label;
+ by('top-panel').querySelector('h2').textContent='TJ '+label+' TOP 100';
+ for(const b of by('top-genres').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.genre===state.genre));
+}
+updateGenre();
 function renderTop(){
  if(!state.top)return;
  const data=state.top.songs, root=by('top-content'), pageSize=10, start=state.page*pageSize, shown=data.slice(start,start+pageSize);
@@ -74,12 +85,15 @@ function renderTop(){
  nav.append(prev,label,next);root.replaceChildren(rows(shown,'default'),nav);
 }
 async function fetchTop(){
- const status=by('top-updated');
- try{const data=await read('new-songs/top100.json');
+ const status=by('top-updated'),code=state.genre,run=++state.topRun,root=by('top-content');
+ if(!state.top){status.textContent='TJ 공식 장르별 순위를 불러오는 중…';root.replaceChildren()}
+ try{const data=await read(code?'new-songs/top100-genre-'+code+'.json':'new-songs/top100.json');
+  if(code&&data.genreCode!==code)throw Error('Wrong genre');
+  if(run!==state.topRun||code!==state.genre)return;
   if(!Array.isArray(data.songs)||data.songs.length!==100||!data.songs.every((x,i)=>x.rank===i+1))throw Error('Incomplete ranks');
-  state.top=data;status.textContent='기준 '+data.date+' · 집계 '+data.periodStart+' ~ '+data.periodEnd+' · 한국시간'+(data.date!==dates.format(new Date())?' · 오늘 순위 갱신 대기 중':'');
+  state.topCache.set(code,data);state.top=data;state.page=Math.min(state.page,Math.ceil(data.songs.length/10)-1);status.textContent='기준 '+data.date+' · 집계 '+data.periodStart+' ~ '+data.periodEnd+' · 한국시간'+(data.date!==dates.format(new Date())?' · 오늘 순위 갱신 대기 중':'');
   renderTop();
- }catch{status.textContent=state.top?'새 순위를 확인하지 못해 이전 순위를 표시합니다.':'인기차트를 불러오지 못했습니다. 아래에서 다시 시도할 수 있습니다.';if(!state.top)by('top-content').replaceChildren(button('다시 불러오기',fetchTop));}
+ }catch{if(run!==state.topRun||code!==state.genre)return;status.textContent=state.top?'새 순위를 확인하지 못해 이전 순위를 표시합니다.':'인기차트를 불러오지 못했습니다. 아래에서 다시 시도할 수 있습니다.';if(!state.top)by('top-content').replaceChildren(button('다시 불러오기',fetchTop));else renderTop();}
 }
 const shiftMonth=(m,n)=>{const [y,k]=m.split('-').map(Number);return new Date(Date.UTC(y,k-1+n,1)).toISOString().slice(0,7)};
 const monthLabel=m=>m.slice(0,4)+'년 '+Number(m.slice(5))+'월 신곡';
