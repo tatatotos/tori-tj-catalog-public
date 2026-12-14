@@ -20,7 +20,7 @@ INITIALS = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
 ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 N = re.compile(r"^[0-9]{1,8}$")
 MODES = ("number", "title", "artist", "artist-alias")
-CATEGORIES = {"가요": "KOR", "팝송": "ENG", "일본곡": "JPN"}
+CATEGORIES = {"가요": "KOR", "팝송": "ENG", "일본곡": "JPN", "기타": "ETC"}
 
 
 def packed(x):

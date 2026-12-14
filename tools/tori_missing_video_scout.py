@@ -291,6 +291,8 @@ def search_api(row, key, timeout):
 
 def candidates(root):
     missing = {category: [] for category in CATEGORY_ORDER}
+    if os.getenv("TORI_SCOUT_PASS") == "3":
+        missing["기타"] = []
     by_number = {}
     for path in sorted((root / "v2/number").glob("*/*.json")):
         page = json.loads(path.read_text(encoding="utf-8"))
@@ -313,13 +315,13 @@ def candidates(root):
 def next_batch(missing, cursors, quotas):
     chosen = []
     ends = dict(cursors)
-    for category in CATEGORY_ORDER:
+    for category in missing:
         rows = missing[category]
         if not rows:
             continue
         cursor = int(cursors.get(category, 0))
         idx = next((i for i, row in enumerate(rows) if int(row[0]) > cursor), 0)
-        picks = [rows[(idx + i) % len(rows)] for i in range(min(quotas[category], len(rows)))]
+        picks = [rows[(idx + i) % len(rows)] for i in range(min(quotas.get(category, 0), len(rows)))]
         if picks:
             ends[category] = int(picks[-1][0])
             chosen.extend(picks)
@@ -359,7 +361,7 @@ def main():
     if int(state.get("sweepPass", 1)) != sweep_pass:
         state = {k: state.get(k, 0) for k in ("runs", "totalSearches", "totalNewCandidates")}
     sweep_seen = {str(n) for n in state.get("sweepScannedNumbers", [])}
-    sweep_total = int(state.get("sweepInitialMissing", sum(len(v) for v in missing.values())))
+    sweep_total = max(int(state.get("sweepInitialMissing", 0)), len(sweep_seen | {str(r[0]) for rows in missing.values() for r in rows}))
     missing_unscanned = {
         category: [row for row in rows if str(row[0]) not in sweep_seen]
         for category, rows in missing.items()
@@ -379,7 +381,7 @@ def main():
     # Redistribute unused quotas when some genres have been fully examined.
     if len(selected) < args.limit:
         selected_ids = {str(row[0]) for row in selected}
-        for category in CATEGORY_ORDER:
+        for category in missing_unscanned:
             for row in missing_unscanned[category]:
                 if len(selected) >= args.limit:
                     break

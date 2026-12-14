@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {webcrypto} from 'node:crypto';
+import {inflateSync} from 'node:zlib';
+const root=process.argv[2];
+const dir=path.join(root,'assets');
+const js=fs.readdirSync(dir).filter(f=>/^index-.*\.js$/.test(f));
+if(js.length!==1)throw Error('Unexpected bundle list');
+const code=fs.readFileSync(path.join(dir,js[0]),'utf8');
+const m=code.match(/new URL\(`([a-f0-9]+\.bin)`,import\.meta\.url\)\.href,\w+=new Uint8Array\(\[([\d,]+)\]\)/);
+if(!m)throw Error('Unsupported public catalog format');
+const bytes=fs.readFileSync(path.join(dir,m[1]));
+const key=await webcrypto.subtle.importKey('raw',Uint8Array.from(m[2].split(',').map(Number)),'AES-GCM',false,['decrypt']);
+const plain=await webcrypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+const [version,updated,fields,rows]=JSON.parse(inflateSync(Buffer.from(plain)).toString('utf8'));
+if(version!==1||!Array.isArray(fields)||!Array.isArray(rows))throw Error('Unexpected version');
+const songs=rows.map(row=>Object.fromEntries(Array.from({length:row.length/2},(_,i)=>[fields[row[2*i]],row[2*i+1]])));
+fs.writeFileSync(process.argv[3],JSON.stringify({updated,fields,songs}));

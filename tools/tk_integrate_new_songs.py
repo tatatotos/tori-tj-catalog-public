@@ -61,7 +61,7 @@ def main():
    o=read(f);groups[o['key']].append((f,o));present.update(str(r[0]) for r in o['songs'])
   for n,row in master.items():
    if n in present:continue
-   k=row[6] if mode=='category' else {'KOR':'g12','ENG':'g13','JPN':'g14'}[row[6]]
+   k=row[6] if mode=='category' else {'KOR':'g12','ENG':'g13','JPN':'g14','ETC':'g99'}[row[6]]
    fit=[(f,o) for f,o in groups[k] if a.accept(o,row)]
    if not fit:raise RuntimeError('no baked browse shard capacity for '+n)
    f,o=max(fit,key=lambda z:int(z[0].stem));o['songs'].append(row)

@@ -77,7 +77,7 @@ def combine_state(remote, local):
     if remote_pass != local_pass:
         return dict(local if local_pass > remote_pass else remote)
     result = dict(remote if str(remote.get("lastRun", "")) > str(local.get("lastRun", "")) else local)
-    for name in ("일본곡", "팝송", "가요"):
+    for name in ("일본곡", "팝송", "가요", "기타"):
         left = int(remote.get("cursors", {}).get(name, 0))
         right = int(local.get("cursors", {}).get(name, 0))
         result.setdefault("cursors", {})[name] = max(left, right)

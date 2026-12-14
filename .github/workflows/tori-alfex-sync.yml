@@ -1,0 +1,56 @@
+name: TORI authorized Alfex catalog sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 21 * * *' # 06:30 KST
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tori-alfex-sync.yml'
+      - 'tools/tori_alfex_sync.py'
+      - 'tools/alfex_decode.mjs'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: tori-tj-catalog-public
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch authorized public catalog snapshot
+        run: |
+          git clone --depth 1 --branch gh-pages https://github.com/Alfex4936/tj-media-karaoke-api.git "$RUNNER_TEMP/alfex"
+          node tools/alfex_decode.mjs "$RUNNER_TEMP/alfex" "$RUNNER_TEMP/alfex.json"
+      - name: Add missing numbers and verify existing rows
+        run: |
+          python tools/test_tori_catalog_autosync.py
+          python tools/test_tori_missing_video_scout.py
+          python tools/tori_alfex_sync.py "$RUNNER_TEMP/alfex.json" --revision "$(git -C "$RUNNER_TEMP/alfex" rev-parse HEAD)" --apply
+          python tools/tori_artist_alias_index.py --apply
+          python tools/tori_artist_alias_legacy.py --apply
+      - name: Publish verified snapshot without force pushing
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add v2 status.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m 'TORI: additive authorized Alfex catalog synchronization'
+            git push origin HEAD:main
+          fi
+      - name: Publish Pages through existing chart pipeline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run tk-new-songs.yml --repo "${{ github.repository }}" --ref main
