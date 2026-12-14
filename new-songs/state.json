@@ -360,7 +360,7 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-15T00:45:42+09:00",
+      "lastSuccess": "2026-12-15T08:56:19+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 474,
       "status": "ok"
@@ -570,6 +570,9 @@
         "52141",
         "52142",
         "52143",
+        "52144",
+        "52145",
+        "52146",
         "57707",
         "57708",
         "57709",
@@ -582,9 +585,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-15T00:45:42+09:00",
+      "lastSuccess": "2026-12-15T08:56:19+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 149,
+      "lastCount": 152,
       "status": "ok"
     }
   },
@@ -2325,7 +2328,7 @@
       "id": "KY:52138",
       "addedDate": "2026-12-13",
       "detectedAt": "2026-12-13T10:54:05+09:00",
-      "videoSearchAt": "2026-12-15T00:46:53+09:00"
+      "videoSearchAt": "2026-12-15T08:57:37+09:00"
     },
     "KY:52142": {
       "provider": "KY",
@@ -2339,7 +2342,7 @@
       "id": "KY:52142",
       "addedDate": "2026-12-14",
       "detectedAt": "2026-12-14T00:26:45+09:00",
-      "videoSearchAt": "2026-12-15T00:46:50+09:00"
+      "videoSearchAt": "2026-12-15T08:57:33+09:00"
     },
     "KY:52143": {
       "provider": "KY",
@@ -2353,7 +2356,7 @@
       "id": "KY:52143",
       "addedDate": "2026-12-14",
       "detectedAt": "2026-12-14T00:26:45+09:00",
-      "videoSearchAt": "2026-12-15T00:46:51+09:00"
+      "videoSearchAt": "2026-12-15T08:57:33+09:00"
     },
     "KY:52094": {
       "provider": "KY",
@@ -2367,7 +2370,7 @@
       "id": "KY:52094",
       "addedDate": "2026-12-14",
       "detectedAt": "2026-12-14T00:26:45+09:00",
-      "videoSearchAt": "2026-12-15T00:46:54+09:00"
+      "videoSearchAt": "2026-12-15T08:57:37+09:00"
     },
     "KY:52139": {
       "provider": "KY",
@@ -2381,7 +2384,7 @@
       "id": "KY:52139",
       "addedDate": "2026-12-14",
       "detectedAt": "2026-12-14T00:26:45+09:00",
-      "videoSearchAt": "2026-12-15T00:46:54+09:00"
+      "videoSearchAt": "2026-12-15T08:57:38+09:00"
     },
     "KY:52140": {
       "provider": "KY",
@@ -2395,7 +2398,7 @@
       "id": "KY:52140",
       "addedDate": "2026-12-14",
       "detectedAt": "2026-12-14T00:26:45+09:00",
-      "videoSearchAt": "2026-12-15T00:46:54+09:00"
+      "videoSearchAt": "2026-12-15T08:57:38+09:00"
     },
     "KY:52141": {
       "provider": "KY",
@@ -2409,7 +2412,7 @@
       "id": "KY:52141",
       "addedDate": "2026-12-14",
       "detectedAt": "2026-12-14T00:26:45+09:00",
-      "videoSearchAt": "2026-12-15T00:46:54+09:00"
+      "videoSearchAt": "2026-12-15T08:57:39+09:00"
     },
     "TJ:71797": {
       "provider": "TJ",
@@ -2483,7 +2486,7 @@
       "id": "TJ:71804",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T00:45:42+09:00",
-      "videoSearchAt": "2026-12-15T00:46:52+09:00"
+      "videoSearchAt": "2026-12-15T08:57:36+09:00"
     },
     "TJ:71803": {
       "provider": "TJ",
@@ -2497,7 +2500,7 @@
       "id": "TJ:71803",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T00:45:42+09:00",
-      "videoSearchAt": "2026-12-15T00:46:52+09:00"
+      "videoSearchAt": "2026-12-15T08:57:36+09:00"
     },
     "TJ:71802": {
       "provider": "TJ",
@@ -2511,7 +2514,7 @@
       "id": "TJ:71802",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T00:45:42+09:00",
-      "videoSearchAt": "2026-12-15T00:46:52+09:00"
+      "videoSearchAt": "2026-12-15T08:57:35+09:00"
     },
     "TJ:71799": {
       "provider": "TJ",
@@ -2525,7 +2528,7 @@
       "id": "TJ:71799",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T00:45:42+09:00",
-      "videoSearchAt": "2026-12-15T00:46:51+09:00"
+      "videoSearchAt": "2026-12-15T08:57:35+09:00"
     },
     "TJ:71798": {
       "provider": "TJ",
@@ -2539,7 +2542,49 @@
       "id": "TJ:71798",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T00:45:42+09:00",
-      "videoSearchAt": "2026-12-15T00:46:51+09:00"
+      "videoSearchAt": "2026-12-15T08:57:34+09:00"
+    },
+    "KY:52146": {
+      "provider": "KY",
+      "number": "52146",
+      "title": "먼치킨(Feat. 그냥노창,Jvcki Wai)",
+      "artist": "래원",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=3",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52146",
+      "addedDate": "2026-12-15",
+      "detectedAt": "2026-12-15T08:56:19+09:00",
+      "videoSearchAt": "2026-12-15T08:57:34+09:00"
+    },
+    "KY:52144": {
+      "provider": "KY",
+      "number": "52144",
+      "title": "I Want You To Know",
+      "artist": "tripleS(트리플에스)",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=11",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52144",
+      "addedDate": "2026-12-15",
+      "detectedAt": "2026-12-15T08:56:19+09:00",
+      "videoSearchAt": "2026-12-15T08:57:33+09:00"
+    },
+    "KY:52145": {
+      "provider": "KY",
+      "number": "52145",
+      "title": "SWAGGER (Prod By SUDO)",
+      "artist": "NOWIMYOUNG,SUDO",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=14",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52145",
+      "addedDate": "2026-12-15",
+      "detectedAt": "2026-12-15T08:56:19+09:00",
+      "videoSearchAt": "2026-12-15T08:57:33+09:00"
     }
   },
   "pending": [
@@ -2746,22 +2791,31 @@
         "TJ:71803",
         "TJ:71804"
       ]
+    },
+    {
+      "id": "3ff0bdbe38177d2f2498",
+      "createdAt": "2026-12-15T08:56:19+09:00",
+      "songIds": [
+        "KY:52144",
+        "KY:52145",
+        "KY:52146"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-15T00:45:42+09:00",
+  "checkedAt": "2026-12-15T08:56:19+09:00",
   "date": "2026-12-15",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-15T00:45:42+09:00",
+      "lastSuccess": "2026-12-15T08:56:19+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 474,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-15T00:45:42+09:00",
+      "lastSuccess": "2026-12-15T08:56:19+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 149,
+      "lastCount": 152,
       "status": "ok"
     }
   }
