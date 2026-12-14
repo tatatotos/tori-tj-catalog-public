@@ -32,8 +32,8 @@
 <section id="favorites-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>즐겨찾기</h2><span>브라우저에 저장</span></div><div id="tk-favorites"></div></section>
 <section id="queue-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>웹 예약 목록</h2><span>VRChat 미연동</span></div><div id="chart-queue"></div></section>
 <section id="top-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>TJ 인기 TOP 100</h2><a href="https://www.tjmedia.com/chart/top100" rel="noopener noreferrer" target="_blank">TJ 공식 차트 ↗</a></div><p id="top-updated" class="chart-note" role="status"></p><div id="top-content"></div></section>
-<section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>신곡차트</h2><span>TJ · KY / 영상 링크 있는 곡만 웹 예약</span></div><p id="chart-updated" class="chart-note" role="status"></p><div class="chart-toolbar"><button id="chart-recent" aria-pressed="true">최근 3일</button><button id="chart-archive" aria-pressed="false">월별 목록 · 포스터</button><select id="chart-month" aria-label="보관 월" hidden></select></div><div id="chart-content"></div></section>
-<section id="search-panel" class="panel" role="tabpanel"><form id="form" class="search"><input id="q" placeholder="곡명 · 가수 · TJ 번호 · 초성 검색" aria-label="검색어"><button class="primary" id="go">검색</button></form><p class="hint">초성·완성형 혼합 검색: ㅂ → ㅂㅌ → ㅂㅌㅅ → ㅂㅌㅅㄴㄷ · 방ㅌㅅㄴㄷ · 방 탄 · 방 ㅌ ㅅㄴㄷ · 방탄소년단</p><div id="status" role="status">검색어를 입력하면 등록된 모든 곡에서 찾아줍니다.</div><p id="source-note" class="hint">검색 범위는 현재 공개 저장소에 등록된 곡입니다. 등록 원본에 빠진 곡은 검색 결과에도 나오지 않으므로 원본 데이터 보완이 필요합니다.</p><div id="results"></div><div id="sentinel" aria-hidden="true"></div></section></div><aside class="tk-preview" aria-label="선택한 곡"><b class="tk-preview-label">♫ SELECTED SONG</b><span class="tk-disc" aria-hidden="true">♪</span><strong id="tk-selected">곡을 선택해 주세요</strong><span id="tk-selected-meta">인기곡과 신곡을 둘러보세요.</span><a id="tk-video" target="_blank" rel="noopener noreferrer" hidden>유튜브에서 보기 ↗</a><small id="tk-queue-count">웹 예약 0곡</small></aside></div><p id="chart-message" class="tk-message" role="status"></p><div class="tk-footer">웹 예약은 이 브라우저에만 저장됩니다. VRChat 월드와 연동되지 않습니다.</div>
+<section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>신곡차트</h2><span>TJ · KY / 영상 링크 있는 곡만 웹 예약</span></div><p id="chart-updated" class="chart-note" role="status"></p><div class="chart-toolbar"><button id="chart-recent" aria-pressed="true">최근 3일</button><button id="chart-archive" aria-pressed="false">월간 신곡차트</button><select id="chart-month" aria-label="보관 월" hidden></select></div><div id="chart-content"></div></section>
+<section id="search-panel" class="panel" role="tabpanel"><form id="form" class="search"><select id="search-mode" aria-label="검색 방식"><option value="all">통합 검색</option><option value="number">곡 번호</option><option value="title">곡명</option><option value="artist">가수</option></select><select id="search-genre" aria-label="장르"><option value="">전체 장르</option><option value="KOR">가요</option><option value="ENG">팝송</option><option value="JPN">일본곡</option><option value="ETC">기타</option></select><input id="q" placeholder="곡명 · 가수 · TJ 번호 · 초성 검색" aria-label="검색어"><button class="primary" id="go">검색</button></form><p class="hint">초성·완성형 혼합 검색: ㅂ → ㅂㅌ → ㅂㅌㅅ → ㅂㅌㅅㄴㄷ · 방ㅌㅅㄴㄷ · 방 탄 · 방 ㅌ ㅅㄴㄷ · 방탄소년단</p><div id="status" role="status">검색어를 입력하면 등록된 모든 곡에서 찾아줍니다.</div><p id="source-note" class="hint">검색 범위는 현재 공개 저장소에 등록된 곡입니다. 등록 원본에 빠진 곡은 검색 결과에도 나오지 않으므로 원본 데이터 보완이 필요합니다.</p><div id="results"></div><div id="sentinel" aria-hidden="true"></div></section></div><aside class="tk-preview" aria-label="선택한 곡"><b class="tk-preview-label">♫ SELECTED SONG</b><span class="tk-disc" aria-hidden="true">♪</span><strong id="tk-selected">곡을 선택해 주세요</strong><span id="tk-selected-meta">인기곡과 신곡을 둘러보세요.</span><a id="tk-video" target="_blank" rel="noopener noreferrer" hidden>유튜브에서 보기 ↗</a><small id="tk-queue-count">웹 예약 0곡</small></aside></div><p id="chart-message" class="tk-message" role="status"></p><div class="tk-footer">웹 예약은 이 브라우저에만 저장됩니다. VRChat 월드와 연동되지 않습니다.</div>
 <details class="tk-stats"><summary>카탈로그 현황</summary><div class="stats"><div class="stat"><span>전체 등록곡</span><strong id="total">—</strong></div><div class="stat"><span>영상 후보 확보</span><strong id="matched">—</strong></div><div class="stat"><span>영상 미확보</span><strong id="missing">—</strong></div></div><p id="progress" class="hint"></p></details></main><footer>TORI WORLD · 웹 영상 링크는 VRChat 재생 검증과 별개입니다.</footer>
 <script>
 
@@ -47,7 +47,8 @@ function first(c){const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?initials[Ma
 function matching(s,q){s=norm(s);q=norm(q);if(!q)return true;for(let i=0;i<=s.length-q.length;i++){let ok=true;for(let j=0;j<q.length;j++){const a=q[j],b=s[i+j];if(a!==b&&!(initials.includes(a)&&first(b)===a)){ok=false;break}}if(ok)return true}return false}
 function artistMatches(s,q){return matching(s,q)||(q==='아이유'&&/\biu\b/i.test(s))}
 function matches(r,q){const m=r[8]||{},p=q.match(/^(tj|ky):?(\d+)$/);if(p)return (p[1]==='tj'?[m.tj]:m.ky||[]).some(n=>String(n||'').startsWith(p[2]));return (m.tj&&m.tj.startsWith(q))||(m.ky||[]).some(n=>n.startsWith(q))||matching(r[1],q)||artistMatches(r[2],q)}
-function rank(r,q){if(norm(r[2])===q)return 0;if(artistMatches(r[2],q))return 1;if(norm(r[1])===q)return 2;if(norm(r[1]).startsWith(q))return 3;return 4}
+function numberMatches(r,q,exact=false){const m=r[8]||{},p=q.match(/^(tj|ky):?(\d+)$/),ns=p?(p[1]==="tj"?[m.tj]:m.ky||[]):[m.tj,...(m.ky||[])],n=p?p[2]:q;return /^\d+$/.test(n)&&ns.some(x=>exact?String(x||"")===n:String(x||"").startsWith(n))}
+function rank(r,q){if(numberMatches(r,q,true))return -2;if(numberMatches(r,q))return -1;if(norm(r[2])===q)return 0;if(artistMatches(r[2],q))return 1;if(norm(r[1])===q)return 2;if(norm(r[1]).startsWith(q))return 3;return 4}
 async function getCatalog(){
  if(catalogPromise)return catalogPromise;
  catalogPromise=(async()=>{
@@ -105,7 +106,7 @@ async function search(){
  $('status').textContent='전체 곡에서 검색을 준비하고 있습니다…';
  try{
   const all=await getCatalog();if(run!==searchRun)return;
-  results=all.filter(r=>matches(r,q));
+  const mode=$("search-mode").value,genre=$("search-genre").value;results=all.filter(r=>(!genre||r[6]===genre)&&(!q||(mode==="number"?numberMatches(r,q):mode==="title"?matching(r[1],q):mode==="artist"?artistMatches(r[2],q):matches(r,q))));
   if(q)results.sort((a,b)=>rank(a,q)-rank(b,q)||Number(a[8]?.tj||a[8]?.ky?.[0]||0)-Number(b[8]?.tj||b[8]?.ky?.[0]||0));
   else results.sort((a,b)=>Number(a[8]?.tj||a[8]?.ky?.[0]||0)-Number(b[8]?.tj||b[8]?.ky?.[0]||0));
   const artists=q?results.filter(r=>artistMatches(r[2],q)).length:0;
@@ -116,6 +117,7 @@ async function search(){
  finally{if(run===searchRun){searchBusy=false;$('go').disabled=false}}
 }
 $('form').addEventListener('submit',e=>{e.preventDefault();search()});
+$('search-mode').onchange=()=>{$('q').inputMode=$('search-mode').value==='number'?'numeric':'search';if($('q').value)search()};$('search-genre').onchange=search;
 let delay=null;
 $('q').addEventListener('input',()=>{if(!catalog.length)return;clearTimeout(delay);delay=setTimeout(search,250)});
 Promise.all([json('v2/auto-update-status.json'),json('v2/missing-search-status.json'),json('v2/provider-numbers.json').catch(()=>({kyOnly:[]}))]).then(([a,b,d])=>{
@@ -125,4 +127,4 @@ Promise.all([json('v2/auto-update-status.json'),json('v2/missing-search-status.j
  $('progress').textContent='전수 검색 '+fmt(b.sweepExamined)+' / '+fmt(b.sweepInitialMissing)+'곡 · '+(b.sweepComplete?'완료':'진행 중')+' · 실제 VRChat 재생 검증 미완료 · 갱신 '+new Date(a.checkedAt).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
 }).catch(()=>{$('progress').textContent='수집 현황을 불러오지 못했습니다.'});
 
-</script><script src="new-songs.js?v=kiosk2" defer></script></body></html>
+</script><script src="new-songs.js?v=monthly3" defer></script></body></html>
