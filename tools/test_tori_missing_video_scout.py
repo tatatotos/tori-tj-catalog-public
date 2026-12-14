@@ -18,6 +18,30 @@ class ScoutTests(unittest.TestCase):
     def item(self, name, channel, vid="A1234567890"):
         return {"id": vid, "channel_id": channel, "title": name}
 
+
+    def test_numbered_official_description_overrides_display_typo(self):
+        row = self.row("10억뷰(Mar Vista Remix)", "세훈,찬열(EXO)(Feat.MOON)", "가요")
+        row[0] = "75559"
+        record = self.item("[TJ노래방] 110억뷰(Mar Vista Remix) - 세훈,찬열 / TJ Karaoke",
+                           scout.CHANNELS["TJ"], "bt0fIaRxzoE")
+        record["description"] = ("10억뷰(Mar Vista Remix)  --  세훈,찬열(EXO)(Feat.MOON)\n"
+                                 "TJ 노래방 곡번호.75559")
+        self.assertEqual(scout.pick_numbered_tj(row, [record])[0]["videoId"], "bt0fIaRxzoE")
+        rejects = [
+            {**record, "description": record["description"].replace("75559", "75341")},
+            {**record, "description": record["description"] + "\nTJ 노래방 곡번호.75341"},
+            {**record, "description": record["description"].replace("(Mar Vista Remix)", "")},
+            {**record, "description": record["description"].replace("찬열", "다른가수")},
+            {**record, "channel_id": scout.CHANNELS["KY"]},
+            {**record, "title": record["title"] + " 남자키"},
+            {**record, "description": ""},
+        ]
+        for candidate in rejects:
+            with self.subTest(candidate=candidate):
+                self.assertIsNone(scout.pick_numbered_tj(row, [candidate])[0])
+        self.assertEqual(scout.pick_numbered_tj(
+            row, [record, {**record, "id": "ABCDEFGHIJK"}])[1], "ambiguous-tj-number")
+
     def test_tj_exact_artist(self):
         row = self.row("사랑", "김철수", "가요")
         records = [self.item("[TJ노래방] 사랑 - 김철수 / TJ Karaoke", scout.CHANNELS["TJ"])]

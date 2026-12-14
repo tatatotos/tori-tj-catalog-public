@@ -173,11 +173,41 @@ def pick_fallback(row, records):
     return {"videoId": vid, "channel": channel, "title": raw}, "fallback-exact"
 
 
+def pick_numbered_tj(row, records):
+    """Trust an official upload only when its description independently identifies the song."""
+    found = {}
+    number = str(row[0])
+    for record in records:
+        vid = str(record.get("id") or record.get("videoId") or "")
+        channel = record.get("channel_id") or record.get("channelId")
+        raw = unescape(str(record.get("title") or "")).strip()
+        if (channel != CHANNELS["TJ"] or not VALID_ID.fullmatch(vid)
+                or not re.match(r"^\[TJ노래방\]", raw, re.I)
+                or re.search(r"(?i)남자키|여자키|키업|키다운|가이드보컬|vocal guide|tutorial|shorts", raw)):
+            continue
+        description = unescape(str(record.get("description") or ""))
+        numbers = set(re.findall(r"(?im)^[ \t]*TJ[ \t]*노래방[ \t]*곡번호[. \t:：]*([0-9]+)[ \t]*\r?$",
+                                 description))
+        if numbers != {number}:
+            continue
+        for line in description.splitlines()[:12]:
+            parts = re.split(r"\s+(?:--|[-–—])\s+", line.strip(), maxsplit=1)
+            if (len(parts) == 2 and norm(parts[0]) == norm(row[1])
+                    and artist_key(parts[1]) == artist_key(row[2])):
+                found[vid] = {"videoId": vid, "channel": channel, "title": raw}
+                break
+    if len(found) != 1:
+        return None, "ambiguous-tj-number" if found else "no-exact-tj-number-description"
+    return next(iter(found.values())), "official-tj-number-description"
+
+
 def youtube_query(row):
     title, artist, category = str(row[1]), str(row[2]), row[4]
     plain_title = ENDING_INFO.sub("", title).strip()
     # Recheck remaining songs with provider-specific search terms.
     artist = re.sub(r"(?i)\s*\((?:feat\.?|ft\.?|featuring)\s+[^)]*\)", "", artist).strip()
+    if os.getenv("TORI_SCOUT_PASS") == "3":
+        return f"TJ노래방 {row[0]} {plain_title}"
     if os.getenv("TORI_SCOUT_PASS") == "2":
         if category == "일본곡":
             return f"{plain_title} {artist} カラオケ off vocal"
@@ -195,7 +225,7 @@ def search_ytdlp(row, exe, timeout):
     args = [exe, "--ignore-config", "--flat-playlist", "--no-warnings",
             "--skip-download", "--no-playlist", "--socket-timeout", "7",
             "--retries", "0", "--extractor-retries", "0", "-j",
-            ("ytsearch16:" if os.getenv("TORI_SCOUT_PASS") == "2" else "ytsearch8:") + youtube_query(row)]
+            ("ytsearch16:" if os.getenv("TORI_SCOUT_PASS") in ("2", "3") else "ytsearch8:") + youtube_query(row)]
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     try:
         result = subprocess.run(args, capture_output=True, timeout=timeout,
@@ -213,6 +243,26 @@ def search_ytdlp(row, exe, timeout):
     if result.returncode != 0 and not records:
         err = result.stderr.decode("utf-8", errors="replace")[-400:]
         return None, err or "yt-dlp-search-error"
+    if os.getenv("TORI_SCOUT_PASS") == "3" and not pick_numbered_tj(row, records)[0]:
+        # Flat search may omit descriptions. Inspect at most one plausible official result;
+        # missing/unavailable detail is not evidence and must not become a link.
+        official = [r for r in records if r.get("channel_id") == CHANNELS["TJ"]
+                    and VALID_ID.fullmatch(str(r.get("id", "")))
+                    and str(r.get("title", "")).startswith("[TJ노래방]")]
+        if len(official) == 1:
+            try:
+                details = subprocess.run(
+                    [exe, "--ignore-config", "--skip-download", "--no-playlist",
+                     "--socket-timeout", "6", "--retries", "0", "--extractor-retries", "0",
+                     "-j", "https://www.youtube.com/watch?v=" + official[0]["id"]],
+                    capture_output=True, env=env, timeout=min(10, max(1, timeout / 3)),
+                    check=False)
+                if details.returncode == 0:
+                    result = json.loads(details.stdout)
+                    if isinstance(result, dict) and result.get("id") == official[0]["id"]:
+                        records.append(result)
+            except (subprocess.TimeoutExpired, OSError, ValueError, TypeError):
+                pass
     return records, None
 
 
@@ -232,7 +282,8 @@ def search_api(row, key, timeout):
             video_id = item.get("id", {}).get("videoId")
             snippet = item.get("snippet", {})
             records.append({"id": video_id, "channel_id": snippet.get("channelId"),
-                            "title": snippet.get("title", "")})
+                            "title": snippet.get("title", ""),
+                            "description": snippet.get("description", "")})
         return records, None
     except Exception as exc:
         return None, str(exc)[:250]
@@ -382,7 +433,8 @@ def main():
                     continue
                 searched.append(row)
                 searched_ids.add(str(row[0]))
-                match, reason = (pick_fallback(row, videos) if sweep_pass == 2 else pick_video(row, videos))
+                picker = {2: pick_fallback, 3: pick_numbered_tj}.get(sweep_pass, pick_video)
+                match, reason = picker(row, videos)
                 outcomes[reason] += 1
                 if match:
                     accepted[str(row[0])] = match["videoId"]
@@ -439,7 +491,9 @@ def main():
         "sweepComplete": unexamined_count == 0,
         "outcomes": dict(outcomes), "cursors": advanced,
         "verifiedVRChatPlayable": False,
-        "notes": "Exact title and artist; explicit backing track label for pass 2; playback not tested",
+        "notes": ("Official TJ upload; exact number, title and artist in description; playback not tested"
+                  if sweep_pass == 3 else
+                  "Exact title and artist; explicit backing track label for pass 2; playback not tested"),
     }
     if not args.dry_run:
         write_json(manifest_path, manifest)
