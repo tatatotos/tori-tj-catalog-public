@@ -369,7 +369,7 @@
         "91184",
         "91185"
       ],
-      "lastSuccess": "2026-12-17T06:42:37+09:00",
+      "lastSuccess": "2026-12-17T07:32:43+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 492,
       "status": "ok"
@@ -590,6 +590,15 @@
         "52152",
         "52153",
         "52154",
+        "52155",
+        "52156",
+        "52157",
+        "52158",
+        "52159",
+        "52160",
+        "52161",
+        "52162",
+        "52163",
         "57707",
         "57708",
         "57709",
@@ -602,9 +611,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-17T06:42:37+09:00",
+      "lastSuccess": "2026-12-17T07:32:43+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 153,
+      "lastCount": 162,
       "status": "ok"
     }
   },
@@ -2578,7 +2587,7 @@
       "id": "KY:52146",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T08:56:19+09:00",
-      "videoSearchAt": "2026-12-17T06:43:46+09:00"
+      "videoSearchAt": "2026-12-17T07:33:54+09:00"
     },
     "KY:52144": {
       "provider": "KY",
@@ -2592,7 +2601,7 @@
       "id": "KY:52144",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T08:56:19+09:00",
-      "videoSearchAt": "2026-12-17T06:43:46+09:00"
+      "videoSearchAt": "2026-12-17T07:33:48+09:00"
     },
     "KY:52145": {
       "provider": "KY",
@@ -2606,7 +2615,7 @@
       "id": "KY:52145",
       "addedDate": "2026-12-15",
       "detectedAt": "2026-12-15T08:56:19+09:00",
-      "videoSearchAt": "2026-12-17T06:43:50+09:00"
+      "videoSearchAt": "2026-12-17T07:33:56+09:00"
     },
     "TJ:71845": {
       "provider": "TJ",
@@ -2755,7 +2764,7 @@
       "id": "KY:52154",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:50+09:00"
+      "videoSearchAt": "2026-12-17T07:33:57+09:00"
     },
     "KY:52149": {
       "provider": "KY",
@@ -2769,7 +2778,7 @@
       "id": "KY:52149",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:46+09:00"
+      "videoSearchAt": "2026-12-17T07:33:49+09:00"
     },
     "KY:52150": {
       "provider": "KY",
@@ -2783,7 +2792,7 @@
       "id": "KY:52150",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:48+09:00"
+      "videoSearchAt": "2026-12-17T07:33:55+09:00"
     },
     "KY:52151": {
       "provider": "KY",
@@ -2797,7 +2806,7 @@
       "id": "KY:52151",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:48+09:00"
+      "videoSearchAt": "2026-12-17T07:33:56+09:00"
     },
     "KY:52152": {
       "provider": "KY",
@@ -2811,7 +2820,7 @@
       "id": "KY:52152",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:50+09:00"
+      "videoSearchAt": "2026-12-17T07:33:56+09:00"
     },
     "KY:52153": {
       "provider": "KY",
@@ -2825,7 +2834,7 @@
       "id": "KY:52153",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:46+09:00"
+      "videoSearchAt": "2026-12-17T07:33:49+09:00"
     },
     "KY:52147": {
       "provider": "KY",
@@ -2839,7 +2848,7 @@
       "id": "KY:52147",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:48+09:00"
+      "videoSearchAt": "2026-12-17T07:33:54+09:00"
     },
     "KY:52148": {
       "provider": "KY",
@@ -2853,7 +2862,133 @@
       "id": "KY:52148",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T06:43:48+09:00"
+      "videoSearchAt": "2026-12-17T07:33:55+09:00"
+    },
+    "KY:52163": {
+      "provider": "KY",
+      "number": "52163",
+      "title": "들어와",
+      "artist": "정연순",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=3",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52163",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:53+09:00"
+    },
+    "KY:52158": {
+      "provider": "KY",
+      "number": "52158",
+      "title": "삐에로는 우릴 보고 웃지",
+      "artist": "미나미(RESCENE)",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=5",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52158",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:50+09:00"
+    },
+    "KY:52159": {
+      "provider": "KY",
+      "number": "52159",
+      "title": "살짝 Freestyle (Feat.Leellamarz)",
+      "artist": "Justhis",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=6",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52159",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:51+09:00"
+    },
+    "KY:52160": {
+      "provider": "KY",
+      "number": "52160",
+      "title": "쎄쎄쎄",
+      "artist": "안계범",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=6",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52160",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:52+09:00"
+    },
+    "KY:52161": {
+      "provider": "KY",
+      "number": "52161",
+      "title": "크리스마스 레시피 (Christmas Recipe)",
+      "artist": "박초롱,윤보미,김..",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=8",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52161",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:52+09:00"
+    },
+    "KY:52162": {
+      "provider": "KY",
+      "number": "52162",
+      "title": "피아노(2026):저 사람을 원하고 사모하다.",
+      "artist": "#안녕",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=9",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52162",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:53+09:00"
+    },
+    "KY:52155": {
+      "provider": "KY",
+      "number": "52155",
+      "title": "MIXWELL",
+      "artist": "스윙스,hyeminson..",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52155",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:49+09:00"
+    },
+    "KY:52156": {
+      "provider": "KY",
+      "number": "52156",
+      "title": "My Only One",
+      "artist": "폴킴",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=13",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52156",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:50+09:00"
+    },
+    "KY:52157": {
+      "provider": "KY",
+      "number": "52157",
+      "title": "Perfect Ruin (드라마\"기프트\")",
+      "artist": "시연(QWER)",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=14",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:52157",
+      "addedDate": "2026-12-17",
+      "detectedAt": "2026-12-17T07:32:43+09:00",
+      "videoSearchAt": "2026-12-17T07:33:50+09:00"
     }
   },
   "pending": [
@@ -3092,22 +3227,37 @@
         "TJ:71836",
         "TJ:71845"
       ]
+    },
+    {
+      "id": "f8626150f7defe40af13",
+      "createdAt": "2026-12-17T07:32:43+09:00",
+      "songIds": [
+        "KY:52155",
+        "KY:52156",
+        "KY:52157",
+        "KY:52158",
+        "KY:52159",
+        "KY:52160",
+        "KY:52161",
+        "KY:52162",
+        "KY:52163"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-17T06:42:37+09:00",
+  "checkedAt": "2026-12-17T07:32:43+09:00",
   "date": "2026-12-17",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-17T06:42:37+09:00",
+      "lastSuccess": "2026-12-17T07:32:43+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 492,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-17T06:42:37+09:00",
+      "lastSuccess": "2026-12-17T07:32:43+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 153,
+      "lastCount": 162,
       "status": "ok"
     }
   }
