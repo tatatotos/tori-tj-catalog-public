@@ -381,7 +381,7 @@
         "91185",
         "91192"
       ],
-      "lastSuccess": "2026-12-17T23:24:27+09:00",
+      "lastSuccess": "2026-12-18T01:30:54+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 516,
       "status": "ok"
@@ -611,6 +611,11 @@
         "52161",
         "52162",
         "52163",
+        "57702",
+        "57703",
+        "57704",
+        "57705",
+        "57706",
         "57707",
         "57708",
         "57709",
@@ -623,9 +628,9 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-17T23:24:27+09:00",
+      "lastSuccess": "2026-12-18T01:30:54+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 162,
+      "lastCount": 163,
       "status": "ok"
     }
   },
@@ -2776,7 +2781,7 @@
       "id": "KY:52154",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:46+09:00"
+      "videoSearchAt": "2026-12-18T01:32:16+09:00"
     },
     "KY:52149": {
       "provider": "KY",
@@ -2790,7 +2795,7 @@
       "id": "KY:52149",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:44+09:00"
+      "videoSearchAt": "2026-12-18T01:32:12+09:00"
     },
     "KY:52150": {
       "provider": "KY",
@@ -2804,7 +2809,7 @@
       "id": "KY:52150",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:53+09:00"
+      "videoSearchAt": "2026-12-18T01:32:22+09:00"
     },
     "KY:52151": {
       "provider": "KY",
@@ -2818,7 +2823,7 @@
       "id": "KY:52151",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:44+09:00"
+      "videoSearchAt": "2026-12-18T01:32:14+09:00"
     },
     "KY:52152": {
       "provider": "KY",
@@ -2832,7 +2837,7 @@
       "id": "KY:52152",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:46+09:00"
+      "videoSearchAt": "2026-12-18T01:32:15+09:00"
     },
     "KY:52153": {
       "provider": "KY",
@@ -2846,7 +2851,7 @@
       "id": "KY:52153",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:44+09:00"
+      "videoSearchAt": "2026-12-18T01:32:12+09:00"
     },
     "KY:52147": {
       "provider": "KY",
@@ -2860,7 +2865,7 @@
       "id": "KY:52147",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:51+09:00"
+      "videoSearchAt": "2026-12-18T01:32:21+09:00"
     },
     "KY:52148": {
       "provider": "KY",
@@ -2874,7 +2879,7 @@
       "id": "KY:52148",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-17T23:25:53+09:00"
+      "videoSearchAt": "2026-12-18T01:32:21+09:00"
     },
     "KY:52163": {
       "provider": "KY",
@@ -2902,7 +2907,7 @@
       "id": "KY:52158",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-17T23:25:49+09:00"
+      "videoSearchAt": "2026-12-18T01:32:19+09:00"
     },
     "KY:52159": {
       "provider": "KY",
@@ -2916,7 +2921,7 @@
       "id": "KY:52159",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-17T23:25:49+09:00"
+      "videoSearchAt": "2026-12-18T01:32:19+09:00"
     },
     "KY:52160": {
       "provider": "KY",
@@ -2930,7 +2935,7 @@
       "id": "KY:52160",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-17T23:25:49+09:00"
+      "videoSearchAt": "2026-12-18T01:32:20+09:00"
     },
     "KY:52161": {
       "provider": "KY",
@@ -2944,7 +2949,7 @@
       "id": "KY:52161",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-17T23:25:51+09:00"
+      "videoSearchAt": "2026-12-18T01:32:21+09:00"
     },
     "KY:52162": {
       "provider": "KY",
@@ -2972,7 +2977,7 @@
       "id": "KY:52155",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-17T23:25:46+09:00"
+      "videoSearchAt": "2026-12-18T01:32:16+09:00"
     },
     "KY:52156": {
       "provider": "KY",
@@ -2986,7 +2991,7 @@
       "id": "KY:52156",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-17T23:25:47+09:00"
+      "videoSearchAt": "2026-12-18T01:32:17+09:00"
     },
     "KY:52157": {
       "provider": "KY",
@@ -3000,7 +3005,7 @@
       "id": "KY:52157",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-17T23:25:48+09:00"
+      "videoSearchAt": "2026-12-18T01:32:17+09:00"
     },
     "TJ:91192": {
       "provider": "TJ",
@@ -3029,7 +3034,7 @@
       "id": "TJ:90273",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T09:57:57+09:00",
-      "videoSearchAt": "2026-12-17T23:25:48+09:00"
+      "videoSearchAt": "2026-12-18T01:32:19+09:00"
     },
     "TJ:90268": {
       "provider": "TJ",
@@ -3043,7 +3048,7 @@
       "id": "TJ:90268",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T09:57:57+09:00",
-      "videoSearchAt": "2026-12-17T23:25:48+09:00"
+      "videoSearchAt": "2026-12-18T01:32:18+09:00"
     },
     "TJ:90267": {
       "provider": "TJ",
@@ -3057,7 +3062,7 @@
       "id": "TJ:90267",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T09:57:57+09:00",
-      "videoSearchAt": "2026-12-17T23:25:47+09:00"
+      "videoSearchAt": "2026-12-18T01:32:17+09:00"
     },
     "TJ:71823": {
       "provider": "TJ",
@@ -3161,7 +3166,7 @@
       "id": "TJ:71781",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T09:57:57+09:00",
-      "videoSearchAt": "2026-12-17T23:25:46+09:00"
+      "videoSearchAt": "2026-12-18T01:32:16+09:00"
     },
     "TJ:71777": {
       "provider": "TJ",
@@ -3177,6 +3182,76 @@
       "detectedAt": "2026-12-17T09:57:57+09:00",
       "videoSearchAt": "2026-12-17T11:22:01+09:00",
       "videoCheckedAt": "2026-12-17T18:43:54+09:00"
+    },
+    "KY:57706": {
+      "provider": "KY",
+      "number": "57706",
+      "title": "運命さがし",
+      "artist": "マカロニえんぴつ",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=8",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:57706",
+      "addedDate": "2026-12-18",
+      "detectedAt": "2026-12-18T01:30:54+09:00",
+      "videoSearchAt": "2026-12-18T01:32:14+09:00"
+    },
+    "KY:57703": {
+      "provider": "KY",
+      "number": "57703",
+      "title": "Episode X (映画\"ドクターX FINAL\")",
+      "artist": "Ado",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=11",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:57703",
+      "addedDate": "2026-12-18",
+      "detectedAt": "2026-12-18T01:30:54+09:00",
+      "videoSearchAt": "2026-12-18T01:32:12+09:00"
+    },
+    "KY:57705": {
+      "provider": "KY",
+      "number": "57705",
+      "title": "アニョハセヨ",
+      "artist": "千葉雄喜&Lil Moshpit",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=16",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:57705",
+      "addedDate": "2026-12-18",
+      "detectedAt": "2026-12-18T01:30:54+09:00",
+      "videoSearchAt": "2026-12-18T01:32:14+09:00"
+    },
+    "KY:57702": {
+      "provider": "KY",
+      "number": "57702",
+      "title": "うるうびと (映画\"余命10年\")",
+      "artist": "RADWIMPS",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=16",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:57702",
+      "addedDate": "2026-12-18",
+      "detectedAt": "2026-12-18T01:30:54+09:00",
+      "videoSearchAt": "2026-12-18T01:32:12+09:00"
+    },
+    "KY:57704": {
+      "provider": "KY",
+      "number": "57704",
+      "title": "ブルーアンバー (ドラマ\"あなたを奪ったその日から\")",
+      "artist": "back number",
+      "releaseDate": "2027-02",
+      "sourceUrl": "https://kysing.kr/latest/?s_page=17",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "KY:57704",
+      "addedDate": "2026-12-18",
+      "detectedAt": "2026-12-18T01:30:54+09:00",
+      "videoSearchAt": "2026-12-18T01:32:14+09:00"
     }
   },
   "pending": [
@@ -3448,22 +3523,33 @@
         "TJ:90273",
         "TJ:91192"
       ]
+    },
+    {
+      "id": "34a188a7ec753f39ac9b",
+      "createdAt": "2026-12-18T01:30:54+09:00",
+      "songIds": [
+        "KY:57702",
+        "KY:57703",
+        "KY:57704",
+        "KY:57705",
+        "KY:57706"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-17T23:24:27+09:00",
-  "date": "2026-12-17",
+  "checkedAt": "2026-12-18T01:30:54+09:00",
+  "date": "2026-12-18",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-17T23:24:27+09:00",
+      "lastSuccess": "2026-12-18T01:30:54+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 516,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-17T23:24:27+09:00",
+      "lastSuccess": "2026-12-18T01:30:54+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 162,
+      "lastCount": 163,
       "status": "ok"
     }
   }
