@@ -389,7 +389,7 @@
         "91187",
         "91192"
       ],
-      "lastSuccess": "2026-12-18T22:49:40+09:00",
+      "lastSuccess": "2026-12-18T23:21:07+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 532,
       "status": "ok"
@@ -641,11 +641,10 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-18T15:32:23+09:00",
+      "lastSuccess": "2026-12-18T23:21:07+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 168,
-      "status": "error",
-      "error": "TimeoutError: source unavailable or schema changed"
+      "status": "ok"
     }
   },
   "songs": {
@@ -2795,7 +2794,7 @@
       "id": "KY:52154",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-18T16:35:04+09:00"
+      "videoSearchAt": "2026-12-18T23:22:32+09:00"
     },
     "KY:52149": {
       "provider": "KY",
@@ -2809,7 +2808,7 @@
       "id": "KY:52149",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-18T22:50:27+09:00"
+      "videoSearchAt": "2026-12-18T23:22:27+09:00"
     },
     "KY:52150": {
       "provider": "KY",
@@ -2851,7 +2850,7 @@
       "id": "KY:52152",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-18T16:35:03+09:00"
+      "videoSearchAt": "2026-12-18T23:22:31+09:00"
     },
     "KY:52153": {
       "provider": "KY",
@@ -2865,7 +2864,7 @@
       "id": "KY:52153",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-18T22:50:27+09:00"
+      "videoSearchAt": "2026-12-18T23:22:27+09:00"
     },
     "KY:52147": {
       "provider": "KY",
@@ -2879,7 +2878,7 @@
       "id": "KY:52147",
       "addedDate": "2026-12-16",
       "detectedAt": "2026-12-16T10:06:56+09:00",
-      "videoSearchAt": "2026-12-18T22:50:28+09:00"
+      "videoSearchAt": "2026-12-18T23:22:28+09:00"
     },
     "KY:52148": {
       "provider": "KY",
@@ -2907,7 +2906,7 @@
       "id": "KY:52163",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-18T16:35:01+09:00"
+      "videoSearchAt": "2026-12-18T23:22:29+09:00"
     },
     "KY:52158": {
       "provider": "KY",
@@ -2921,7 +2920,7 @@
       "id": "KY:52158",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-18T22:50:29+09:00"
+      "videoSearchAt": "2026-12-18T23:22:34+09:00"
     },
     "KY:52159": {
       "provider": "KY",
@@ -2935,7 +2934,7 @@
       "id": "KY:52159",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-18T22:50:30+09:00"
+      "videoSearchAt": "2026-12-18T23:22:35+09:00"
     },
     "KY:52160": {
       "provider": "KY",
@@ -2977,7 +2976,7 @@
       "id": "KY:52162",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-18T16:35:00+09:00"
+      "videoSearchAt": "2026-12-18T23:22:29+09:00"
     },
     "KY:52155": {
       "provider": "KY",
@@ -2991,7 +2990,7 @@
       "id": "KY:52155",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-18T16:35:04+09:00"
+      "videoSearchAt": "2026-12-18T23:22:33+09:00"
     },
     "KY:52156": {
       "provider": "KY",
@@ -3005,7 +3004,7 @@
       "id": "KY:52156",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-18T16:35:06+09:00"
+      "videoSearchAt": "2026-12-18T23:22:33+09:00"
     },
     "KY:52157": {
       "provider": "KY",
@@ -3019,7 +3018,7 @@
       "id": "KY:52157",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T07:32:43+09:00",
-      "videoSearchAt": "2026-12-18T22:50:28+09:00"
+      "videoSearchAt": "2026-12-18T23:22:34+09:00"
     },
     "TJ:91192": {
       "provider": "TJ",
@@ -3180,7 +3179,7 @@
       "id": "TJ:71781",
       "addedDate": "2026-12-17",
       "detectedAt": "2026-12-17T09:57:57+09:00",
-      "videoSearchAt": "2026-12-18T22:50:29+09:00"
+      "videoSearchAt": "2026-12-18T23:22:35+09:00"
     },
     "TJ:71777": {
       "provider": "TJ",
@@ -3209,7 +3208,7 @@
       "id": "KY:57706",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T01:30:54+09:00",
-      "videoSearchAt": "2026-12-18T16:35:03+09:00"
+      "videoSearchAt": "2026-12-18T23:22:32+09:00"
     },
     "KY:57703": {
       "provider": "KY",
@@ -3223,7 +3222,7 @@
       "id": "KY:57703",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T01:30:54+09:00",
-      "videoSearchAt": "2026-12-18T16:35:02+09:00"
+      "videoSearchAt": "2026-12-18T23:22:30+09:00"
     },
     "KY:57705": {
       "provider": "KY",
@@ -3237,7 +3236,7 @@
       "id": "KY:57705",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T01:30:54+09:00",
-      "videoSearchAt": "2026-12-18T16:35:03+09:00"
+      "videoSearchAt": "2026-12-18T23:22:31+09:00"
     },
     "KY:57702": {
       "provider": "KY",
@@ -3251,7 +3250,7 @@
       "id": "KY:57702",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T01:30:54+09:00",
-      "videoSearchAt": "2026-12-18T16:35:01+09:00"
+      "videoSearchAt": "2026-12-18T23:22:30+09:00"
     },
     "KY:57704": {
       "provider": "KY",
@@ -3265,7 +3264,7 @@
       "id": "KY:57704",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T01:30:54+09:00",
-      "videoSearchAt": "2026-12-18T16:35:02+09:00"
+      "videoSearchAt": "2026-12-18T23:22:30+09:00"
     },
     "TJ:91187": {
       "provider": "TJ",
@@ -3336,7 +3335,7 @@
       "id": "TJ:74198",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T09:31:03+09:00",
-      "videoSearchAt": "2026-12-18T22:50:31+09:00"
+      "videoSearchAt": "2026-12-18T23:22:37+09:00"
     },
     "TJ:71828": {
       "provider": "TJ",
@@ -3395,7 +3394,7 @@
       "id": "KY:52165",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T09:31:03+09:00",
-      "videoSearchAt": "2026-12-18T22:50:27+09:00"
+      "videoSearchAt": "2026-12-18T23:22:27+09:00"
     },
     "KY:52166": {
       "provider": "KY",
@@ -3409,7 +3408,7 @@
       "id": "KY:52166",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T09:31:03+09:00",
-      "videoSearchAt": "2026-12-18T22:50:30+09:00"
+      "videoSearchAt": "2026-12-18T23:22:36+09:00"
     },
     "KY:52167": {
       "provider": "KY",
@@ -3423,7 +3422,7 @@
       "id": "KY:52167",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T09:31:03+09:00",
-      "videoSearchAt": "2026-12-18T22:50:27+09:00"
+      "videoSearchAt": "2026-12-18T23:22:28+09:00"
     },
     "KY:52168": {
       "provider": "KY",
@@ -3437,7 +3436,7 @@
       "id": "KY:52168",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T09:31:03+09:00",
-      "videoSearchAt": "2026-12-18T22:50:30+09:00"
+      "videoSearchAt": "2026-12-18T23:22:37+09:00"
     },
     "KY:52164": {
       "provider": "KY",
@@ -3451,7 +3450,7 @@
       "id": "KY:52164",
       "addedDate": "2026-12-18",
       "detectedAt": "2026-12-18T09:31:03+09:00",
-      "videoSearchAt": "2026-12-18T22:50:30+09:00"
+      "videoSearchAt": "2026-12-18T23:22:35+09:00"
     }
   },
   "pending": [
@@ -3756,21 +3755,20 @@
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-18T22:49:40+09:00",
+  "checkedAt": "2026-12-18T23:21:07+09:00",
   "date": "2026-12-18",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-18T22:49:40+09:00",
+      "lastSuccess": "2026-12-18T23:21:07+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 532,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-18T15:32:23+09:00",
+      "lastSuccess": "2026-12-18T23:21:07+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 168,
-      "status": "error",
-      "error": "TimeoutError: source unavailable or schema changed"
+      "status": "ok"
     }
   }
 }
