@@ -417,7 +417,7 @@
         "91204",
         "91209"
       ],
-      "lastSuccess": "2026-12-22T15:39:54+09:00",
+      "lastSuccess": "2026-12-22T20:40:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 588,
       "status": "ok"
@@ -686,7 +686,7 @@
         "57716",
         "57717"
       ],
-      "lastSuccess": "2026-12-22T15:39:54+09:00",
+      "lastSuccess": "2026-12-22T20:40:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 168,
       "status": "ok"
@@ -3579,7 +3579,7 @@
       "id": "KY:52169",
       "addedDate": "2026-12-20",
       "detectedAt": "2026-12-20T02:45:03+09:00",
-      "videoSearchAt": "2026-12-22T15:41:07+09:00"
+      "videoSearchAt": "2026-12-22T20:41:37+09:00"
     },
     "KY:52172": {
       "provider": "KY",
@@ -3593,7 +3593,7 @@
       "id": "KY:52172",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T02:20:43+09:00",
-      "videoSearchAt": "2026-12-22T15:41:01+09:00"
+      "videoSearchAt": "2026-12-22T20:41:32+09:00"
     },
     "KY:52173": {
       "provider": "KY",
@@ -3607,7 +3607,7 @@
       "id": "KY:52173",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T02:20:43+09:00",
-      "videoSearchAt": "2026-12-22T15:41:08+09:00"
+      "videoSearchAt": "2026-12-22T20:41:38+09:00"
     },
     "KY:52174": {
       "provider": "KY",
@@ -3621,7 +3621,7 @@
       "id": "KY:52174",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T02:20:43+09:00",
-      "videoSearchAt": "2026-12-22T15:41:08+09:00"
+      "videoSearchAt": "2026-12-22T20:41:38+09:00"
     },
     "KY:52175": {
       "provider": "KY",
@@ -3635,7 +3635,7 @@
       "id": "KY:52175",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T02:20:43+09:00",
-      "videoSearchAt": "2026-12-22T15:41:08+09:00"
+      "videoSearchAt": "2026-12-22T20:41:39+09:00"
     },
     "KY:52176": {
       "provider": "KY",
@@ -3649,7 +3649,7 @@
       "id": "KY:52176",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T02:20:43+09:00",
-      "videoSearchAt": "2026-12-22T15:41:09+09:00"
+      "videoSearchAt": "2026-12-22T20:41:39+09:00"
     },
     "KY:52170": {
       "provider": "KY",
@@ -3663,7 +3663,7 @@
       "id": "KY:52170",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T02:20:43+09:00",
-      "videoSearchAt": "2026-12-22T15:41:06+09:00"
+      "videoSearchAt": "2026-12-22T20:41:36+09:00"
     },
     "KY:52171": {
       "provider": "KY",
@@ -3677,7 +3677,7 @@
       "id": "KY:52171",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T02:20:43+09:00",
-      "videoSearchAt": "2026-12-22T15:41:07+09:00"
+      "videoSearchAt": "2026-12-22T20:41:37+09:00"
     },
     "TJ:91199": {
       "provider": "TJ",
@@ -3721,7 +3721,7 @@
       "id": "TJ:74205",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T09:34:21+09:00",
-      "videoSearchAt": "2026-12-22T15:41:07+09:00"
+      "videoSearchAt": "2026-12-22T20:41:37+09:00"
     },
     "TJ:74204": {
       "provider": "TJ",
@@ -3735,7 +3735,7 @@
       "id": "TJ:74204",
       "addedDate": "2026-12-21",
       "detectedAt": "2026-12-21T09:34:21+09:00",
-      "videoSearchAt": "2026-12-22T15:41:06+09:00"
+      "videoSearchAt": "2026-12-22T20:41:36+09:00"
     },
     "TJ:71871": {
       "provider": "TJ",
@@ -3834,12 +3834,13 @@
       "artist": "동미",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=7LwhAFcsF6k",
+      "videoStatus": "확인됨",
       "id": "TJ:91209",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:05+09:00"
+      "videoSearchAt": "2026-12-22T15:41:05+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:20+09:00"
     },
     "TJ:91204": {
       "provider": "TJ",
@@ -3848,12 +3849,13 @@
       "artist": "️한기욱️",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=Dd7cRxAoVwM",
+      "videoStatus": "확인됨",
       "id": "TJ:91204",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:05+09:00"
+      "videoSearchAt": "2026-12-22T15:41:05+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:21+09:00"
     },
     "TJ:90276": {
       "provider": "TJ",
@@ -3867,7 +3869,7 @@
       "id": "TJ:90276",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:05+09:00"
+      "videoSearchAt": "2026-12-22T20:41:35+09:00"
     },
     "TJ:90275": {
       "provider": "TJ",
@@ -3881,7 +3883,7 @@
       "id": "TJ:90275",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:04+09:00"
+      "videoSearchAt": "2026-12-22T20:41:35+09:00"
     },
     "TJ:90274": {
       "provider": "TJ",
@@ -3895,7 +3897,7 @@
       "id": "TJ:90274",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:03+09:00"
+      "videoSearchAt": "2026-12-22T20:41:35+09:00"
     },
     "TJ:71881": {
       "provider": "TJ",
@@ -3904,12 +3906,13 @@
       "artist": "️로이킴",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=vO8J_iBDdIw",
+      "videoStatus": "확인됨",
       "id": "TJ:71881",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:03+09:00"
+      "videoSearchAt": "2026-12-22T15:41:03+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:22+09:00"
     },
     "TJ:71851": {
       "provider": "TJ",
@@ -3918,12 +3921,13 @@
       "artist": "️tripleS(트리플에스)",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=41F-dWLynGw",
+      "videoStatus": "확인됨",
       "id": "TJ:71851",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:03+09:00"
+      "videoSearchAt": "2026-12-22T15:41:03+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:23+09:00"
     },
     "TJ:71850": {
       "provider": "TJ",
@@ -3932,12 +3936,13 @@
       "artist": "️정승환",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=Ep24lFgCZn0",
+      "videoStatus": "확인됨",
       "id": "TJ:71850",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:05+09:00"
+      "videoSearchAt": "2026-12-22T13:13:05+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:24+09:00"
     },
     "TJ:71849": {
       "provider": "TJ",
@@ -3946,12 +3951,13 @@
       "artist": "A2O MAY️",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=O6ipokCvtfY",
+      "videoStatus": "확인됨",
       "id": "TJ:71849",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:05+09:00"
+      "videoSearchAt": "2026-12-22T13:13:05+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:25+09:00"
     },
     "TJ:71848": {
       "provider": "TJ",
@@ -3960,12 +3966,13 @@
       "artist": "장윤정️",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=I379gW_4H5Q",
+      "videoStatus": "확인됨",
       "id": "TJ:71848",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:05+09:00"
+      "videoSearchAt": "2026-12-22T13:13:05+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:27+09:00"
     },
     "TJ:71847": {
       "provider": "TJ",
@@ -3974,12 +3981,13 @@
       "artist": "육성재️",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=ZQOrRuuaoDM",
+      "videoStatus": "확인됨",
       "id": "TJ:71847",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:04+09:00"
+      "videoSearchAt": "2026-12-22T13:13:04+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:28+09:00"
     },
     "TJ:71846": {
       "provider": "TJ",
@@ -3988,12 +3996,13 @@
       "artist": "코드쿤스트(Feat.DPR IAN)️",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=3KirIhY16DY",
+      "videoStatus": "확인됨",
       "id": "TJ:71846",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:03+09:00"
+      "videoSearchAt": "2026-12-22T13:13:03+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:29+09:00"
     },
     "TJ:71778": {
       "provider": "TJ",
@@ -4002,12 +4011,13 @@
       "artist": "️이도진",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=7QBcx_IzuCM",
+      "videoStatus": "확인됨",
       "id": "TJ:71778",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:03+09:00"
+      "videoSearchAt": "2026-12-22T20:41:34+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:34+09:00"
     },
     "TJ:71765": {
       "provider": "TJ",
@@ -4016,12 +4026,13 @@
       "artist": "️이찬원️",
       "releaseDate": "2026-12-22",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=_AlcBhp4GUo",
+      "videoStatus": "확인됨",
       "id": "TJ:71765",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:03+09:00"
+      "videoSearchAt": "2026-12-22T20:41:34+09:00",
+      "videoCheckedAt": "2026-12-22T20:41:34+09:00"
     },
     "KY:52181": {
       "provider": "KY",
@@ -4035,7 +4046,7 @@
       "id": "KY:52181",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T13:13:02+09:00"
+      "videoSearchAt": "2026-12-22T20:41:33+09:00"
     },
     "KY:52182": {
       "provider": "KY",
@@ -4049,7 +4060,7 @@
       "id": "KY:52182",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:01+09:00"
+      "videoSearchAt": "2026-12-22T20:41:32+09:00"
     },
     "KY:52183": {
       "provider": "KY",
@@ -4063,7 +4074,7 @@
       "id": "KY:52183",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:01+09:00"
+      "videoSearchAt": "2026-12-22T20:41:32+09:00"
     },
     "KY:52177": {
       "provider": "KY",
@@ -4077,7 +4088,7 @@
       "id": "KY:52177",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:10+09:00"
+      "videoSearchAt": "2026-12-22T20:41:40+09:00"
     },
     "KY:52178": {
       "provider": "KY",
@@ -4091,7 +4102,7 @@
       "id": "KY:52178",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:10+09:00"
+      "videoSearchAt": "2026-12-22T20:41:40+09:00"
     },
     "KY:52184": {
       "provider": "KY",
@@ -4105,7 +4116,7 @@
       "id": "KY:52184",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:03+09:00"
+      "videoSearchAt": "2026-12-22T20:41:33+09:00"
     },
     "KY:52179": {
       "provider": "KY",
@@ -4119,7 +4130,7 @@
       "id": "KY:52179",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:10+09:00"
+      "videoSearchAt": "2026-12-22T20:41:40+09:00"
     },
     "KY:52180": {
       "provider": "KY",
@@ -4133,7 +4144,7 @@
       "id": "KY:52180",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-22T15:41:01+09:00"
+      "videoSearchAt": "2026-12-22T20:41:32+09:00"
     }
   },
   "pending": [
@@ -4513,17 +4524,17 @@
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-22T15:39:54+09:00",
+  "checkedAt": "2026-12-22T20:40:11+09:00",
   "date": "2026-12-22",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-22T15:39:54+09:00",
+      "lastSuccess": "2026-12-22T20:40:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 588,
       "status": "ok"
     },
     "KY": {
-      "lastSuccess": "2026-12-22T15:39:54+09:00",
+      "lastSuccess": "2026-12-22T20:40:11+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 168,
       "status": "ok"
