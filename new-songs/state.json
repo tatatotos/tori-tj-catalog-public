@@ -436,7 +436,7 @@
         "91204",
         "91209"
       ],
-      "lastSuccess": "2026-12-24T11:43:16+09:00",
+      "lastSuccess": "2026-12-24T18:27:36+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 626,
       "status": "ok"
@@ -3894,7 +3894,7 @@
       "id": "TJ:90276",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:31+09:00"
+      "videoSearchAt": "2026-12-24T18:27:55+09:00"
     },
     "TJ:90275": {
       "provider": "TJ",
@@ -3908,7 +3908,7 @@
       "id": "TJ:90275",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:35+09:00"
+      "videoSearchAt": "2026-12-24T18:27:57+09:00"
     },
     "TJ:90274": {
       "provider": "TJ",
@@ -3922,7 +3922,7 @@
       "id": "TJ:90274",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:34+09:00"
+      "videoSearchAt": "2026-12-24T18:27:56+09:00"
     },
     "TJ:71881": {
       "provider": "TJ",
@@ -4071,7 +4071,7 @@
       "id": "KY:52181",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:33+09:00"
+      "videoSearchAt": "2026-12-24T18:27:56+09:00"
     },
     "KY:52182": {
       "provider": "KY",
@@ -4085,7 +4085,7 @@
       "id": "KY:52182",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:26+09:00"
+      "videoSearchAt": "2026-12-24T18:27:50+09:00"
     },
     "KY:52183": {
       "provider": "KY",
@@ -4099,7 +4099,7 @@
       "id": "KY:52183",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:26+09:00"
+      "videoSearchAt": "2026-12-24T18:27:50+09:00"
     },
     "KY:52177": {
       "provider": "KY",
@@ -4113,7 +4113,7 @@
       "id": "KY:52177",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:31+09:00"
+      "videoSearchAt": "2026-12-24T18:27:54+09:00"
     },
     "KY:52178": {
       "provider": "KY",
@@ -4127,7 +4127,7 @@
       "id": "KY:52178",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:31+09:00"
+      "videoSearchAt": "2026-12-24T18:27:54+09:00"
     },
     "KY:52184": {
       "provider": "KY",
@@ -4141,7 +4141,7 @@
       "id": "KY:52184",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:26+09:00"
+      "videoSearchAt": "2026-12-24T18:27:50+09:00"
     },
     "KY:52179": {
       "provider": "KY",
@@ -4155,7 +4155,7 @@
       "id": "KY:52179",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:33+09:00"
+      "videoSearchAt": "2026-12-24T18:27:56+09:00"
     },
     "KY:52180": {
       "provider": "KY",
@@ -4169,7 +4169,7 @@
       "id": "KY:52180",
       "addedDate": "2026-12-22",
       "detectedAt": "2026-12-22T11:48:11+09:00",
-      "videoSearchAt": "2026-12-24T11:43:26+09:00"
+      "videoSearchAt": "2026-12-24T18:27:50+09:00"
     },
     "KY:52185": {
       "provider": "KY",
@@ -4183,7 +4183,7 @@
       "id": "KY:52185",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T03:18:56+09:00",
-      "videoSearchAt": "2026-12-24T11:43:35+09:00"
+      "videoSearchAt": "2026-12-24T18:27:58+09:00"
     },
     "KY:52186": {
       "provider": "KY",
@@ -4197,7 +4197,7 @@
       "id": "KY:52186",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T03:18:56+09:00",
-      "videoSearchAt": "2026-12-24T11:43:35+09:00"
+      "videoSearchAt": "2026-12-24T18:27:58+09:00"
     },
     "KY:52187": {
       "provider": "KY",
@@ -4211,7 +4211,7 @@
       "id": "KY:52187",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T03:18:56+09:00",
-      "videoSearchAt": "2026-12-24T11:43:35+09:00"
+      "videoSearchAt": "2026-12-24T18:27:59+09:00"
     },
     "KY:52188": {
       "provider": "KY",
@@ -4225,7 +4225,7 @@
       "id": "KY:52188",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T03:18:56+09:00",
-      "videoSearchAt": "2026-12-24T11:35:13+09:00"
+      "videoSearchAt": "2026-12-24T18:27:52+09:00"
     },
     "KY:52189": {
       "provider": "KY",
@@ -4239,7 +4239,7 @@
       "id": "KY:52189",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T03:18:56+09:00",
-      "videoSearchAt": "2026-12-24T11:43:28+09:00"
+      "videoSearchAt": "2026-12-24T18:27:52+09:00"
     },
     "TJ:74207": {
       "provider": "TJ",
@@ -4253,7 +4253,7 @@
       "id": "TJ:74207",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T10:20:45+09:00",
-      "videoSearchAt": "2026-12-24T11:43:34+09:00"
+      "videoSearchAt": "2026-12-24T18:27:57+09:00"
     },
     "TJ:74206": {
       "provider": "TJ",
@@ -4267,7 +4267,7 @@
       "id": "TJ:74206",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T10:20:45+09:00",
-      "videoSearchAt": "2026-12-24T11:43:31+09:00"
+      "videoSearchAt": "2026-12-24T18:27:55+09:00"
     },
     "TJ:71894": {
       "provider": "TJ",
@@ -4341,7 +4341,7 @@
       "id": "TJ:71857",
       "addedDate": "2026-12-23",
       "detectedAt": "2026-12-23T10:20:45+09:00",
-      "videoSearchAt": "2026-12-24T11:43:28+09:00"
+      "videoSearchAt": "2026-12-24T18:27:52+09:00"
     },
     "TJ:71856": {
       "provider": "TJ",
@@ -4445,7 +4445,7 @@
       "id": "TJ:90285",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-24T11:43:30+09:00"
+      "videoSearchAt": "2026-12-24T18:27:54+09:00"
     },
     "TJ:90283": {
       "provider": "TJ",
@@ -4459,7 +4459,7 @@
       "id": "TJ:90283",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-24T11:43:30+09:00"
+      "videoSearchAt": "2026-12-24T18:27:53+09:00"
     },
     "TJ:90249": {
       "provider": "TJ",
@@ -4473,7 +4473,7 @@
       "id": "TJ:90249",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-24T11:43:30+09:00"
+      "videoSearchAt": "2026-12-24T18:27:52+09:00"
     },
     "TJ:71861": {
       "provider": "TJ",
@@ -4482,12 +4482,13 @@
       "artist": "정동원️",
       "releaseDate": "2026-12-24",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=LRw_XvPx8tg",
+      "videoStatus": "확인됨",
       "id": "TJ:71861",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-24T11:43:29+09:00"
+      "videoSearchAt": "2026-12-24T11:43:29+09:00",
+      "videoCheckedAt": "2026-12-24T18:27:44+09:00"
     },
     "TJ:71860": {
       "provider": "TJ",
@@ -4496,12 +4497,13 @@
       "artist": "Sik-K,Lil Moshpit(Feat.팔로알토,저스디스)",
       "releaseDate": "2026-12-24",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=2G-m_lqdU18",
+      "videoStatus": "확인됨",
       "id": "TJ:71860",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-24T11:43:28+09:00"
+      "videoSearchAt": "2026-12-24T11:43:28+09:00",
+      "videoCheckedAt": "2026-12-24T18:27:45+09:00"
     },
     "TJ:71768": {
       "provider": "TJ",
@@ -4510,12 +4512,13 @@
       "artist": "최신아",
       "releaseDate": "2026-12-24",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=FufzHYdcb2U",
+      "videoStatus": "확인됨",
       "id": "TJ:71768",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-24T11:43:28+09:00"
+      "videoSearchAt": "2026-12-24T11:43:28+09:00",
+      "videoCheckedAt": "2026-12-24T18:27:47+09:00"
     }
   },
   "pending": [
@@ -4937,11 +4940,11 @@
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-24T11:43:16+09:00",
+  "checkedAt": "2026-12-24T18:27:36+09:00",
   "date": "2026-12-24",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-24T11:43:16+09:00",
+      "lastSuccess": "2026-12-24T18:27:36+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 626,
       "status": "ok"
