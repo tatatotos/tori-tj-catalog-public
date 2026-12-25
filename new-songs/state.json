@@ -321,6 +321,8 @@
         "71861",
         "71862",
         "71863",
+        "71864",
+        "71865",
         "71871",
         "71881",
         "71882",
@@ -438,9 +440,9 @@
         "91204",
         "91209"
       ],
-      "lastSuccess": "2026-12-25T19:23:37+09:00",
+      "lastSuccess": "2026-12-26T00:57:45+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 630,
+      "lastCount": 634,
       "status": "ok"
     },
     "KY": {
@@ -4447,7 +4449,7 @@
       "id": "TJ:90285",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-25T19:23:50+09:00"
+      "videoSearchAt": "2026-12-26T00:57:58+09:00"
     },
     "TJ:90283": {
       "provider": "TJ",
@@ -4461,7 +4463,7 @@
       "id": "TJ:90283",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-25T19:23:50+09:00"
+      "videoSearchAt": "2026-12-26T00:57:58+09:00"
     },
     "TJ:90249": {
       "provider": "TJ",
@@ -4475,7 +4477,7 @@
       "id": "TJ:90249",
       "addedDate": "2026-12-24",
       "detectedAt": "2026-12-24T10:39:06+09:00",
-      "videoSearchAt": "2026-12-25T19:23:50+09:00"
+      "videoSearchAt": "2026-12-26T00:57:58+09:00"
     },
     "TJ:71861": {
       "provider": "TJ",
@@ -4549,6 +4551,34 @@
       "addedDate": "2026-12-25",
       "detectedAt": "2026-12-25T01:50:03+09:00",
       "videoCheckedAt": "2026-12-25T01:50:13+09:00"
+    },
+    "TJ:71865": {
+      "provider": "TJ",
+      "number": "71865",
+      "title": "️미로(MAZE)",
+      "artist": "️원위(ONEWE)",
+      "releaseDate": "2026-12-26",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=rK0YdWrweJM",
+      "videoStatus": "확인됨",
+      "id": "TJ:71865",
+      "addedDate": "2026-12-26",
+      "detectedAt": "2026-12-26T00:57:45+09:00",
+      "videoCheckedAt": "2026-12-26T00:57:53+09:00"
+    },
+    "TJ:71864": {
+      "provider": "TJ",
+      "number": "71864",
+      "title": "ABC️",
+      "artist": "하데스(HADES)️",
+      "releaseDate": "2026-12-26",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=tkgeDzH76mU",
+      "videoStatus": "확인됨",
+      "id": "TJ:71864",
+      "addedDate": "2026-12-26",
+      "detectedAt": "2026-12-26T00:57:45+09:00",
+      "videoCheckedAt": "2026-12-26T00:57:55+09:00"
     }
   },
   "pending": [
@@ -4975,16 +5005,24 @@
         "TJ:71862",
         "TJ:71863"
       ]
+    },
+    {
+      "id": "773515df7d4ca0356f0b",
+      "createdAt": "2026-12-26T00:57:45+09:00",
+      "songIds": [
+        "TJ:71864",
+        "TJ:71865"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-25T19:23:37+09:00",
-  "date": "2026-12-25",
+  "checkedAt": "2026-12-26T00:57:45+09:00",
+  "date": "2026-12-26",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-25T19:23:37+09:00",
+      "lastSuccess": "2026-12-26T00:57:45+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 630,
+      "lastCount": 634,
       "status": "ok"
     },
     "KY": {
