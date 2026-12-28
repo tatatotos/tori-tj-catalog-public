@@ -454,7 +454,7 @@
         "91204",
         "91209"
       ],
-      "lastSuccess": "2026-12-28T15:15:59+09:00",
+      "lastSuccess": "2026-12-28T21:12:49+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 662,
       "status": "ok"
@@ -4629,12 +4629,13 @@
       "artist": "️김상원",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=m5Iawbbi-bM",
+      "videoStatus": "확인됨",
       "id": "TJ:91200",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:14+09:00"
+      "videoSearchAt": "2026-12-28T21:13:08+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:08+09:00"
     },
     "TJ:74209": {
       "provider": "TJ",
@@ -4648,7 +4649,7 @@
       "id": "TJ:74209",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:14+09:00"
+      "videoSearchAt": "2026-12-28T21:13:08+09:00"
     },
     "TJ:74208": {
       "provider": "TJ",
@@ -4662,7 +4663,7 @@
       "id": "TJ:74208",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:14+09:00"
+      "videoSearchAt": "2026-12-28T21:13:08+09:00"
     },
     "TJ:71900": {
       "provider": "TJ",
@@ -4671,12 +4672,13 @@
       "artist": "️AnythingBecomeMoe(Feat.Kasane Teto,GUMI,오토마치우나)️",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=T5BvwuVoQs0",
+      "videoStatus": "확인됨",
       "id": "TJ:71900",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:14+09:00"
+      "videoSearchAt": "2026-12-28T21:13:08+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:08+09:00"
     },
     "TJ:71897": {
       "provider": "TJ",
@@ -4685,12 +4687,13 @@
       "artist": "️MC THE MAX",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=-uSFkzgJ3HE",
+      "videoStatus": "확인됨",
       "id": "TJ:71897",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:13+09:00"
+      "videoSearchAt": "2026-12-28T21:13:06+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:06+09:00"
     },
     "TJ:71879": {
       "provider": "TJ",
@@ -4699,12 +4702,13 @@
       "artist": "unofficialboyy(Feat.Gist)️",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=O5zSfPOQhUE",
+      "videoStatus": "확인됨",
       "id": "TJ:71879",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:13+09:00"
+      "videoSearchAt": "2026-12-28T21:13:06+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:06+09:00"
     },
     "TJ:71878": {
       "provider": "TJ",
@@ -4718,7 +4722,7 @@
       "id": "TJ:71878",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:12+09:00"
+      "videoSearchAt": "2026-12-28T21:13:06+09:00"
     },
     "TJ:71877": {
       "provider": "TJ",
@@ -4727,12 +4731,13 @@
       "artist": "김건모️",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=KTLF5IuUwqg",
+      "videoStatus": "확인됨",
       "id": "TJ:71877",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:12+09:00"
+      "videoSearchAt": "2026-12-28T21:13:06+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:06+09:00"
     },
     "TJ:71875": {
       "provider": "TJ",
@@ -4741,12 +4746,13 @@
       "artist": "조현아",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=kVwzHO4vCns",
+      "videoStatus": "확인됨",
       "id": "TJ:71875",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:11+09:00"
+      "videoSearchAt": "2026-12-28T21:13:04+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
     },
     "TJ:71874": {
       "provider": "TJ",
@@ -4755,12 +4761,13 @@
       "artist": "BE'O(비오)(Feat.ASH ISLAND)",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=CYdefD8dao4",
+      "videoStatus": "확인됨",
       "id": "TJ:71874",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:11+09:00"
+      "videoSearchAt": "2026-12-28T21:13:04+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
     },
     "TJ:71873": {
       "provider": "TJ",
@@ -4769,12 +4776,13 @@
       "artist": "이병찬",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=_2TTC4za2FM",
+      "videoStatus": "확인됨",
       "id": "TJ:71873",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:11+09:00"
+      "videoSearchAt": "2026-12-28T21:13:04+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
     },
     "TJ:71769": {
       "provider": "TJ",
@@ -4783,12 +4791,13 @@
       "artist": "구수경",
       "releaseDate": "2026-12-28",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=gYz8g5NZ2A4",
+      "videoStatus": "확인됨",
       "id": "TJ:71769",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T15:16:11+09:00"
+      "videoSearchAt": "2026-12-28T21:13:04+09:00",
+      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
     }
   },
   "pending": [
@@ -5252,11 +5261,11 @@
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-28T15:15:59+09:00",
+  "checkedAt": "2026-12-28T21:12:49+09:00",
   "date": "2026-12-28",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-28T15:15:59+09:00",
+      "lastSuccess": "2026-12-28T21:12:49+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 662,
       "status": "ok"
