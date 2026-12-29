@@ -6,7 +6,7 @@ const dates=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}), formatTime
 const dateLabel=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'시각 미확인':formatTime.format(d)};
 const keys={favorites:'tk-web-favorites-v1',queue:'tk-web-queue-v1'};
 const load=k=>{try{const v=JSON.parse(localStorage.getItem(keys[k])||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[]}catch{return []}};
-const state={favorites:load('favorites'),queue:load('queue'),top:null,genre:'all',topCache:new Map(),topRun:0,news:null,archive:null,mode:'recent',page:0,active:'search',newsRun:0};
+const state={favorites:load('favorites'),queue:load('queue'),kyLatest:[],top:null,genre:'all',topCache:new Map(),topRun:0,news:null,archive:null,mode:'recent',page:0,active:'search',newsRun:0};
 const tabs=['search','favorites','queue','top','news'], hashes={search:'#search',favorites:'#favorites',queue:'#queue',top:'#top100',news:'#new-songs'};
 const id=r=>r.id||r.provider+':'+r.number;
 const say=s=>by('chart-message').textContent=s;
@@ -116,7 +116,7 @@ async function renderNews(){
   root.replaceChildren(...nodes);return;
  }
  try{const month=pick.value;if(!/^\d{4}-\d{2}$/.test(month)){root.replaceChildren(el('p','월별 보관 기록이 없습니다.'));return}
-  root.replaceChildren(el('p','월별 목록을 불러오는 중…'));const archives=await Promise.all((state.news.months||[]).map(m=>read('new-songs/months/'+m.month+'.json')));if(run!==state.newsRun)return;const unique=new Map();for(const r of [...archives.flatMap(a=>a.songs),...state.news.songs])if(r.provider==='KY'&&songMonth(r)===month)unique.set(id(r),r);let songs=[...unique.values()];try{songs=await window.TKAttachKyCandidates(songs)}catch{songs=songs.map(x=>({...x,videoId:'',videoUrl:'',catalogVideoUrl:''}))}if(run!==state.newsRun)return;const archive={songs,posters:[]};
+  root.replaceChildren(el('p','월별 목록을 불러오는 중…'));const archives=await Promise.all((state.news.months||[]).map(m=>read('new-songs/months/'+m.month+'.json')));if(run!==state.newsRun)return;const unique=new Map();for(const r of [...archives.flatMap(a=>a.songs),...state.news.songs,...state.kyLatest])if(r.provider==='KY'&&songMonth(r)===month)unique.set(id(r),r);let songs=[...unique.values()];try{songs=await window.TKAttachKyCandidates(songs)}catch{songs=songs.map(x=>({...x,videoId:'',videoUrl:'',catalogVideoUrl:''}))}if(run!==state.newsRun)return;const archive={songs,posters:[]};
   root.replaceChildren(el('h3',monthLabel(month)+' · 확인된 '+archive.songs.length+'곡','chart-date'));if(archive.songs.length)root.append(rows(archive.songs,'recent'));else root.append(el('p','확인된 수록곡 기록이 없습니다. 과거 전체 신곡은 아직 소급 수집되지 않았을 수 있습니다.'));
   const photos=el('div',undefined,'chart-posters');
   (archive.posters||[]).forEach((file,i)=>{if(!/^posters\/\d{4}-\d{2}-\d+\.svg$/.test(file))return;const box=el('div'),img=el('img');img.src='new-songs/'+file;img.alt=month+' 신곡차트 포스터 '+(i+1);img.loading='lazy';box.append(img,posterSvg(img.src,month,i),button('PNG 저장',()=>png(img.src,month,i)));photos.append(box)});root.append(photos);
@@ -125,9 +125,17 @@ async function renderNews(){
 async function fetchNews(){
  const status=by('chart-updated');
  try{const data=await read('new-songs/chart.json');if(!Array.isArray(data.songs)||!Array.isArray(data.dates))throw Error();
-  data.songs=data.songs.filter(x=>x.provider==='KY');try{data.songs=await window.TKAttachKyCandidates(data.songs)}catch{data.songs=data.songs.map(x=>({...x,videoId:'',videoUrl:'',catalogVideoUrl:''}))}state.news=data;const errors=Object.entries(data.sources||{}).filter(([k,v])=>k==='KY'&&v.status==='error').map(([k])=>k);
+  const extra=await window.TKGetKyLatest();
+  const current=new Map(data.songs.filter(x=>x.provider==='KY').map(x=>[id(x),x]));
+  if(extra){
+   state.kyLatest=extra.metadata||[];
+   for(const x of extra.detected||[])if(x.provider==='KY'&&data.dates.includes(x.addedDate)&&!current.has(id(x)))current.set(id(x),x);
+   data.sources=data.sources||{};
+   if(!data.sources.KY||String(extra.lastSuccess||'')>=String(data.sources.KY.lastSuccess||''))data.sources.KY={status:extra.status,lastSuccess:extra.lastSuccess};
+  }
+  data.songs=[...current.values()];try{data.songs=await window.TKAttachKyCandidates(data.songs)}catch{data.songs=data.songs.map(x=>({...x,videoId:'',videoUrl:'',catalogVideoUrl:''}))}state.news=data;const errors=Object.entries(data.sources||{}).filter(([k,v])=>k==='KY'&&v.status==='error').map(([k])=>k);
   status.textContent='금영 최근 3일 · 한국시간 기준 · 마지막 성공 '+dateLabel(data.sources?.KY?.lastSuccess||data.checkedAt)+(errors.length?' · '+errors.join('·')+' 조회 실패: 이전 기록 유지':'');
-  const pick=by('chart-month'),value=pick.value,now=dates.format(new Date()).slice(0,7),next=shiftMonth(now,1),months=[...new Set([next,now,...Array.from({length:12},(_,i)=>shiftMonth(now,-i)),...(data.months||[]).map(m=>shiftMonth(m.month,1)),...data.songs.map(songMonth).filter(Boolean)])].sort().reverse();pick.replaceChildren(...months.map(m=>{const o=el('option',monthLabel(m)+(m===next?' · 다음 달':m===now?' · 이번 달':''));o.value=m;return o}));pick.value=months.includes(value)?value:next;await renderNews();
+  const pick=by('chart-month'),value=pick.value,now=dates.format(new Date()).slice(0,7),next=shiftMonth(now,1),months=[...new Set([next,now,...Array.from({length:12},(_,i)=>shiftMonth(now,-i)),...(data.months||[]).map(m=>shiftMonth(m.month,1)),...data.songs.map(songMonth).filter(Boolean),...state.kyLatest.map(songMonth).filter(Boolean)])].sort().reverse();pick.replaceChildren(...months.map(m=>{const o=el('option',monthLabel(m)+(m===next?' · 다음 달':m===now?' · 이번 달':''));o.value=m;return o}));pick.value=months.includes(value)?value:next;await renderNews();
  }catch{status.textContent='신곡차트를 확인하지 못했습니다.';if(!state.news)by('chart-content').replaceChildren(button('다시 불러오기',fetchNews));}
 }
 function switchTab(tab,update=false){

@@ -66,7 +66,12 @@ async function readKyPart(f){
  if(!rows.every(x=>Array.isArray(x)&&x.length===4&&/^\d{1,8}$/.test(x[0])&&typeof x[1]==='string'&&typeof x[2]==='string'&&(x[3]===''||/^[A-Za-z0-9_-]{11}$/.test(x[3]))))throw Error('금영 행 형식 오류');
  return rows;
 }
-let kyByNumber=null;
+let kyByNumber=null,kyExtraPromise=null;
+function getKyExtra(){
+ if(!kyExtraPromise)kyExtraPromise=json('new-songs/ky-latest.json').then(x=>x.provider==='KY'&&x.schema===1&&Array.isArray(x.metadata)?x:null).catch(()=>null);
+ return kyExtraPromise;
+}
+window.TKGetKyLatest=getKyExtra;
 async function getCatalog(){
  if(catalogPromise)return catalogPromise;
  catalogPromise=(async()=>{
@@ -79,6 +84,11 @@ async function getCatalog(){
   const seen=new Set();
   for(const row of loaded){if(seen.has(row[0]))throw Error('금영 곡번호 중복');seen.add(row[0]);}
   if(loaded.length!==manifest.songs||loaded.filter(x=>x[3]).length!==manifest.candidates)throw Error('금영 데이터 전체 건수 불일치');
+  const extra=await getKyExtra();
+  for(const r of extra?.metadata||[]){
+   if(r.provider!=='KY'||!/^\d{1,8}$/.test(String(r.number))||typeof r.title!=='string'||typeof r.artist!=='string'||seen.has(String(r.number)))continue;
+   seen.add(String(r.number));loaded.push([String(r.number),r.title,r.artist,'']);
+  }
   kyByNumber=new Map(loaded.map(r=>[r[0],r]));
   catalog=loaded.map(r=>['KY:'+r[0],r[1],r[2],Boolean(r[3]),'',r[3],'','KY',{tj:'',ky:[r[0]]}]);
   return catalog;
@@ -139,10 +149,10 @@ $('form').addEventListener('submit',e=>{e.preventDefault();search()});
 $('search-mode').onchange=()=>{$('q').inputMode=$('search-mode').value==='number'?'numeric':'search';if($('q').value)search()};
 let delay=null;
 $('q').addEventListener('input',()=>{if(!catalog.length)return;clearTimeout(delay);delay=setTimeout(search,250)});
-getKyManifest().then(m=>{
- $('total').textContent=fmt(m.songs);$('matched').textContent=fmt(m.candidates);$('missing').textContent=fmt(m.review);
+Promise.all([getKyManifest(),getKyExtra()]).then(([m,extra])=>{
+ const additions=Number(extra?.additionalNumberCount||0);$('total').textContent=fmt(m.songs+additions);$('matched').textContent=fmt(m.candidates);$('missing').textContent=fmt(m.review+additions);
  $('progress').textContent='금영 원본 '+m.sourceDate+' 기준 · 기존 TJ는 호환용 노래책에서만 제공 · 실제 VRChat 재생 검증과 별개';
 }).catch(()=>{$('progress').textContent='금영 카탈로그 현황을 불러오지 못했습니다.'});
 
-</script><script src="new-songs.js?v=ky20261229" defer></script></body></html>
+</script><script src="new-songs.js?v=ky20261229b" defer></script></body></html>
 
