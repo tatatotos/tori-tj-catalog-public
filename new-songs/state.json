@@ -258,6 +258,7 @@
         "71766",
         "71768",
         "71769",
+        "71770",
         "71777",
         "71778",
         "71780",
@@ -335,6 +336,12 @@
         "71879",
         "71881",
         "71882",
+        "71883",
+        "71884",
+        "71885",
+        "71887",
+        "71888",
+        "71889",
         "71894",
         "71897",
         "71900",
@@ -428,6 +435,9 @@
         "90282",
         "90283",
         "90285",
+        "90286",
+        "90289",
+        "90293",
         "91129",
         "91143",
         "91145",
@@ -454,9 +464,9 @@
         "91204",
         "91209"
       ],
-      "lastSuccess": "2026-12-29T09:07:14+09:00",
+      "lastSuccess": "2026-12-29T10:05:25+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 662,
+      "lastCount": 682,
       "status": "ok"
     },
     "KY": {
@@ -4649,7 +4659,7 @@
       "id": "TJ:74209",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-29T09:07:26+09:00"
+      "videoSearchAt": "2026-12-29T10:05:41+09:00"
     },
     "TJ:74208": {
       "provider": "TJ",
@@ -4663,7 +4673,7 @@
       "id": "TJ:74208",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-29T09:07:26+09:00"
+      "videoSearchAt": "2026-12-29T10:05:39+09:00"
     },
     "TJ:71900": {
       "provider": "TJ",
@@ -4722,7 +4732,7 @@
       "id": "TJ:71878",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-29T09:07:26+09:00"
+      "videoSearchAt": "2026-12-29T10:05:39+09:00"
     },
     "TJ:71877": {
       "provider": "TJ",
@@ -4798,6 +4808,146 @@
       "detectedAt": "2026-12-28T10:27:35+09:00",
       "videoSearchAt": "2026-12-28T21:13:04+09:00",
       "videoCheckedAt": "2026-12-28T21:13:04+09:00"
+    },
+    "TJ:90293": {
+      "provider": "TJ",
+      "number": "90293",
+      "title": "バブル - Bubble",
+      "artist": "tuki.",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90293",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:39+09:00"
+    },
+    "TJ:90289": {
+      "provider": "TJ",
+      "number": "90289",
+      "title": "️君が飛び降りるのなら️",
+      "artist": "️Omoi(Feat.初音ミク)️",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90289",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:39+09:00"
+    },
+    "TJ:90286": {
+      "provider": "TJ",
+      "number": "90286",
+      "title": "️できっこないを やらなくちゃ(日産自動車 'セレナ' CM)",
+      "artist": "️サンボマスター",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90286",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:37+09:00"
+    },
+    "TJ:71889": {
+      "provider": "TJ",
+      "number": "71889",
+      "title": "세월한줌",
+      "artist": "강진",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71889",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:37+09:00"
+    },
+    "TJ:71888": {
+      "provider": "TJ",
+      "number": "71888",
+      "title": "Irreplaceable",
+      "artist": "스트레이 키즈",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71888",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:37+09:00"
+    },
+    "TJ:71887": {
+      "provider": "TJ",
+      "number": "71887",
+      "title": "️I(우리길드아이돌 X 새빛)️",
+      "artist": "️새빛️",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71887",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:37+09:00"
+    },
+    "TJ:71885": {
+      "provider": "TJ",
+      "number": "71885",
+      "title": "️VOLCANO️",
+      "artist": "️스트레이 키즈,한(스트레이 키즈)️",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71885",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:36+09:00"
+    },
+    "TJ:71884": {
+      "provider": "TJ",
+      "number": "71884",
+      "title": "️Break The Silence️",
+      "artist": "️김성규️",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71884",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:35+09:00"
+    },
+    "TJ:71883": {
+      "provider": "TJ",
+      "number": "71883",
+      "title": "️XOXO",
+      "artist": "️딘(Feat.Tabber,Rad Museum)",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71883",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:35+09:00"
+    },
+    "TJ:71770": {
+      "provider": "TJ",
+      "number": "71770",
+      "title": "연흔",
+      "artist": "황우림",
+      "releaseDate": "2026-12-29",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71770",
+      "addedDate": "2026-12-29",
+      "detectedAt": "2026-12-29T10:05:25+09:00",
+      "videoSearchAt": "2026-12-29T10:05:35+09:00"
     }
   },
   "pending": [
@@ -5258,16 +5408,32 @@
         "TJ:74209",
         "TJ:91200"
       ]
+    },
+    {
+      "id": "37a16e19a6327c2bdc36",
+      "createdAt": "2026-12-29T10:05:25+09:00",
+      "songIds": [
+        "TJ:71770",
+        "TJ:71883",
+        "TJ:71884",
+        "TJ:71885",
+        "TJ:71887",
+        "TJ:71888",
+        "TJ:71889",
+        "TJ:90286",
+        "TJ:90289",
+        "TJ:90293"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-29T09:07:14+09:00",
+  "checkedAt": "2026-12-29T10:05:25+09:00",
   "date": "2026-12-29",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-29T09:07:14+09:00",
+      "lastSuccess": "2026-12-29T10:05:25+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 662,
+      "lastCount": 682,
       "status": "ok"
     },
     "KY": {
