@@ -84,8 +84,8 @@ async function getCatalog(){
   const seen=new Set();
   for(const row of loaded){if(seen.has(row[0]))throw Error('금영 곡번호 중복');seen.add(row[0]);}
   if(loaded.length!==manifest.songs||loaded.filter(x=>x[3]).length!==manifest.candidates)throw Error('금영 데이터 전체 건수 불일치');
-  const extra=await getKyExtra();
-  for(const r of extra?.metadata||[]){
+  const [extra,world]=await Promise.all([getKyExtra(),json('new-songs/ky-world.json').then(x=>x.provider==='KY'&&x.schema===1&&Array.isArray(x.metadata)?x:null).catch(()=>null)]);
+  for(const r of [...(extra?.metadata||[]),...(world?.metadata||[])]){
    if(r.provider!=='KY'||!/^\d{1,8}$/.test(String(r.number))||typeof r.title!=='string'||typeof r.artist!=='string'||seen.has(String(r.number)))continue;
    seen.add(String(r.number));loaded.push([String(r.number),r.title,r.artist,'']);
   }
