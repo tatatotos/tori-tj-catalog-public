@@ -1,0 +1,143 @@
+/* TORI web songbook. This file never submits reservations to VRChat. */
+(()=>{
+'use strict';
+const by=id=>document.getElementById(id), el=(tag,text,cls)=>{const x=document.createElement(tag); if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
+const dates=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}), formatTime=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'});
+const dateLabel=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'시각 미확인':formatTime.format(d)};
+const keys={favorites:'tk-web-favorites-v1',queue:'tk-web-queue-v1'};
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(keys[k])||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&typeof x.title==='string'):[]}catch{return []}};
+const state={favorites:load('favorites'),queue:load('queue'),top:null,genre:'',topCache:new Map(),topRun:0,news:null,archive:null,mode:'recent',page:0,active:'search',newsRun:0};
+const tabs=['search','favorites','queue','top','news'], hashes={search:'#search',favorites:'#favorites',queue:'#queue',top:'#top100',news:'#new-songs'};
+const id=r=>r.id||r.provider+':'+r.number;
+const say=s=>by('chart-message').textContent=s;
+const video=r=>{
+ let v=r.videoId;
+ if(!/^[a-zA-Z0-9_-]{11}$/.test(String(v||'')))for(const source of [r.catalogVideoUrl,r.videoStatus==='확인됨'?r.videoUrl:null]){
+  try {const u=new URL(source);if(u.protocol==='https:'&&['youtube.com','www.youtube.com'].includes(u.hostname)&&u.pathname==='/watch'){const x=u.searchParams.get('v');if(/^[a-zA-Z0-9_-]{11}$/.test(x||'')){v=x;break}}}catch{}
+ }
+ return /^[a-zA-Z0-9_-]{11}$/.test(String(v||''))?'https://www.youtube.com/watch?v='+v:null;
+};
+const link=(label,url)=>{const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
+const button=(label,action,cls)=>{const b=el('button',label,cls);b.type='button';b.onclick=action;return b};
+async function read(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+function select(r){by('tk-selected').textContent=r.title;by('tk-selected-meta').textContent=r.provider+' '+r.number+' · '+r.artist;const a=by('tk-video'),v=video(r);a.hidden=!v;if(v)a.href=v;else a.removeAttribute('href')}
+function set(k,rows){try{localStorage.setItem(keys[k],JSON.stringify(rows));state[k]=rows;return true}catch{say('브라우저 저장을 사용할 수 없어 목록에 반영하지 못했습니다.');return false}}
+function sync(){
+ by('tk-queue-count').textContent='웹 예약 '+state.queue.length+'곡';
+ for(const b of document.querySelectorAll('[data-tk-star]')){const on=state.favorites.some(r=>id(r)===b.dataset.tkStar);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on))}
+ for(const b of document.querySelectorAll('[data-tk-queue]')){const on=state.queue.some(r=>id(r)===b.dataset.tkQueue);b.textContent=on?'담김':'웹 예약';b.disabled=on}
+}
+function actions(r,localMode='default'){
+ const g=el('div',undefined,'tk-actions'),v=video(r);
+ if(v)g.append(link('영상',v));
+ if(localMode==='read')return g;
+ const ident=id(r),f=button('☆',()=>{
+  const on=state.favorites.some(x=>id(x)===ident);
+  if(!set('favorites',on?state.favorites.filter(x=>id(x)!==ident):[...state.favorites,{...r,id:ident}]))return;
+  say(on?'즐겨찾기에서 뺐습니다.':'즐겨찾기에 담았습니다.');select(r);
+  if(state.active==='favorites')renderSaved('favorites');sync();
+ },'tk-star');
+ f.dataset.tkStar=ident;f.setAttribute('aria-label',r.title+' 즐겨찾기');f.setAttribute('aria-pressed',String(state.favorites.some(x=>id(x)===ident)));if(f.getAttribute('aria-pressed')==='true')f.textContent='★';g.append(f);
+ if(localMode==='queue'){
+  const rm=button('삭제',()=>{if(set('queue',state.queue.filter(x=>id(x)!==ident))){renderSaved('queue');sync();say('웹 예약 목록에서 뺐습니다.')}},'tk-remove');rm.setAttribute('aria-label',r.title+' 웹 예약 삭제');g.append(rm);
+ }else if(v){
+  const q=button('웹 예약',()=>{if(state.queue.some(x=>id(x)===ident))return;if(set('queue',[...state.queue,{...r,id:ident}])){select(r);sync();say('이 브라우저의 웹 예약 목록에 담았습니다. VRChat에는 전송되지 않습니다.')}},'tk-queue');
+  q.dataset.tkQueue=ident;q.setAttribute('aria-label',r.title+' 웹 예약');q.disabled=state.queue.some(x=>id(x)===ident);if(q.disabled)q.textContent='담김';g.append(q);
+ }else if(localMode==='recent'){
+  const unavailable=el('span','영상 없음','tk-number');unavailable.title='영상 링크가 확인되면 웹 예약할 수 있습니다.';g.append(unavailable);
+ }
+ return g;
+}
+window.TKBook={actions};
+function rows(data,mode){
+ const list=el('div',undefined,'tk-list');list.setAttribute('role','list');
+ for(const [i,r] of data.entries()){
+  const row=el('div',undefined,'tk-row');row.setAttribute('role','listitem');
+  const info=el('div',undefined,'tk-row-info'),meta=el('div',undefined,'tk-row-meta');
+  meta.append(el('span',r.provider+' '+r.number,'tk-number'),el('span',r.artist));
+  info.append(button(r.title,()=>select(r),'tk-track'),meta);
+  row.append(el('span',String(r.rank||i+1).padStart(2,'0'),'tk-row-rank'),info,actions(r,mode));list.append(row);
+ }
+ return list;
+}
+function renderSaved(k){
+ const root=by(k==='queue'?'chart-queue':'tk-favorites'),data=state[k];
+ root.replaceChildren(data.length?rows(data,k):el('p',k==='queue'?'웹 예약 목록이 비어 있습니다.':'별표로 저장한 곡이 없습니다.'));
+}
+const genres=["종합","가요","POP","JPOP","발라드","댄스","트로트","포크","OST","락/메탈","랩/힙합","R&B/어반"].map((label,i)=>({label,code:i?String(i):''}));
+for(const {label,code} of genres){
+ const b=button(label,()=>{if(state.genre===code)return;state.genre=code;state.page=0;state.top=state.topCache.get(code)||null;updateGenre();if(state.top)renderTop();fetchTop()});
+ b.dataset.genre=code;by('top-genres').append(b);
+}
+function updateGenre(){
+ const label=genres.find(g=>g.code===state.genre).label;
+ by('top-panel').querySelector('h2').textContent='TJ '+label+' TOP 100';
+ for(const b of by('top-genres').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.genre===state.genre));
+}
+updateGenre();
+function renderTop(){
+ if(!state.top)return;
+ const data=state.top.songs, root=by('top-content'), pageSize=10, start=state.page*pageSize, shown=data.slice(start,start+pageSize);
+ const nav=el('div',undefined,'tk-pager');
+ const prev=button('‹ 이전',()=>{state.page--;renderTop();by('top-panel').querySelector('h2').focus()}), next=button('다음 ›',()=>{state.page++;renderTop();by('top-panel').querySelector('h2').focus()});
+ prev.disabled=start===0;next.disabled=start+pageSize>=data.length;
+ const label=el('span',(start+1)+'–'+(start+shown.length)+' / '+data.length+'위');label.setAttribute('aria-live','polite');
+ nav.append(prev,label,next);root.replaceChildren(rows(shown,'default'),nav);
+}
+async function fetchTop(){
+ const status=by('top-updated'),code=state.genre,run=++state.topRun,root=by('top-content');
+ if(!state.top){status.textContent='TJ 공식 장르별 순위를 불러오는 중…';root.replaceChildren()}
+ try{const data=await read(code?'new-songs/top100-genre-'+code+'.json':'new-songs/top100.json');
+  if(code&&data.genreCode!==code)throw Error('Wrong genre');
+  if(run!==state.topRun||code!==state.genre)return;
+  if(!Array.isArray(data.songs)||data.songs.length!==100||!data.songs.every((x,i)=>x.rank===i+1))throw Error('Incomplete ranks');
+  state.topCache.set(code,data);state.top=data;state.page=Math.min(state.page,Math.ceil(data.songs.length/10)-1);status.textContent='기준 '+data.date+' · 집계 '+data.periodStart+' ~ '+data.periodEnd+' · 한국시간'+(data.date!==dates.format(new Date())?' · 오늘 순위 갱신 대기 중':'');
+  renderTop();
+ }catch{if(run!==state.topRun||code!==state.genre)return;status.textContent=state.top?'새 순위를 확인하지 못해 이전 순위를 표시합니다.':'인기차트를 불러오지 못했습니다. 아래에서 다시 시도할 수 있습니다.';if(!state.top)by('top-content').replaceChildren(button('다시 불러오기',fetchTop));else renderTop();}
+}
+const shiftMonth=(m,n)=>{const [y,k]=m.split('-').map(Number);return new Date(Date.UTC(y,k-1+n,1)).toISOString().slice(0,7)};
+const monthLabel=m=>m.slice(0,4)+'년 '+Number(m.slice(5))+'월 신곡';
+const songMonth=r=>{const d=String(r.releaseDate||'');if(/^\d{4}-\d{2}-\d{2}$/.test(d))return shiftMonth(d.slice(0,7),1);if(/^\d{4}-\d{2}$/.test(d))return d;return null};
+function posterSvg(url,month,i){const a=link('SVG 원본',url);a.download='TK_'+month+'_'+(i+1)+'.svg';return a}
+async function png(url,month,i){try{const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(img,0,0);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error();const a=el('a');a.href=URL.createObjectURL(blob);a.download='TK_'+month+'_신곡차트_'+(i+1)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch{say('PNG로 저장하지 못했습니다. SVG 원본을 이용해 주세요.');}}
+async function renderNews(){
+ const run=++state.newsRun,root=by('chart-content'),pick=by('chart-month'),recent=state.mode==='recent';
+ pick.hidden=recent;by('chart-recent').setAttribute('aria-pressed',String(recent));by('chart-archive').setAttribute('aria-pressed',String(!recent));
+ if(!state.news)return;
+ if(recent){
+  const today=dates.format(new Date()),base=new Date(today+'T12:00:00+09:00');
+  const wanted=Array.from({length:3},(_,i)=>dates.format(new Date(base.getTime()-i*86400000)));
+  const nodes=[];
+  for(const date of wanted){const tracks=state.news.songs.filter(r=>r.addedDate===date);nodes.push(el('h3',date+' · '+tracks.length+'곡','chart-date'),tracks.length?rows(tracks,'recent'):el('p',state.news.dates.includes(date)?'새로 등록된 곡이 없습니다.':'이 날짜의 확인 결과를 기다리는 중입니다.'))}
+  root.replaceChildren(...nodes);return;
+ }
+ try{const month=pick.value;if(!/^\d{4}-\d{2}$/.test(month)){root.replaceChildren(el('p','월별 보관 기록이 없습니다.'));return}
+  root.replaceChildren(el('p','월별 목록을 불러오는 중…'));const archives=await Promise.all((state.news.months||[]).map(m=>read('new-songs/months/'+m.month+'.json')));if(run!==state.newsRun)return;const unique=new Map();for(const r of [...archives.flatMap(a=>a.songs),...state.news.songs])if(songMonth(r)===month)unique.set(id(r),r);const archive={songs:[...unique.values()],posters:[]};
+  root.replaceChildren(el('h3',monthLabel(month)+' · 확인된 '+archive.songs.length+'곡','chart-date'));if(archive.songs.length)root.append(rows(archive.songs,'recent'));else root.append(el('p','확인된 수록곡 기록이 없습니다. 과거 전체 신곡은 아직 소급 수집되지 않았을 수 있습니다.'));
+  const photos=el('div',undefined,'chart-posters');
+  (archive.posters||[]).forEach((file,i)=>{if(!/^posters\/\d{4}-\d{2}-\d+\.svg$/.test(file))return;const box=el('div'),img=el('img');img.src='new-songs/'+file;img.alt=month+' 신곡차트 포스터 '+(i+1);img.loading='lazy';box.append(img,posterSvg(img.src,month,i),button('PNG 저장',()=>png(img.src,month,i)));photos.append(box)});root.append(photos);
+ }catch{if(run===state.newsRun)root.replaceChildren(el('p','월별 목록을 불러오지 못했습니다.'))}
+}
+async function fetchNews(){
+ const status=by('chart-updated');
+ try{const data=await read('new-songs/chart.json');if(!Array.isArray(data.songs)||!Array.isArray(data.dates))throw Error();
+  state.news=data;const errors=Object.entries(data.sources||{}).filter(([,v])=>v.status==='error').map(([k])=>k);
+  status.textContent='최근 3일 · 한국시간 기준 · 마지막 확인 '+dateLabel(data.checkedAt)+(errors.length?' · '+errors.join('·')+' 조회 실패: 이전 기록 유지':'');
+  const pick=by('chart-month'),value=pick.value,now=dates.format(new Date()).slice(0,7),next=shiftMonth(now,1),months=[...new Set([next,now,...Array.from({length:12},(_,i)=>shiftMonth(now,-i)),...(data.months||[]).map(m=>shiftMonth(m.month,1)),...data.songs.map(songMonth).filter(Boolean)])].sort().reverse();pick.replaceChildren(...months.map(m=>{const o=el('option',monthLabel(m)+(m===next?' · 다음 달':m===now?' · 이번 달':''));o.value=m;return o}));pick.value=months.includes(value)?value:next;await renderNews();
+ }catch{status.textContent='신곡차트를 확인하지 못했습니다.';if(!state.news)by('chart-content').replaceChildren(button('다시 불러오기',fetchNews));}
+}
+function switchTab(tab,update=false){
+ state.active=tab;for(const name of tabs){const b=by('tab-'+name),on=name===tab,p=by(name+'-panel');b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;p.hidden=!on;p.setAttribute('aria-labelledby',b.id)}
+ if(update&&location.hash!==hashes[tab])history.pushState(null,'',hashes[tab]);
+ if(tab==='top'){if(!state.top)by('top-updated').textContent='인기차트를 불러오는 중…';fetchTop()}
+ if(tab==='news'){if(!state.news)by('chart-updated').textContent='신곡차트를 불러오는 중…';fetchNews()}
+ if(tab==='queue'||tab==='favorites')renderSaved(tab);
+ sync();
+}
+const fromHash=()=>tabs.find(k=>hashes[k]===location.hash)||'search';
+for(const [i,name] of tabs.entries()){const b=by('tab-'+name);b.onclick=()=>switchTab(name,true);b.onkeydown=e=>{const move={ArrowLeft:(i+4)%5,ArrowRight:(i+1)%5,Home:0,End:4}[e.key];if(move===undefined)return;e.preventDefault();const target=tabs[move];switchTab(target,true);by('tab-'+target).focus()}}
+window.addEventListener('hashchange',()=>switchTab(fromHash()));
+by('top-panel').querySelector('h2').tabIndex=-1;by('chart-recent').onclick=()=>{state.mode='recent';renderNews()};by('chart-archive').onclick=()=>{state.mode='months';renderNews()};by('chart-month').onchange=renderNews;
+switchTab(fromHash());setInterval(()=>{if(document.hidden)return;if(state.active==='top')fetchTop();if(state.active==='news')fetchNews()},300000);
+})();
+
