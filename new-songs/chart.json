@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "title": "TK 노래방 신곡 업데이트",
-  "checkedAt": "2026-12-30T15:53:39+09:00",
+  "checkedAt": "2026-12-30T15:58:21+09:00",
   "dates": [
     "2026-12-28",
     "2026-12-29",
@@ -20,7 +20,7 @@
       "id": "TJ:44269",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T15:53:50+09:00"
+      "videoSearchAt": "2026-12-30T15:58:32+09:00"
     },
     {
       "provider": "TJ",
@@ -34,7 +34,7 @@
       "id": "TJ:44358",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T15:53:51+09:00"
+      "videoSearchAt": "2026-12-30T15:58:33+09:00"
     },
     {
       "provider": "TJ",
@@ -48,7 +48,7 @@
       "id": "TJ:71890",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T15:53:51+09:00"
+      "videoSearchAt": "2026-12-30T15:58:33+09:00"
     },
     {
       "provider": "TJ",
@@ -62,7 +62,7 @@
       "id": "TJ:71892",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T15:53:51+09:00"
+      "videoSearchAt": "2026-12-30T15:58:33+09:00"
     },
     {
       "provider": "TJ",
@@ -76,7 +76,7 @@
       "id": "TJ:71893",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T15:53:52+09:00"
+      "videoSearchAt": "2026-12-30T15:58:35+09:00"
     },
     {
       "provider": "TJ",
@@ -90,7 +90,7 @@
       "id": "TJ:71918",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T15:53:52+09:00"
+      "videoSearchAt": "2026-12-30T15:58:35+09:00"
     },
     {
       "provider": "TJ",
@@ -104,7 +104,7 @@
       "id": "TJ:74218",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T15:53:52+09:00"
+      "videoSearchAt": "2026-12-30T15:58:35+09:00"
     },
     {
       "provider": "TJ",
@@ -223,7 +223,7 @@
       "id": "TJ:90286",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-30T15:53:54+09:00"
+      "videoSearchAt": "2026-12-30T15:58:36+09:00"
     },
     {
       "provider": "TJ",
@@ -237,7 +237,7 @@
       "id": "TJ:90289",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-30T15:53:54+09:00"
+      "videoSearchAt": "2026-12-30T15:58:36+09:00"
     },
     {
       "provider": "TJ",
@@ -251,7 +251,7 @@
       "id": "TJ:90293",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-30T15:53:55+09:00"
+      "videoSearchAt": "2026-12-30T15:58:38+09:00"
     },
     {
       "provider": "TJ",
@@ -340,7 +340,7 @@
       "id": "TJ:71878",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-30T15:53:52+09:00"
+      "videoSearchAt": "2026-12-30T15:58:34+09:00"
     },
     {
       "provider": "TJ",
@@ -399,7 +399,7 @@
       "id": "TJ:74208",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-30T15:53:53+09:00"
+      "videoSearchAt": "2026-12-30T15:58:36+09:00"
     },
     {
       "provider": "TJ",
@@ -413,7 +413,7 @@
       "id": "TJ:74209",
       "addedDate": "2026-12-28",
       "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-30T15:53:54+09:00"
+      "videoSearchAt": "2026-12-30T15:58:36+09:00"
     },
     {
       "provider": "TJ",
@@ -433,7 +433,7 @@
   ],
   "sources": {
     "TJ": {
-      "lastSuccess": "2026-12-30T15:53:39+09:00",
+      "lastSuccess": "2026-12-30T15:58:21+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 696,
       "status": "ok"
