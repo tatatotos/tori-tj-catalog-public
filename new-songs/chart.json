@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "title": "TK 노래방 신곡 업데이트",
-  "checkedAt": "2026-12-30T21:48:34+09:00",
+  "checkedAt": "2026-12-31T01:35:54+09:00",
   "dates": [
-    "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31"
   ],
   "songs": [
     {
@@ -80,7 +80,7 @@
       "id": "TJ:71893",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T21:48:50+09:00"
+      "videoSearchAt": "2026-12-31T01:36:06+09:00"
     },
     {
       "provider": "TJ",
@@ -109,7 +109,7 @@
       "id": "TJ:74218",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-30T21:48:50+09:00"
+      "videoSearchAt": "2026-12-31T01:36:06+09:00"
     },
     {
       "provider": "TJ",
@@ -228,7 +228,7 @@
       "id": "TJ:90286",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-30T21:48:51+09:00"
+      "videoSearchAt": "2026-12-31T01:36:06+09:00"
     },
     {
       "provider": "TJ",
@@ -242,7 +242,7 @@
       "id": "TJ:90289",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-30T21:48:51+09:00"
+      "videoSearchAt": "2026-12-31T01:36:06+09:00"
     },
     {
       "provider": "TJ",
@@ -256,189 +256,12 @@
       "id": "TJ:90293",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-30T21:48:51+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71769",
-      "title": "승승장구",
-      "artist": "구수경",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=gYz8g5NZ2A4",
-      "videoStatus": "확인됨",
-      "id": "TJ:71769",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:04+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71873",
-      "title": "조금만 더",
-      "artist": "이병찬",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=_2TTC4za2FM",
-      "videoStatus": "확인됨",
-      "id": "TJ:71873",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:04+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71874",
-      "title": "잘자",
-      "artist": "BE'O(비오)(Feat.ASH ISLAND)",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=CYdefD8dao4",
-      "videoStatus": "확인됨",
-      "id": "TJ:71874",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:04+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71875",
-      "title": "혼자하는 사랑",
-      "artist": "조현아",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=kVwzHO4vCns",
-      "videoStatus": "확인됨",
-      "id": "TJ:71875",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:04+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:04+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71877",
-      "title": "솔파미레도시라솔️",
-      "artist": "김건모️",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=KTLF5IuUwqg",
-      "videoStatus": "확인됨",
-      "id": "TJ:71877",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:06+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:06+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71878",
-      "title": "Kaylee️",
-      "artist": "코드쿤스트(Feat.DIMO REX)️",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
-      "id": "TJ:71878",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-30T21:48:50+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71879",
-      "title": "Red Wine️",
-      "artist": "unofficialboyy(Feat.Gist)️",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=O5zSfPOQhUE",
-      "videoStatus": "확인됨",
-      "id": "TJ:71879",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:06+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:06+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71897",
-      "title": "️겨울나기",
-      "artist": "️MC THE MAX",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=-uSFkzgJ3HE",
-      "videoStatus": "확인됨",
-      "id": "TJ:71897",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:06+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:06+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "71900",
-      "title": "️귀귀·강강술래️",
-      "artist": "️AnythingBecomeMoe(Feat.Kasane Teto,GUMI,오토마치우나)️",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=T5BvwuVoQs0",
-      "videoStatus": "확인됨",
-      "id": "TJ:71900",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:08+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:08+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "74208",
-      "title": "️THE BADDEST(League of Legends OST)",
-      "artist": "️i-dle(아이들) 외 4명",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
-      "id": "TJ:74208",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-30T21:48:50+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "74209",
-      "title": "️Psychosocial️",
-      "artist": "️Slipknot️",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
-      "id": "TJ:74209",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-30T21:48:51+09:00"
-    },
-    {
-      "provider": "TJ",
-      "number": "91200",
-      "title": "️그 여인의 정",
-      "artist": "️김상원",
-      "releaseDate": "2026-12-28",
-      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "https://www.youtube.com/watch?v=m5Iawbbi-bM",
-      "videoStatus": "확인됨",
-      "id": "TJ:91200",
-      "addedDate": "2026-12-28",
-      "detectedAt": "2026-12-28T10:27:35+09:00",
-      "videoSearchAt": "2026-12-28T21:13:08+09:00",
-      "videoCheckedAt": "2026-12-28T21:13:08+09:00"
+      "videoSearchAt": "2026-12-31T01:36:07+09:00"
     }
   ],
   "sources": {
     "TJ": {
-      "lastSuccess": "2026-12-30T21:48:34+09:00",
+      "lastSuccess": "2026-12-31T01:35:54+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
       "lastCount": 696,
       "status": "ok"
