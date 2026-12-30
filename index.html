@@ -32,15 +32,15 @@
 <section id="favorites-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>즐겨찾기</h2><span>브라우저에 저장</span></div><div id="tk-favorites"></div></section>
 <section id="queue-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>웹 예약 목록</h2><span>VRChat 미연동</span></div><div id="chart-queue"></div></section>
 <section id="top-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>금영 인기 TOP 100</h2><a href="https://kysing.kr/genre-polular/" rel="noopener noreferrer" target="_blank">KY 공식 차트 ↗</a></div><div id="top-genres" class="chart-toolbar" role="group" aria-label="KY 인기곡 장르"></div><p id="top-updated" class="chart-note" role="status"></p><div id="top-content"></div></section>
-<section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>신곡차트</h2><span>KY 신곡 / 영상 후보 있는 곡만 웹 예약</span></div><p id="chart-updated" class="chart-note" role="status"></p><div class="chart-toolbar"><button id="chart-recent" aria-pressed="true">최근 3일</button><button id="chart-archive" aria-pressed="false">월간 신곡차트</button><select id="chart-month" aria-label="보관 월" hidden></select></div><div id="chart-content"></div></section>
+<section id="news-panel" class="panel" role="tabpanel" hidden><div class="chart-heading"><h2>신곡차트</h2><span>KY 공식 신곡 · 장르별 보기</span></div><p id="chart-updated" class="chart-note" role="status"></p><div class="chart-toolbar"><button id="chart-recent" aria-pressed="true">최근 3일</button><button id="chart-latest" aria-pressed="false">공식 최신곡</button><button id="chart-archive" aria-pressed="false">월간 신곡차트</button><select id="chart-month" aria-label="보관 월" hidden></select></div><div id="chart-content"></div></section>
 <section id="search-panel" class="panel" role="tabpanel"><form id="form" class="search"><select id="search-mode" aria-label="검색 방식"><option value="all">통합 검색</option><option value="number">곡 번호</option><option value="title">곡명</option><option value="artist">가수</option></select><input id="q" placeholder="곡명 · 가수 · KY 번호 · 초성 검색" aria-label="검색어"><button class="primary" id="go">검색</button></form><p class="hint">초성·완성형 혼합 검색: ㅂ → ㅂㅌ → ㅂㅌㅅ → ㅂㅌㅅㄴㄷ · 방ㅌㅅㄴㄷ · 방 탄 · 방 ㅌ ㅅㄴㄷ · 방탄소년단</p><div id="status" role="status">검색어를 입력하면 등록된 모든 곡에서 찾아줍니다.</div><p id="source-note" class="hint">금영(KY) 등록 데이터 기준 · 영상 후보는 VRChat 실제 재생 검증과 별개입니다.</p><div id="results"></div><div id="sentinel" aria-hidden="true"></div></section></div><aside class="tk-preview" aria-label="선택한 곡"><b class="tk-preview-label">♫ SELECTED SONG</b><span class="tk-disc" aria-hidden="true">♪</span><strong id="tk-selected">곡을 선택해 주세요</strong><span id="tk-selected-meta">인기곡과 신곡을 둘러보세요.</span><a id="tk-video" target="_blank" rel="noopener noreferrer" hidden>유튜브에서 보기 ↗</a><small id="tk-queue-count">웹 예약 0곡</small></aside></div><p id="chart-message" class="tk-message" role="status"></p><div class="tk-footer">웹 예약은 이 브라우저에만 저장됩니다. VRChat 월드와 연동되지 않습니다. <a href="legacy-tj.html">이전 노래책 (TJ 호환)</a></div>
-<details class="tk-stats"><summary>카탈로그 현황</summary><div class="stats"><div class="stat"><span>전체 등록곡</span><strong id="total">—</strong></div><div class="stat"><span>영상 후보 확보</span><strong id="matched">—</strong></div><div class="stat"><span>영상 미확보</span><strong id="missing">—</strong></div></div><p id="progress" class="hint"></p></details></main><footer>TORI WORLD · 웹 영상 링크는 VRChat 재생 검증과 별개입니다.</footer>
+<details class="tk-stats"><summary>카탈로그 현황</summary><div class="stats"><div class="stat"><span>전체 등록곡</span><strong id="total">—</strong></div><div class="stat"><span>영상 후보 확보</span><strong id="matched">—</strong></div><div class="stat"><span>영상 미확보</span><strong id="missing">—</strong></div></div><p id="progress" class="hint"></p><p id="reservation-audit" class="hint"></p></details></main><footer>TORI WORLD · 웹 영상 링크는 VRChat 재생 검증과 별개입니다.</footer>
 <script>
 
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('ko-KR');
 const initials='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',BATCH=60;
 let catalogPromise=null,catalog=[],results=[],shown=0,searchRun=0,searchBusy=false,providerData=null;
-async function json(path){const r=await fetch(path);if(!r.ok)throw new Error(path+': HTTP '+r.status);return r.json()}
+async function json(path){const r=await fetch(path,{cache:"no-store"});if(!r.ok)throw new Error(path+': HTTP '+r.status);return r.json()}
 // Use NFC to preserve compatibility initials (ㅂ, ㅌ, ㅅ); NFKC converts them to another alphabet.
 const norm=s=>String(s??'').normalize('NFC').toLowerCase().replace(/\s+/g,'');
 function first(c){const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?initials[Math.floor(n/588)]:c}
@@ -66,15 +66,16 @@ async function readKyPart(f){
  if(!rows.every(x=>Array.isArray(x)&&x.length===4&&/^\d{1,8}$/.test(x[0])&&typeof x[1]==='string'&&typeof x[2]==='string'&&(x[3]===''||/^[A-Za-z0-9_-]{11}$/.test(x[3]))))throw Error('금영 행 형식 오류');
  return rows;
 }
-let kyByNumber=null,kyExtraPromise=null;
+let kyByNumber=null,kyExtraPromise=null,kyExtraAt=0,kyCatalogAt=0;
+const KY_REFRESH_MS=300000;
 function getKyExtra(){
- if(!kyExtraPromise)kyExtraPromise=json('new-songs/ky-latest.json').then(x=>x.provider==='KY'&&x.schema===1&&Array.isArray(x.metadata)?x:null).catch(()=>null);
+ if(!kyExtraPromise||Date.now()-kyExtraAt>=KY_REFRESH_MS){kyExtraAt=Date.now();kyExtraPromise=json('new-songs/ky-latest.json').then(x=>x.provider==='KY'&&x.schema===1&&Array.isArray(x.metadata)?x:null).catch(()=>null);}
  return kyExtraPromise;
 }
 window.TKGetKyLatest=getKyExtra;
 async function getCatalog(){
- if(catalogPromise)return catalogPromise;
- catalogPromise=(async()=>{
+ if(catalogPromise&&Date.now()-kyCatalogAt<KY_REFRESH_MS)return catalogPromise;
+ kyCatalogAt=Date.now();catalogPromise=(async()=>{
   const manifest=await getKyManifest(), loaded=[];
   for(let i=0;i<manifest.files.length;i+=6){
    const group=await Promise.all(manifest.files.slice(i,i+6).map(readKyPart));
@@ -96,10 +97,30 @@ async function getCatalog(){
  return catalogPromise;
 }
 const kyExact=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
+// A KY number in the owner-provided catalog is mandatory. Allow only
+// explicit trailing parenthetical aliases or an actual truncation marker;
+// do not conflate variants (live, remix, instrumental, different keys).
+const kyVariant=/\b(live|remix|version|instrumental|acoustic|male|female|ver)\b|멜로디|코러스|남자키|여자키|반주|라이브|리믹스|버전|편곡|원곡|[가-힣]키|\bmr\b/i;
+function kyAlias(a,b){
+ if(kyExact(a)===kyExact(b))return true;
+ for(const [short,long] of [[a,b],[b,a]]){
+  if(/(?:\.{2,}|…+)\s*["')]*$/.test(short)){
+   const k=kyExact(short);if(k.length>=8&&kyExact(long).startsWith(k))return true;
+  }
+  const m=String(long).match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  if(m&&m[1].trim()&&m[2].trim()&&!kyVariant.test(m[2])&&kyExact(short)===kyExact(m[1]))return true;
+ }
+ return false;
+}
+function kySameIdentity(k,r){
+ const t=kyExact(k[1])===kyExact(r.title),a=kyExact(k[2])===kyExact(r.artist);
+ return (t&&kyAlias(k[2],r.artist))||(a&&kyAlias(k[1],r.title));
+}
+
 window.TKAttachKyCandidates=async rows=>{
  await getCatalog();
  return rows.filter(r=>r.provider==='KY').map(r=>{
-  const k=kyByNumber.get(String(r.number)), candidate=k&&kyExact(k[1])===kyExact(r.title)&&kyExact(k[2])===kyExact(r.artist)?k[3]:'';
+  const k=kyByNumber.get(String(r.number)), candidate=k&&kySameIdentity(k,r)?k[3]:'';
   // Never inherit mixed-provider chart aliases or old TJ candidate URLs.
   return {...r,id:'KY:'+r.number,videoId:candidate||'',catalogVideoUrl:'',videoUrl:'',videoStatus:candidate?'후보 확보':'미확보'};
  });
@@ -149,10 +170,12 @@ $('form').addEventListener('submit',e=>{e.preventDefault();search()});
 $('search-mode').onchange=()=>{$('q').inputMode=$('search-mode').value==='number'?'numeric':'search';if($('q').value)search()};
 let delay=null;
 $('q').addEventListener('input',()=>{if(!catalog.length)return;clearTimeout(delay);delay=setTimeout(search,250)});
-Promise.all([getKyManifest(),getKyExtra()]).then(([m,extra])=>{
- const additions=Number(extra?.additionalNumberCount||0);$('total').textContent=fmt(m.songs+additions);$('matched').textContent=fmt(m.candidates);$('missing').textContent=fmt(m.review+additions);
+Promise.all([getKyManifest(),json('new-songs/ky-world.json')]).then(([m,world])=>{
+ if(world.schema!==1||world.provider!=='KY'||world.baseCount!==m.songs||!Number.isInteger(world.additionalNumberCount))throw Error('금영 통계 형식 오류');
+ const additions=world.additionalNumberCount;$('total').textContent=fmt(m.songs+additions);$('matched').textContent=fmt(m.candidates);$('missing').textContent=fmt(m.review+additions);
  $('progress').textContent='금영 원본 '+m.sourceDate+' 기준 · 기존 TJ는 호환용 노래책에서만 제공 · 실제 VRChat 재생 검증과 별개';
 }).catch(()=>{$('progress').textContent='금영 카탈로그 현황을 불러오지 못했습니다.'});
+json('new-songs/ky-reservation-audit.json').then(a=>{if(a.schema!==1||a.provider!=='KY')return;$('reservation-audit').textContent='신곡·인기곡 우선 확인 '+fmt(a.priorityCount)+'곡 · 전체 확인 필요 '+fmt(a.reviewCount)+'곡 (후보 누락 및 곡명/가수 대조 포함). VRChat 실제 재생 검증과는 별개입니다.'}).catch(()=>{});
 
-</script><script src="new-songs.js?v=ky20261229b" defer></script></body></html>
+</script><script src="new-songs.js?v=ky20261230-audit1" defer></script></body></html>
 
