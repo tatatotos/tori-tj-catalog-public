@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       commit: ${{ steps.snapshot.outputs.commit }}
+      legacy_ready: ${{ steps.legacy.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -100,21 +101,68 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-      - name: Reconcile approved video candidates before Pages snapshot
+      - name: Reconcile legacy catalog without blocking verified KY metadata
+        id: legacy
         run: |
           set -euo pipefail
           python tools/test_tori_catalog_autosync.py
-          python tools/tk_integrate_new_songs.py
+          # Only an explicitly reported baked-shard capacity failure may degrade to metadata-only.
+          # Preserve the last committed legacy shards, and never allocate slots or announce on this path.
+          test -z "$(git status --porcelain -- v2 status.json incoming/approved_songs.json new-songs/chart.json new-songs/months)"
+          if python tools/tk_integrate_new_songs.py; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('new-songs/legacy-pending.json')
+          if p.exists():
+              p.write_text(json.dumps({'schema':1,'status':'ok','pending':[]},separators=(',',':'))+'\n',encoding='utf-8')
+          PY
+            git add v2 status.json incoming/approved_songs.json new-songs/chart.json new-songs/months
+            if [ -f new-songs/top100.json ]; then git add new-songs/top100.json; fi
+          else
+            # A current integration report is required; stale/missing reports and other errors still halt.
+            if git diff --quiet HEAD -- v2/new-song-integration-status.json; then
+              echo 'Missing fresh unresolved-catalog report; refusing publication.' >&2
+              exit 1
+            fi
+            python - <<'PY'
+          import json,re
+          from pathlib import Path
+          report=json.loads(Path('v2/new-song-integration-status.json').read_text(encoding='utf-8'))
+          auto=json.loads(Path('v2/auto-update-status.json').read_text(encoding='utf-8'))
+          pending=report.get('pending')
+          approved=auto.get('pendingApproved')
+          if (report.get('schema') != 1 or auto.get('schema') != 1
+              or not isinstance(pending,list) or not pending
+              or report.get('conflicts') != []
+              or not all(isinstance(n,str) and re.fullmatch(r'TJ:\d{1,8}',n) for n in pending)
+              or not isinstance(approved,list) or not approved
+              or not all(isinstance(x,dict) and x.get('reason')=='missing-or-full-baked-shard'
+                         and re.fullmatch(r'\d{1,8}',str(x.get('number','')))
+                         and re.fullmatch(r'(number|title|artist|artist-alias)/[a-z0-9_-]+',str(x.get('route',''))) for x in approved)
+              or set(pending)!={'TJ:'+str(x['number']) for x in approved}):
+              raise SystemExit('Unexpected integration failure; retain the last published site.')
+          result={'schema':1,'status':'deferred','reason':'baked-shard-capacity','pending':pending,'routes':approved,
+                  'legacyCatalogPreserved':True,'playbackSlotsAssigned':False}
+          Path('new-songs/legacy-pending.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+          print('Legacy rows deferred; KY metadata publication may proceed:',pending)
+          PY
+            git restore --source=HEAD --staged --worktree -- v2 status.json incoming/approved_songs.json new-songs/chart.json new-songs/months
+            git clean -fd -- v2 new-songs/months
+            test -z "$(git status --porcelain -- v2 status.json incoming/approved_songs.json new-songs/chart.json new-songs/months)"
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add v2 status.json incoming/approved_songs.json new-songs/chart.json new-songs/months
-          if [ -f new-songs/top100.json ]; then git add new-songs/top100.json; fi
+          if [ -f new-songs/legacy-pending.json ]; then git add new-songs/legacy-pending.json; fi
           if ! git diff --cached --quiet; then
-            git commit -m 'TK reconcile approved catalog links before Pages'
+            git commit -m 'TK reconcile catalog or preserve legacy capacity pending'
             git pull --rebase origin main
             git push origin HEAD:main
           fi
       - name: Assign immutable TK playback slots
+        if: ${{ steps.legacy.outputs.ready == 'true' }}
         run: |
           set -euo pipefail
           python tools/tk_relay_slots.py
@@ -175,13 +223,15 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@v4
       - name: Notify Discord only about reservation-ready new song numbers
+        id: notify
+        if: ${{ needs.update.outputs.legacy_ready == 'true' && (github.event_name != 'push' || !contains(github.event.head_commit.message, 'KY metadata publication guard')) }}
         env:
           DISCORD_NEW_SONGS_WEBHOOK: ${{ secrets.DISCORD_NEW_SONGS_WEBHOOK }}
         run: |
           python tools/tk_new_songs.py verify-webhook
           python tools/tk_new_songs.py notify
       - name: Save acknowledged notification batches
-        if: ${{ always() && steps.deploy.outcome == 'success' }}
+        if: ${{ always() && steps.deploy.outcome == 'success' && steps.notify.outcome == 'success' }}
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
