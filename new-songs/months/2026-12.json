@@ -3,6 +3,48 @@
   "songs": [
     {
       "provider": "TJ",
+      "number": "71895",
+      "title": "️작별 카운트다운",
+      "artist": "️WyvernP(와이번P)(Feat.Uni)",
+      "releaseDate": "2026-12-31",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71895",
+      "addedDate": "2026-12-31",
+      "detectedAt": "2026-12-31T10:00:55+09:00",
+      "videoSearchAt": "2026-12-31T10:01:06+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "90295",
+      "title": "マーシャル・ マキシマイザー",
+      "artist": "柊マグネタイト(Feat.可不)",
+      "releaseDate": "2026-12-31",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90295",
+      "addedDate": "2026-12-31",
+      "detectedAt": "2026-12-31T10:00:55+09:00",
+      "videoSearchAt": "2026-12-31T10:01:06+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "90300",
+      "title": "️シンデレラ",
+      "artist": "️Mrs. GREEN APPLE",
+      "releaseDate": "2026-12-31",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90300",
+      "addedDate": "2026-12-31",
+      "detectedAt": "2026-12-31T10:00:55+09:00",
+      "videoSearchAt": "2026-12-31T10:01:06+09:00"
+    },
+    {
+      "provider": "TJ",
       "number": "44269",
       "title": "️Lunch Time️",
       "artist": "️오월오일(五月五日)️",
@@ -73,7 +115,7 @@
       "id": "TJ:71893",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-31T08:31:25+09:00"
+      "videoSearchAt": "2026-12-31T10:01:08+09:00"
     },
     {
       "provider": "TJ",
@@ -102,7 +144,7 @@
       "id": "TJ:74218",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-31T08:31:25+09:00"
+      "videoSearchAt": "2026-12-31T10:01:08+09:00"
     },
     {
       "provider": "TJ",
@@ -221,7 +263,7 @@
       "id": "TJ:90286",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-31T08:31:25+09:00"
+      "videoSearchAt": "2026-12-31T10:01:06+09:00"
     },
     {
       "provider": "TJ",
@@ -235,7 +277,7 @@
       "id": "TJ:90289",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-31T08:31:25+09:00"
+      "videoSearchAt": "2026-12-31T10:01:07+09:00"
     },
     {
       "provider": "TJ",
@@ -249,7 +291,7 @@
       "id": "TJ:90293",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-31T08:31:26+09:00"
+      "videoSearchAt": "2026-12-31T10:01:08+09:00"
     },
     {
       "provider": "TJ",
