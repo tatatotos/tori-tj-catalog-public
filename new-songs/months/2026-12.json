@@ -8,12 +8,13 @@
       "artist": "️WyvernP(와이번P)(Feat.Uni)",
       "releaseDate": "2026-12-31",
       "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
-      "videoUrl": "",
-      "videoStatus": "미확인",
+      "videoUrl": "https://www.youtube.com/watch?v=EUUPj1M6z8M",
+      "videoStatus": "확인됨",
       "id": "TJ:71895",
       "addedDate": "2026-12-31",
       "detectedAt": "2026-12-31T10:00:55+09:00",
-      "videoSearchAt": "2026-12-31T12:00:15+09:00"
+      "videoSearchAt": "2026-12-31T16:56:20+09:00",
+      "videoCheckedAt": "2026-12-31T16:56:20+09:00"
     },
     {
       "provider": "TJ",
@@ -27,7 +28,7 @@
       "id": "TJ:90295",
       "addedDate": "2026-12-31",
       "detectedAt": "2026-12-31T10:00:55+09:00",
-      "videoSearchAt": "2026-12-31T12:00:15+09:00"
+      "videoSearchAt": "2026-12-31T16:56:21+09:00"
     },
     {
       "provider": "TJ",
@@ -41,7 +42,7 @@
       "id": "TJ:90300",
       "addedDate": "2026-12-31",
       "detectedAt": "2026-12-31T10:00:55+09:00",
-      "videoSearchAt": "2026-12-31T12:00:15+09:00"
+      "videoSearchAt": "2026-12-31T16:56:21+09:00"
     },
     {
       "provider": "TJ",
@@ -115,7 +116,7 @@
       "id": "TJ:71893",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-31T12:00:16+09:00"
+      "videoSearchAt": "2026-12-31T16:56:22+09:00"
     },
     {
       "provider": "TJ",
@@ -144,7 +145,7 @@
       "id": "TJ:74218",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-31T12:00:16+09:00"
+      "videoSearchAt": "2026-12-31T16:56:22+09:00"
     },
     {
       "provider": "TJ",
@@ -263,7 +264,7 @@
       "id": "TJ:90286",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-31T12:00:14+09:00"
+      "videoSearchAt": "2026-12-31T16:56:19+09:00"
     },
     {
       "provider": "TJ",
@@ -277,7 +278,7 @@
       "id": "TJ:90289",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-31T12:00:15+09:00"
+      "videoSearchAt": "2026-12-31T16:56:19+09:00"
     },
     {
       "provider": "TJ",
@@ -291,7 +292,7 @@
       "id": "TJ:90293",
       "addedDate": "2026-12-29",
       "detectedAt": "2026-12-29T10:05:25+09:00",
-      "videoSearchAt": "2026-12-31T12:00:15+09:00"
+      "videoSearchAt": "2026-12-31T16:56:19+09:00"
     },
     {
       "provider": "TJ",
