@@ -349,6 +349,7 @@
         "71893",
         "71894",
         "71895",
+        "71896",
         "71897",
         "71900",
         "71918",
@@ -474,9 +475,9 @@
         "91204",
         "91209"
       ],
-      "lastSuccess": "2026-12-31T19:36:38+09:00",
+      "lastSuccess": "2027-01-01T01:21:54+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 702,
+      "lastCount": 233,
       "status": "ok"
     },
     "KY": {
@@ -4978,7 +4979,7 @@
       "id": "TJ:74218",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-31T19:36:51+09:00"
+      "videoSearchAt": "2027-01-01T01:22:05+09:00"
     },
     "TJ:71918": {
       "provider": "TJ",
@@ -5007,7 +5008,7 @@
       "id": "TJ:71893",
       "addedDate": "2026-12-30",
       "detectedAt": "2026-12-30T10:40:13+09:00",
-      "videoSearchAt": "2026-12-31T19:36:51+09:00"
+      "videoSearchAt": "2027-01-01T01:22:05+09:00"
     },
     "TJ:71892": {
       "provider": "TJ",
@@ -5081,7 +5082,7 @@
       "id": "TJ:90300",
       "addedDate": "2026-12-31",
       "detectedAt": "2026-12-31T10:00:55+09:00",
-      "videoSearchAt": "2026-12-31T19:36:51+09:00"
+      "videoSearchAt": "2027-01-01T01:22:06+09:00"
     },
     "TJ:90295": {
       "provider": "TJ",
@@ -5095,7 +5096,7 @@
       "id": "TJ:90295",
       "addedDate": "2026-12-31",
       "detectedAt": "2026-12-31T10:00:55+09:00",
-      "videoSearchAt": "2026-12-31T19:36:50+09:00"
+      "videoSearchAt": "2027-01-01T01:22:05+09:00"
     },
     "TJ:71895": {
       "provider": "TJ",
@@ -5111,6 +5112,21 @@
       "detectedAt": "2026-12-31T10:00:55+09:00",
       "videoSearchAt": "2026-12-31T16:56:20+09:00",
       "videoCheckedAt": "2026-12-31T16:56:20+09:00"
+    },
+    "TJ:71896": {
+      "provider": "TJ",
+      "number": "71896",
+      "title": "️포근한 환상",
+      "artist": "️윤지상",
+      "releaseDate": "2027-01-01",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202612",
+      "videoUrl": "https://www.youtube.com/watch?v=wqwaKcOVFt4",
+      "videoStatus": "확인됨",
+      "id": "TJ:71896",
+      "addedDate": "2027-01-01",
+      "detectedAt": "2027-01-01T01:21:54+09:00",
+      "videoSearchAt": "2027-01-01T01:22:05+09:00",
+      "videoCheckedAt": "2027-01-01T01:22:05+09:00"
     }
   },
   "pending": [
@@ -5609,16 +5625,23 @@
         "TJ:90295",
         "TJ:90300"
       ]
+    },
+    {
+      "id": "b72e654701332add9abc",
+      "createdAt": "2027-01-01T01:21:54+09:00",
+      "songIds": [
+        "TJ:71896"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2026-12-31T19:36:38+09:00",
-  "date": "2026-12-31",
+  "checkedAt": "2027-01-01T01:21:54+09:00",
+  "date": "2027-01-01",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2026-12-31T19:36:38+09:00",
+      "lastSuccess": "2027-01-01T01:21:54+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 702,
+      "lastCount": 233,
       "status": "ok"
     },
     "KY": {
