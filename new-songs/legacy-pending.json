@@ -1,1 +1,1 @@
-{"schema":1,"status":"deferred","reason":"baked-shard-capacity","pending":["TJ:44358"],"routes":[{"number":"44358","reason":"missing-or-full-baked-shard","route":"number/4"}],"legacyCatalogPreserved":true,"playbackSlotsAssigned":false}
+{"schema":1,"status":"ok","pending":[]}
