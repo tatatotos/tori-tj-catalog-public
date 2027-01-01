@@ -7,9 +7,12 @@
 <text x="64" y="224" font-size="25" fill="#c5bbff">TK 노래방 신곡 업데이트</text>
 <text x="64" y="272" font-size="21" fill="#bac3db">공식 목록 최초 검출 기준 · TJ 우선 · 1 / 1</text>
 <path d="M64 305H1016" stroke="#59617b"/>
-<text x="64" y="356" fill="#b8abff" font-size="19">TJ 71896</text>
-<text x="215" y="356" font-size="21">️포근한 환상</text>
-<text x="730" y="356" fill="#cbd2e3" font-size="18">️윤지상</text>
+<text x="64" y="356" fill="#b8abff" font-size="19">TJ 71898</text>
+<text x="215" y="356" font-size="21">️그때의 나(두번째시그널OST)</text>
+<text x="730" y="356" fill="#cbd2e3" font-size="18">️나얼</text>
+<text x="64" y="393" fill="#b8abff" font-size="19">TJ 71896</text>
+<text x="215" y="393" font-size="21">️포근한 환상</text>
+<text x="730" y="393" fill="#cbd2e3" font-size="18">️윤지상</text>
 <path d="M64 1254H1016" stroke="#59617b"/>
 <text x="64" y="1295" font-size="18" fill="#bac3db">공식 곡 정보 · 월드 예약/영상 재생 가능 여부는 별도 확인</text>
 </g></svg>
