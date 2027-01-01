@@ -1,1 +1,216 @@
-{"schema":1,"title":"TK 노래방 신곡 업데이트","checkedAt":"2027-01-01T10:59:09+09:00","dates":["2026-12-30","2026-12-31","2027-01-01"],"songs":[{"provider":"TJ","number":"71896","title":"️포근한 환상","artist":"️윤지상","releaseDate":"2027-01-01","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202612","videoUrl":"https://www.youtube.com/watch?v=wqwaKcOVFt4","videoStatus":"확인됨","id":"TJ:71896","addedDate":"2027-01-01","detectedAt":"2027-01-01T01:21:54+09:00","videoSearchAt":"2027-01-01T01:22:05+09:00","videoCheckedAt":"2027-01-01T01:22:05+09:00","catalogId":"TJ:71896","catalogVideoUrl":"https://www.youtube.com/watch?v=wqwaKcOVFt4","catalogVideoStatus":"후보 확보","relaySlot":188},{"provider":"TJ","number":"71895","title":"️작별 카운트다운","artist":"️WyvernP(와이번P)(Feat.Uni)","releaseDate":"2026-12-31","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"https://www.youtube.com/watch?v=EUUPj1M6z8M","videoStatus":"확인됨","id":"TJ:71895","addedDate":"2026-12-31","detectedAt":"2026-12-31T10:00:55+09:00","videoSearchAt":"2026-12-31T16:56:20+09:00","videoCheckedAt":"2026-12-31T16:56:20+09:00","catalogId":"TJ:71895","catalogVideoUrl":"https://www.youtube.com/watch?v=EUUPj1M6z8M","catalogVideoStatus":"후보 확보","relaySlot":182},{"provider":"TJ","number":"90295","title":"マーシャル・ マキシマイザー","artist":"柊マグネタイト(Feat.可不)","releaseDate":"2026-12-31","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"","videoStatus":"미확인","id":"TJ:90295","addedDate":"2026-12-31","detectedAt":"2026-12-31T10:00:55+09:00","videoSearchAt":"2027-01-01T10:59:20+09:00","catalogId":"TJ:90295","catalogVideoUrl":"","catalogVideoStatus":"미확보"},{"provider":"TJ","number":"90300","title":"️シンデレラ","artist":"️Mrs. GREEN APPLE","releaseDate":"2026-12-31","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"","videoStatus":"미확인","id":"TJ:90300","addedDate":"2026-12-31","detectedAt":"2026-12-31T10:00:55+09:00","videoSearchAt":"2027-01-01T10:59:20+09:00","catalogId":"TJ:90300","catalogVideoUrl":"","catalogVideoStatus":"미확보"},{"provider":"TJ","number":"44269","title":"️Lunch Time️","artist":"️오월오일(五月五日)️","releaseDate":"2026-12-30","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"https://www.youtube.com/watch?v=m4SLEqCTiHU","videoStatus":"확인됨","id":"TJ:44269","addedDate":"2026-12-30","detectedAt":"2026-12-30T10:40:13+09:00","videoSearchAt":"2026-12-30T17:42:09+09:00","videoCheckedAt":"2026-12-30T17:42:09+09:00","catalogId":"TJ:44269","catalogVideoUrl":"https://www.youtube.com/watch?v=m4SLEqCTiHU","catalogVideoStatus":"후보 확보","relaySlot":183},{"provider":"TJ","number":"44358","title":"️가장 높은 인연","artist":"️너드커넥션(Nerd Connection)","releaseDate":"2026-12-30","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"https://www.youtube.com/watch?v=PEmi7p_9aJ4","videoStatus":"확인됨","id":"TJ:44358","addedDate":"2026-12-30","detectedAt":"2026-12-30T10:40:13+09:00","videoSearchAt":"2026-12-30T17:42:09+09:00","videoCheckedAt":"2026-12-30T17:42:09+09:00","catalogId":"TJ:44358","catalogVideoUrl":"https://www.youtube.com/watch?v=PEmi7p_9aJ4","catalogVideoStatus":"후보 확보","relaySlot":184},{"provider":"TJ","number":"71890","title":"사진사","artist":"주우재","releaseDate":"2026-12-30","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"https://www.youtube.com/watch?v=I6r5fmon3rw","videoStatus":"확인됨","id":"TJ:71890","addedDate":"2026-12-30","detectedAt":"2026-12-30T10:40:13+09:00","videoSearchAt":"2026-12-30T17:42:09+09:00","videoCheckedAt":"2026-12-30T17:42:09+09:00","catalogId":"TJ:71890","catalogVideoUrl":"https://www.youtube.com/watch?v=I6r5fmon3rw","catalogVideoStatus":"후보 확보","relaySlot":185},{"provider":"TJ","number":"71892","title":"우리가 만약️","artist":"OSUN(권오선)️","releaseDate":"2026-12-30","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"https://www.youtube.com/watch?v=duIxmy6aMnE","videoStatus":"확인됨","id":"TJ:71892","addedDate":"2026-12-30","detectedAt":"2026-12-30T10:40:13+09:00","videoSearchAt":"2026-12-30T17:42:09+09:00","videoCheckedAt":"2026-12-30T17:42:09+09:00","catalogId":"TJ:71892","catalogVideoUrl":"https://www.youtube.com/watch?v=duIxmy6aMnE","catalogVideoStatus":"후보 확보","relaySlot":186},{"provider":"TJ","number":"71893","title":"Pop️","artist":"아일릿(ILLIT)️","releaseDate":"2026-12-30","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"","videoStatus":"미확인","id":"TJ:71893","addedDate":"2026-12-30","detectedAt":"2026-12-30T10:40:13+09:00","videoSearchAt":"2027-01-01T10:59:20+09:00","catalogId":"TJ:71893","catalogVideoUrl":"","catalogVideoStatus":"미확보"},{"provider":"TJ","number":"71918","title":"별이 떨어지네(천천히강렬하게OST)","artist":"민희","releaseDate":"2026-12-30","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"https://www.youtube.com/watch?v=cn_cM0zJyl4","videoStatus":"확인됨","id":"TJ:71918","addedDate":"2026-12-30","detectedAt":"2026-12-30T10:40:13+09:00","videoSearchAt":"2026-12-30T17:42:11+09:00","videoCheckedAt":"2026-12-30T17:42:11+09:00","catalogId":"TJ:71918","catalogVideoUrl":"https://www.youtube.com/watch?v=cn_cM0zJyl4","catalogVideoStatus":"후보 확보","relaySlot":187},{"provider":"TJ","number":"74218","title":"Waste My Time️","artist":"Marc Atlas️","releaseDate":"2026-12-30","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202611","videoUrl":"","videoStatus":"미확인","id":"TJ:74218","addedDate":"2026-12-30","detectedAt":"2026-12-30T10:40:13+09:00","videoSearchAt":"2027-01-01T10:59:20+09:00","catalogId":"TJ:74218","catalogVideoUrl":"","catalogVideoStatus":"미확보"}],"sources":{"TJ":{"lastSuccess":"2027-01-01T10:59:09+09:00","baselineAt":"2026-12-03T10:54:55+09:00","lastCount":233,"status":"ok"},"KY":{"lastSuccess":"2026-12-23T10:32:48+09:00","baselineAt":"2026-12-03T10:54:55+09:00","lastCount":172,"status":"error","error":"ValueError: source unavailable or schema changed"}},"months":[{"month":"2027-01","count":1,"posters":["posters/2027-01-1.svg"]},{"month":"2026-12","count":306,"posters":["posters/2026-12-1.svg","posters/2026-12-2.svg","posters/2026-12-3.svg","posters/2026-12-4.svg","posters/2026-12-5.svg","posters/2026-12-6.svg","posters/2026-12-7.svg","posters/2026-12-8.svg","posters/2026-12-9.svg","posters/2026-12-10.svg","posters/2026-12-11.svg","posters/2026-12-12.svg","posters/2026-12-13.svg"]}]}
+{
+  "schema": 1,
+  "title": "TK 노래방 신곡 업데이트",
+  "checkedAt": "2027-01-01T12:47:00+09:00",
+  "dates": [
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
+  ],
+  "songs": [
+    {
+      "provider": "TJ",
+      "number": "71896",
+      "title": "️포근한 환상",
+      "artist": "️윤지상",
+      "releaseDate": "2027-01-01",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202612",
+      "videoUrl": "https://www.youtube.com/watch?v=wqwaKcOVFt4",
+      "videoStatus": "확인됨",
+      "id": "TJ:71896",
+      "addedDate": "2027-01-01",
+      "detectedAt": "2027-01-01T01:21:54+09:00",
+      "videoSearchAt": "2027-01-01T01:22:05+09:00",
+      "videoCheckedAt": "2027-01-01T01:22:05+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "71895",
+      "title": "️작별 카운트다운",
+      "artist": "️WyvernP(와이번P)(Feat.Uni)",
+      "releaseDate": "2026-12-31",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=EUUPj1M6z8M",
+      "videoStatus": "확인됨",
+      "id": "TJ:71895",
+      "addedDate": "2026-12-31",
+      "detectedAt": "2026-12-31T10:00:55+09:00",
+      "videoSearchAt": "2026-12-31T16:56:20+09:00",
+      "videoCheckedAt": "2026-12-31T16:56:20+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "90295",
+      "title": "マーシャル・ マキシマイザー",
+      "artist": "柊マグネタイト(Feat.可不)",
+      "releaseDate": "2026-12-31",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90295",
+      "addedDate": "2026-12-31",
+      "detectedAt": "2026-12-31T10:00:55+09:00",
+      "videoSearchAt": "2027-01-01T12:47:10+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "90300",
+      "title": "️シンデレラ",
+      "artist": "️Mrs. GREEN APPLE",
+      "releaseDate": "2026-12-31",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:90300",
+      "addedDate": "2026-12-31",
+      "detectedAt": "2026-12-31T10:00:55+09:00",
+      "videoSearchAt": "2027-01-01T12:47:10+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "44269",
+      "title": "️Lunch Time️",
+      "artist": "️오월오일(五月五日)️",
+      "releaseDate": "2026-12-30",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=m4SLEqCTiHU",
+      "videoStatus": "확인됨",
+      "id": "TJ:44269",
+      "addedDate": "2026-12-30",
+      "detectedAt": "2026-12-30T10:40:13+09:00",
+      "videoSearchAt": "2026-12-30T17:42:09+09:00",
+      "videoCheckedAt": "2026-12-30T17:42:09+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "44358",
+      "title": "️가장 높은 인연",
+      "artist": "️너드커넥션(Nerd Connection)",
+      "releaseDate": "2026-12-30",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=PEmi7p_9aJ4",
+      "videoStatus": "확인됨",
+      "id": "TJ:44358",
+      "addedDate": "2026-12-30",
+      "detectedAt": "2026-12-30T10:40:13+09:00",
+      "videoSearchAt": "2026-12-30T17:42:09+09:00",
+      "videoCheckedAt": "2026-12-30T17:42:09+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "71890",
+      "title": "사진사",
+      "artist": "주우재",
+      "releaseDate": "2026-12-30",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=I6r5fmon3rw",
+      "videoStatus": "확인됨",
+      "id": "TJ:71890",
+      "addedDate": "2026-12-30",
+      "detectedAt": "2026-12-30T10:40:13+09:00",
+      "videoSearchAt": "2026-12-30T17:42:09+09:00",
+      "videoCheckedAt": "2026-12-30T17:42:09+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "71892",
+      "title": "우리가 만약️",
+      "artist": "OSUN(권오선)️",
+      "releaseDate": "2026-12-30",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=duIxmy6aMnE",
+      "videoStatus": "확인됨",
+      "id": "TJ:71892",
+      "addedDate": "2026-12-30",
+      "detectedAt": "2026-12-30T10:40:13+09:00",
+      "videoSearchAt": "2026-12-30T17:42:09+09:00",
+      "videoCheckedAt": "2026-12-30T17:42:09+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "71893",
+      "title": "Pop️",
+      "artist": "아일릿(ILLIT)️",
+      "releaseDate": "2026-12-30",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:71893",
+      "addedDate": "2026-12-30",
+      "detectedAt": "2026-12-30T10:40:13+09:00",
+      "videoSearchAt": "2027-01-01T12:47:10+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "71918",
+      "title": "별이 떨어지네(천천히강렬하게OST)",
+      "artist": "민희",
+      "releaseDate": "2026-12-30",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "https://www.youtube.com/watch?v=cn_cM0zJyl4",
+      "videoStatus": "확인됨",
+      "id": "TJ:71918",
+      "addedDate": "2026-12-30",
+      "detectedAt": "2026-12-30T10:40:13+09:00",
+      "videoSearchAt": "2026-12-30T17:42:11+09:00",
+      "videoCheckedAt": "2026-12-30T17:42:11+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "74218",
+      "title": "Waste My Time️",
+      "artist": "Marc Atlas️",
+      "releaseDate": "2026-12-30",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202611",
+      "videoUrl": "",
+      "videoStatus": "미확인",
+      "id": "TJ:74218",
+      "addedDate": "2026-12-30",
+      "detectedAt": "2026-12-30T10:40:13+09:00",
+      "videoSearchAt": "2027-01-01T12:47:10+09:00"
+    }
+  ],
+  "sources": {
+    "TJ": {
+      "lastSuccess": "2027-01-01T12:47:00+09:00",
+      "baselineAt": "2026-12-03T10:54:55+09:00",
+      "lastCount": 233,
+      "status": "ok"
+    },
+    "KY": {
+      "lastSuccess": "2026-12-23T10:32:48+09:00",
+      "baselineAt": "2026-12-03T10:54:55+09:00",
+      "lastCount": 172,
+      "status": "error",
+      "error": "ValueError: source unavailable or schema changed"
+    }
+  },
+  "months": [
+    {
+      "month": "2027-01",
+      "count": 1,
+      "posters": [
+        "posters/2027-01-1.svg"
+      ]
+    },
+    {
+      "month": "2026-12",
+      "count": 306,
+      "posters": [
+        "posters/2026-12-1.svg",
+        "posters/2026-12-2.svg",
+        "posters/2026-12-3.svg",
+        "posters/2026-12-4.svg",
+        "posters/2026-12-5.svg",
+        "posters/2026-12-6.svg",
+        "posters/2026-12-7.svg",
+        "posters/2026-12-8.svg",
+        "posters/2026-12-9.svg",
+        "posters/2026-12-10.svg",
+        "posters/2026-12-11.svg",
+        "posters/2026-12-12.svg",
+        "posters/2026-12-13.svg"
+      ]
+    }
+  ]
+}
