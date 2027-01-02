@@ -2,6 +2,7 @@
   "sources": {
     "TJ": {
       "seen": [
+        "43963",
         "44269",
         "44358",
         "64983",
@@ -476,9 +477,9 @@
         "91204",
         "91209"
       ],
-      "lastSuccess": "2027-01-02T18:03:59+09:00",
+      "lastSuccess": "2027-01-03T00:46:44+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 235,
+      "lastCount": 237,
       "status": "ok"
     },
     "KY": {
@@ -5143,6 +5144,21 @@
       "detectedAt": "2027-01-02T05:32:34+09:00",
       "videoSearchAt": "2027-01-02T05:32:46+09:00",
       "videoCheckedAt": "2027-01-02T05:32:46+09:00"
+    },
+    "TJ:43963": {
+      "provider": "TJ",
+      "number": "43963",
+      "title": "내 사랑 내 곁에️",
+      "artist": "109️",
+      "releaseDate": "2027-01-03",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202612",
+      "videoUrl": "https://www.youtube.com/watch?v=fyavvxjTHSs",
+      "videoStatus": "확인됨",
+      "id": "TJ:43963",
+      "addedDate": "2027-01-03",
+      "detectedAt": "2027-01-03T00:46:44+09:00",
+      "videoSearchAt": "2027-01-03T00:46:55+09:00",
+      "videoCheckedAt": "2027-01-03T00:46:55+09:00"
     }
   },
   "pending": [
@@ -5655,16 +5671,23 @@
       "songIds": [
         "TJ:71898"
       ]
+    },
+    {
+      "id": "2255b626c7014a3d5cfc",
+      "createdAt": "2027-01-03T00:46:44+09:00",
+      "songIds": [
+        "TJ:43963"
+      ]
     }
   ],
   "schema": 1,
-  "checkedAt": "2027-01-02T18:03:59+09:00",
-  "date": "2027-01-02",
+  "checkedAt": "2027-01-03T00:46:44+09:00",
+  "date": "2027-01-03",
   "sourcesPublic": {
     "TJ": {
-      "lastSuccess": "2027-01-02T18:03:59+09:00",
+      "lastSuccess": "2027-01-03T00:46:44+09:00",
       "baselineAt": "2026-12-03T10:54:55+09:00",
-      "lastCount": 235,
+      "lastCount": 237,
       "status": "ok"
     },
     "KY": {
