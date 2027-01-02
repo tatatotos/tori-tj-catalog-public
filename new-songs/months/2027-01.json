@@ -1,1 +1,53 @@
-{"month":"2027-01","songs":[{"provider":"TJ","number":"43963","title":"내 사랑 내 곁에️","artist":"109️","releaseDate":"2027-01-03","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202612","videoUrl":"https://www.youtube.com/watch?v=fyavvxjTHSs","videoStatus":"확인됨","id":"TJ:43963","addedDate":"2027-01-03","detectedAt":"2027-01-03T00:46:44+09:00","videoSearchAt":"2027-01-03T00:46:55+09:00","videoCheckedAt":"2027-01-03T00:46:55+09:00","catalogId":"TJ:43963","catalogVideoUrl":"https://www.youtube.com/watch?v=fyavvxjTHSs","catalogVideoStatus":"후보 확보","relaySlot":190},{"provider":"TJ","number":"71898","title":"️그때의 나(두번째시그널OST)","artist":"️나얼","releaseDate":"2027-01-02","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202612","videoUrl":"https://www.youtube.com/watch?v=5-k7DmF4kD0","videoStatus":"확인됨","id":"TJ:71898","addedDate":"2027-01-02","detectedAt":"2027-01-02T05:32:34+09:00","videoSearchAt":"2027-01-02T05:32:46+09:00","videoCheckedAt":"2027-01-02T05:32:46+09:00","catalogId":"TJ:71898","catalogVideoUrl":"https://www.youtube.com/watch?v=5-k7DmF4kD0","catalogVideoStatus":"후보 확보","relaySlot":189},{"provider":"TJ","number":"71896","title":"️포근한 환상","artist":"️윤지상","releaseDate":"2027-01-01","sourceUrl":"https://www.tjmedia.com/song/recent_song?searchYm=202612","videoUrl":"https://www.youtube.com/watch?v=wqwaKcOVFt4","videoStatus":"확인됨","id":"TJ:71896","addedDate":"2027-01-01","detectedAt":"2027-01-01T01:21:54+09:00","videoSearchAt":"2027-01-01T01:22:05+09:00","videoCheckedAt":"2027-01-01T01:22:05+09:00","catalogId":"TJ:71896","catalogVideoUrl":"https://www.youtube.com/watch?v=wqwaKcOVFt4","catalogVideoStatus":"후보 확보","relaySlot":188}],"posters":["posters/2027-01-1.svg"]}
+{
+  "month": "2027-01",
+  "songs": [
+    {
+      "provider": "TJ",
+      "number": "43963",
+      "title": "내 사랑 내 곁에️",
+      "artist": "109️",
+      "releaseDate": "2027-01-03",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202612",
+      "videoUrl": "https://www.youtube.com/watch?v=fyavvxjTHSs",
+      "videoStatus": "확인됨",
+      "id": "TJ:43963",
+      "addedDate": "2027-01-03",
+      "detectedAt": "2027-01-03T00:46:44+09:00",
+      "videoSearchAt": "2027-01-03T00:46:55+09:00",
+      "videoCheckedAt": "2027-01-03T00:46:55+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "71898",
+      "title": "️그때의 나(두번째시그널OST)",
+      "artist": "️나얼",
+      "releaseDate": "2027-01-02",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202612",
+      "videoUrl": "https://www.youtube.com/watch?v=5-k7DmF4kD0",
+      "videoStatus": "확인됨",
+      "id": "TJ:71898",
+      "addedDate": "2027-01-02",
+      "detectedAt": "2027-01-02T05:32:34+09:00",
+      "videoSearchAt": "2027-01-02T05:32:46+09:00",
+      "videoCheckedAt": "2027-01-02T05:32:46+09:00"
+    },
+    {
+      "provider": "TJ",
+      "number": "71896",
+      "title": "️포근한 환상",
+      "artist": "️윤지상",
+      "releaseDate": "2027-01-01",
+      "sourceUrl": "https://www.tjmedia.com/song/recent_song?searchYm=202612",
+      "videoUrl": "https://www.youtube.com/watch?v=wqwaKcOVFt4",
+      "videoStatus": "확인됨",
+      "id": "TJ:71896",
+      "addedDate": "2027-01-01",
+      "detectedAt": "2027-01-01T01:21:54+09:00",
+      "videoSearchAt": "2027-01-01T01:22:05+09:00",
+      "videoCheckedAt": "2027-01-01T01:22:05+09:00"
+    }
+  ],
+  "posters": [
+    "posters/2027-01-1.svg"
+  ]
+}
